@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Maxwell&rsquo;s point charges · Foundation0</title>
-<meta name="description" content="How many points of balance can a few electric charges have? Maxwell said at most (n − 1)². Foundation0's first physics study certifies exact counts: four charges reach 9, an explicit five-charge counterexample has exactly 24, and six charges have 29. Computer-certified; not yet reviewed by a person.">
+<meta name="description" content="How many points of balance can a few electric charges have? Maxwell said at most (n − 1)². Foundation0's first physics study and its follow-ups give exact counts: four charges can have 11, above Maxwell's 9; an explicit five-charge counterexample has exactly 24; six charges have 29; seven have 44. Computer-checked; not yet reviewed by a person.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Maxwell&rsquo;s point charges: counting the points of balance · Foundation0">
-<meta property="og:description" content="Four charges reach Maxwell&rsquo;s bound of 9; six charges have 29, above his 25. Every count is checked by two programs that share no code. Not yet reviewed by a person.">
+<meta property="og:description" content="Four charges can have 11 points of balance, above Maxwell&rsquo;s 9; six have 29 and seven 44. Every count is checked by separately written programs. Not yet reviewed by a person.">
 <meta property="og:image" content="https://fdn0.org/assets/og.png">
 <meta property="og:url" content="https://fdn0.org/research/maxwell-charges/">
 <meta property="og:image:width" content="1200">
@@ -72,7 +72,7 @@
         <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../">Research</a></li><li aria-current="page">Maxwell&rsquo;s point charges</li></ol></nav>
         <p class="kicker"><span class="pair" aria-hidden="true"><i></i><i></i></span>Physics &middot; a physics0 project &middot; first study</p>
         <h1 class="h1">How many points of balance?</h1>
-        <p class="dek">Put a few positive electric charges in space. Between them are points where a test charge would feel no force at all. In 1873 James Clerk Maxwell wrote that n charges make at most (n&nbsp;&minus;&nbsp;1)<sup>2</sup> such points. In July 2026 that was shown false for five charges. We counted exactly what four, five and six charges can do, and a computer checks every count.</p>
+        <p class="dek">Put a few positive electric charges in space. Between them are points where a test charge would feel no force at all. In 1873 James Clerk Maxwell wrote that n charges make at most (n&nbsp;&minus;&nbsp;1)<sup>2</sup> such points. In July 2026 that was shown false for five charges. We counted exactly what four, five, six and seven charges can do, and a computer checks every count. In November a follow-up found four charges with 11, so Maxwell&rsquo;s bound fails at four charges too.</p>
         <div class="meta-row">
           <span class="badge c"><span class="ladder" data-r="1" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Computer-certified &middot; not peer reviewed</span>
           <span class="badge n">Not yet reviewed by a person</span>
@@ -80,7 +80,7 @@
           <a class="chip" href="https://github.com/Foundation-0/point-charges/tree/5b73d78f8609cd9e0162275c1b4f3f4125906ca9">point-charges at 5b73d78 &middot; 18 Oct 2026</a>
         </div>
         <p class="mc-credit"><b>Foundation0&rsquo;s own point-charges repository, a project of the <a href="https://github.com/Foundation-0/physics0">physics0</a> hub.</b> At founding member <a href="../../charter/#m-ahrazzle">Ahraz Arifuddin</a>&rsquo;s request to find new areas for Foundation0, Claude (Anthropic) chose this question, wrote the code, ran the computations and wrote it up, in one session on 18 October 2026. No person has checked it yet. What makes it checkable is that every count comes with a certificate, and two programs that share no code each confirm it.</p>
-        <p class="mc-links"><a href="https://github.com/Foundation-0/point-charges/tree/5b73d78f8609cd9e0162275c1b4f3f4125906ca9">The study</a><a href="https://github.com/Foundation-0/point-charges/blob/5b73d78f8609cd9e0162275c1b4f3f4125906ca9/NOTE.md">The note</a><a href="https://github.com/Foundation-0/point-charges/tree/5b73d78f8609cd9e0162275c1b4f3f4125906ca9/certificates">Certificates</a><a href="https://github.com/Foundation-0/physics0/blob/c647fb6f138099c28b13de3753c7e14edac0a031/AREAS.md">Where physics0 goes next</a><a href="../../ledger/#maxwell-certified-counts-four-five-six">On the Ledger</a></p>
+        <p class="mc-links"><a href="https://github.com/Foundation-0/point-charges/tree/5b73d78f8609cd9e0162275c1b4f3f4125906ca9">The study</a><a href="https://github.com/Foundation-0/point-charges/blob/5b73d78f8609cd9e0162275c1b4f3f4125906ca9/NOTE.md">The note</a><a href="https://github.com/Foundation-0/point-charges/tree/5b73d78f8609cd9e0162275c1b4f3f4125906ca9/certificates">Certificates</a><a href="https://github.com/Foundation-0/physics0/blob/c647fb6f138099c28b13de3753c7e14edac0a031/AREAS.md">Where physics0 goes next</a><a href="https://github.com/Foundation-0/f0/blob/5ef075781f5b8b97168044731ca5c31cd0b901ea/org/review/2026-11/science/threads/four-charges-eleven.md">Four charges, eleven points</a><a href="https://github.com/Foundation-0/point-charges/pull/22">Pull request #22</a><a href="../../ledger/#maxwell-certified-counts-four-five-six">On the Ledger</a></p>
       </div>
 
       <figure class="ph-fig fig frame mc-view" aria-labelledby="mv-t">
@@ -113,10 +113,10 @@
       </figure>
 
       <ul class="statrow mc-stats" aria-label="The study in numbers">
-        <li><div class="v">9</div><div class="k">points of balance for four charges, exactly Maxwell&rsquo;s bound; a 2026 paper knew of no configuration reaching (n&nbsp;&minus;&nbsp;1)<sup>2</sup> for n&nbsp;&gt;&nbsp;3</div><span class="src"><a href="https://github.com/Foundation-0/point-charges/blob/5b73d78f8609cd9e0162275c1b4f3f4125906ca9/certificates/n4-triangle-plus-centre.json">certificate</a></span></li>
+        <li><div class="v">11 &gt; 9</div><div class="k">points of balance for four charges, above Maxwell&rsquo;s bound; four separately written programs prove the count, and no person outside the project has checked it</div><span class="src"><a href="https://github.com/Foundation-0/f0/blob/5ef075781f5b8b97168044731ca5c31cd0b901ea/org/review/2026-11/science/threads/four-charges-eleven.md">note</a> &middot; <a href="https://github.com/Foundation-0/f0/blob/5ef075781f5b8b97168044731ca5c31cd0b901ea/org/review/2026-11/science/pr58-trust/four/NOTE.md">separate proof</a></span></li>
         <li><div class="v">24</div><div class="k">exactly, for an explicit five-charge counterexample to Maxwell; every point enclosed, none degenerate</div><span class="src"><a href="https://github.com/Foundation-0/point-charges/blob/5b73d78f8609cd9e0162275c1b4f3f4125906ca9/certificates/n5-abk-bipyramid.json">certificate</a></span></li>
         <li><div class="v">29 &gt; 25</div><div class="k">points of balance for six charges, beating Maxwell&rsquo;s bound for six</div><span class="src"><a href="https://github.com/Foundation-0/point-charges/blob/5b73d78f8609cd9e0162275c1b4f3f4125906ca9/certificates/n6-abk-plus-centre.json">certificate</a></span></li>
-        <li><div class="v">2</div><div class="k">programs, sharing no code, that check every certificate; both reject four deliberately corrupted ones</div><span class="src"><a href="https://github.com/Foundation-0/point-charges/blob/5b73d78f8609cd9e0162275c1b4f3f4125906ca9/verify_arb.py">verify_arb.py</a> &middot; <a href="https://github.com/Foundation-0/point-charges/blob/5b73d78f8609cd9e0162275c1b4f3f4125906ca9/tests/test_verifier_rejects.py">negative controls</a></span></li>
+        <li><div class="v">44 &gt; 36</div><div class="k">points of balance for seven charges, counted exactly; the earlier counts are each checked by programs sharing no code, which reject deliberately corrupted certificates</div><span class="src"><a href="https://github.com/Foundation-0/point-charges/blob/78593688680e58315d763928da7d4614c4f4b911/certificates/n7-abk-second-pair.json">certificate</a> &middot; <a href="https://github.com/Foundation-0/point-charges/blob/5b73d78f8609cd9e0162275c1b4f3f4125906ca9/verify_arb.py">verify_arb.py</a> &middot; <a href="https://github.com/Foundation-0/point-charges/blob/5b73d78f8609cd9e0162275c1b4f3f4125906ca9/tests/test_verifier_rejects.py">negative controls</a></span></li>
       </ul>
     </div>
   </header>
@@ -151,16 +151,16 @@
   <!-- 01 SCOREBOARD -->
   <section class="sec alt" id="scoreboard" data-index="Scoreboard" data-num="01" aria-labelledby="score-h">
     <div class="wrap">
-      <div class="sec-head"><p class="sec-label"><b>01</b><i>//</i>Scoreboard</p><span class="chip">As of 18 Oct 2026</span></div>
-      <h2 class="h2" id="score-h">Maxwell&rsquo;s bound now fails for five, six and seven charges.</h2>
-      <p class="lede">For each number of charges: Maxwell&rsquo;s bound, and the most equilibria anyone has shown. Three and four charges are still open; for eight and more no configuration above the bound is known.</p>
+      <div class="sec-head"><p class="sec-label"><b>01</b><i>//</i>Scoreboard</p><span class="chip">As of 29 Nov 2026</span></div>
+      <h2 class="h2" id="score-h">Maxwell&rsquo;s bound now fails for four to eight charges.</h2>
+      <p class="lede">For each number of charges: Maxwell&rsquo;s bound, and the most equilibria anyone has shown. Three charges are still open. Four charges fell in November. For nine and more no configuration above the bound is known.</p>
       <figure class="fig frame wide mc-score" aria-labelledby="sb-t">
         <div class="fig-head">
           <p class="fig-title" id="sb-t">The most equilibria known, against Maxwell&rsquo;s (n&nbsp;&minus;&nbsp;1)<sup>2</sup></p>
           <p class="fig-how"><b>How to read:</b> the grey line is Maxwell&rsquo;s bound. Dots are the most equilibria shown so far. A red ring marks a count from this study, and the bar at three charges is the range the true maximum could still take. Point at a mark, or focus the chart and use the arrow keys.</p>
         </div>
         <div class="fig-stage sb-stage" style="--ratio:16/8"><svg id="sb-svg" tabindex="0" role="img" aria-label="Chart of the most equilibria known for 2 to 9 charges against Maxwell's bound. Details in the table below."></svg></div>
-        <figcaption class="fig-foot"><span class="mc-cap" id="sb-cap" aria-live="polite">Five, six and seven charges are above the line. At eight and nine the best constructions tie with it.</span><span class="fig-src">Sources: Gabrielov, Novikov, Novikov and Shapiro (three charges, upper bound 6); Arathoon, Ball and Kvalheim (five and seven); this study (four, six, and the exact count for five). Full list in the table.</span></figcaption>
+        <figcaption class="fig-foot"><span class="mc-cap" id="sb-cap" aria-live="polite">Four to eight charges are above the line. At nine the best construction ties with it.</span><span class="fig-src">Sources: Gabrielov, Novikov, Novikov and Shapiro (three charges, upper bound 6); Arathoon, Ball and Kvalheim (five and seven); this study and its follow-ups (four, six, seven, and the exact count for five); a later study in the point-charges repository (lower bounds for six and eight). Full list in the table.</span></figcaption>
         <details class="twin">
           <summary>Show the numbers</summary>
           <div class="table-wrap">
@@ -170,11 +170,11 @@
               <tbody id="sb-rows">
                 <tr><th scope="row">2</th><td class="n">1</td><td class="n">1</td><td>Settled: always exactly one, between the two charges.</td></tr>
                 <tr><th scope="row">3</th><td class="n">4</td><td class="n">4</td><td>Open. At most 6 (Gabrielov, Novikov, Novikov and Shapiro, July 2026); at most 4 for equal charges (Tsai, 2015). Our scan of triangle shapes found no case above 4.</td></tr>
-                <tr><th scope="row">4</th><td class="n">9</td><td class="n">9</td><td>Open. 9 reached by an explicit configuration, certified (this study). No configuration above 9 found in our searches.</td></tr>
+                <tr><th scope="row">4</th><td class="n">9</td><td class="n">11</td><td>Maxwell false: exactly 11, all non-degenerate, proved by four separately written programs (this study&rsquo;s November follow-up; <a href="https://github.com/Foundation-0/f0/blob/5ef075781f5b8b97168044731ca5c31cd0b901ea/org/review/2026-11/science/threads/four-charges-eleven.md">note</a>). Not yet checked by a person outside the project. 9 was reached first, in October.</td></tr>
                 <tr><th scope="row">5</th><td class="n">16</td><td class="n">24</td><td>Maxwell false: at least 24 (Arathoon, Ball and Kvalheim, July 2026); an explicit instance with exactly 24, certified (this study).</td></tr>
-                <tr><th scope="row">6</th><td class="n">25</td><td class="n">29</td><td>Maxwell false: exactly 29, certified (this study).</td></tr>
-                <tr><th scope="row">7</th><td class="n">36</td><td class="n">44</td><td>Maxwell false: at least 44, by repeating the five-charge construction (Arathoon, Ball and Kvalheim, Proposition 1).</td></tr>
-                <tr><th scope="row">8</th><td class="n">49</td><td class="n">49</td><td>Tie: the seven-charge construction plus a tiny centre charge (proof sketch in our note; not certified).</td></tr>
+                <tr><th scope="row">6</th><td class="n">25</td><td class="n">31</td><td>Maxwell false: at least 31 in one configuration, by one program that proves a lower bound only (<a href="https://github.com/Foundation-0/point-charges/blob/78593688680e58315d763928da7d4614c4f4b911/studies/audit121dr2-pure-q-krawczyk-n6-n7-n8/POINT_CHARGES_N7_N8_REPORT.md">a later study in the point-charges repository</a>). Exactly 29 in the first six-charge configuration, certified in October.</td></tr>
+                <tr><th scope="row">7</th><td class="n">36</td><td class="n">44</td><td>Maxwell false: at least 44, by repeating the five-charge construction (Arathoon, Ball and Kvalheim, Proposition 1); exactly 44, counted by three separately written programs (this study).</td></tr>
+                <tr><th scope="row">8</th><td class="n">49</td><td class="n">51</td><td>Maxwell false: at least 51, by one program that proves a lower bound only (<a href="https://github.com/Foundation-0/point-charges/blob/78593688680e58315d763928da7d4614c4f4b911/studies/audit121dr2-pure-q-krawczyk-n6-n7-n8/POINT_CHARGES_N7_N8_REPORT.md">a later study in the point-charges repository</a>). The seven-charge construction plus a tiny centre charge gives exactly 49 (certified in the November follow-up).</td></tr>
                 <tr><th scope="row">9</th><td class="n">64</td><td class="n">64</td><td>Tie: the construction repeated a third time (Arathoon, Ball and Kvalheim, Proposition 1).</td></tr>
               </tbody>
             </table>
@@ -341,7 +341,7 @@
     <div class="wrap">
       <div class="sec-head"><p class="sec-label"><b>04</b><i>//</i>Still open</p><span class="chip">Evidence, not proof</span></div>
       <h2 class="h2" id="open-h">Three charges, four charges, and many.</h2>
-      <p class="lede">Maxwell may still be right for three and four charges, and may be right again for large numbers of charges. Here is what we looked at, and what we found.</p>
+      <p class="lede">Maxwell may still be right for three charges, and may be right again for large numbers of charges. Four charges were open here until November. Here is what we looked at, and what we found.</p>
       <div class="mc-cols three">
         <div class="prose">
           <h3>Three charges</h3>
@@ -349,7 +349,8 @@
         </div>
         <div class="prose">
           <h3>Four charges</h3>
-          <p>No four-charge configuration with more than 9 turned up in several searches, together tens of thousands of configurations. They included a fine scan of the symmetric family, random sampling across many scales, hill-climbing, and a least-squares search for four 1-saddles sharing one set of charges, which never converged. A local model explains the ceiling: one small charge in a smooth field can create at most 4 nearby points, or 6 with symmetry, so &ldquo;three charges plus one&rdquo; stops at 9.</p>
+          <p><b>Update, November 2026:</b> four charges can have 11. Random search could not find it: the region with 11 survives changes of only about one part in a million. A follow-up solved for a point where the field is unusually flat and unfolded it into 11 separate points of balance, 7 of one kind and 4 of the other. Four separately written programs prove the count, one with no floating point at all; all were written by AI agents of one family, and no person outside the project has checked it. The count 11 for a regular tetrahedron was in print for a related potential (Gabrielov, Novikov and Shapiro, 2007); no earlier report of more than 9 for the Coulomb potential was found on 15 November. One later study in the point-charges repository credits an August 2026 construction by Shiva Kintali, but gives no reference we could find. If you know it, please <a href="https://github.com/Foundation-0/point-charges/issues">tell us</a>. <a href="https://github.com/Foundation-0/f0/blob/5ef075781f5b8b97168044731ca5c31cd0b901ea/org/review/2026-11/science/threads/four-charges-eleven.md">The note</a>, <a href="https://github.com/Foundation-0/f0/blob/5ef075781f5b8b97168044731ca5c31cd0b901ea/org/review/2026-11/science/pr58-trust/four/NOTE.md">the separate proof</a> and <a href="https://github.com/Foundation-0/f0/blob/5ef075781f5b8b97168044731ca5c31cd0b901ea/org/review/2026-11/science/pr58-trust/LITERATURE.md">the literature check</a>.</p>
+          <p><b>Before that, in October:</b> no four-charge configuration with more than 9 turned up in several searches, together tens of thousands of configurations. They included a fine scan of the symmetric family, random sampling across many scales, hill-climbing, and a least-squares search for four 1-saddles sharing one set of charges, which never converged. A local model explains the ceiling: one small charge in a smooth field can create at most 4 nearby points, or 6 with symmetry, so &ldquo;three charges plus one&rdquo; stops at 9. That model is why the search failed: 11 needs all four charges to move together.</p>
         </div>
         <div class="prose">
           <h3>Many charges</h3>
