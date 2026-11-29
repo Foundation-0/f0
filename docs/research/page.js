@@ -109,13 +109,14 @@
       loop: [
         ['24 → 29', 'a tiny charge placed on the symmetric centre of the five-charge counterexample turns one point of balance into six', 'point-charges NOTE.md, Proposition 2'],
         ['2', 'verifiers that share no code (float intervals; Arb balls and exact fractions) confirm 4, 9, 24 and 29; four corrupted certificates are rejected', 'point-charges verify_arb.py, tests/test_verifier_rejects.py'],
+        ['9 → 11', 'four charges: a later pass solved for a flat point of the field and unfolded it, giving 11 balance points; it is in a draft pull request to point-charges (#22), not yet merged', 'f0 org/review/2026-11/science/threads/four-charges-eleven.md'],
         ['0', 'people have reviewed it so far; its novelty was checked by web search only', 'point-charges NOTE.md, section 5']
       ],
       stats: [
-        { value: '9', label: 'points of balance for four charges: exactly Maxwell’s bound, which a 2026 paper knew no configuration to reach for n > 3', source: 'certificates/n4-triangle-plus-centre.json', href: 'https://github.com/Foundation-0/point-charges/blob/5b73d78f8609cd9e0162275c1b4f3f4125906ca9/certificates/n4-triangle-plus-centre.json' },
+        { value: '11 > 9', label: 'points of balance for four charges, above Maxwell’s bound: proved by four separately written programs, all by AI agents of one family; no person outside has checked it', source: 'f0 review record, four-charges-eleven.md', href: 'https://github.com/Foundation-0/f0/blob/5ef075781f5b8b97168044731ca5c31cd0b901ea/org/review/2026-11/science/threads/four-charges-eleven.md' },
         { value: '24', label: 'exactly, for an explicit five-charge counterexample to Maxwell (bound 16): every point enclosed, none degenerate', source: 'certificates/n5-abk-bipyramid.json', href: 'https://github.com/Foundation-0/point-charges/blob/5b73d78f8609cd9e0162275c1b4f3f4125906ca9/certificates/n5-abk-bipyramid.json' },
         { value: '29 > 25', label: 'points of balance for six charges, above Maxwell’s bound for six', source: 'certificates/n6-abk-plus-centre.json', href: 'https://github.com/Foundation-0/point-charges/blob/5b73d78f8609cd9e0162275c1b4f3f4125906ca9/certificates/n6-abk-plus-centre.json' },
-        { value: '2', label: 'verifiers that share no code; both reject four deliberately corrupted certificates', source: 'verify_arb.py · tests/test_verifier_rejects.py', href: 'https://github.com/Foundation-0/point-charges/blob/5b73d78f8609cd9e0162275c1b4f3f4125906ca9/verify_arb.py' }
+        { value: '44 > 36', label: 'points of balance for seven charges, counted exactly in the second step of the July 2026 construction', source: 'certificates/n7-abk-second-pair.json', href: 'https://github.com/Foundation-0/point-charges/blob/78593688680e58315d763928da7d4614c4f4b911/certificates/n7-abk-second-pair.json' }
       ] },
     'mobius-x1': {
       acc: '--acc-mobius', field: 'Circuits', who: 'Swapnil Jain + Aska',

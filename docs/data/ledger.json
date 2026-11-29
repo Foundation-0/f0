@@ -1,5 +1,5 @@
 {
- "updated": "2026-10-18",
+ "updated": "2026-11-29",
  "milestones": [
   {
    "id": "dendral-structure-elucidation",
@@ -11214,7 +11214,7 @@
     "before": "16, conjectured maximum (Maxwell 1873; Gabrielov, Novikov, Shapiro 2007)",
     "after": "at least 24"
    },
-   "why_it_matters": "A claim from a classic 1873 physics treatise falls to a construction an AI suggested. The three- and four-charge cases remain open.",
+   "why_it_matters": "A claim from a classic 1873 physics treatise falls to a construction an AI suggested. Three charges remain open; four charges fell in November 2026.",
    "ai_systems": [
     "GPT-5.6 Sol (OpenAI)"
    ],
@@ -12796,7 +12796,7 @@
     "before": "25, Maxwell's bound (five-charge counterexample plus one far charge)",
     "after": "29, certified exactly"
    },
-   "why_it_matters": "Exact, machine-checked counts replace existence arguments, and Maxwell's bound now fails for six charges too. Four charges remain open; no counterexample turned up in extensive searches.",
+   "why_it_matters": "Exact, machine-checked counts replace existence arguments, and Maxwell's bound now fails for six charges too. Four charges stayed open here until November, when 11 was found (see the 15 November 2026 entry).",
    "ai_systems": [
     "Claude (Anthropic)"
    ],
@@ -12828,6 +12828,283 @@
     "ahrazzle"
    ],
    "page": "research/maxwell-charges/"
+  },
+  {
+   "id": "asassn-21co-century-plate-eclipses",
+   "date": "2026-10-18",
+   "date_basis": "announcement",
+   "title": "Harvard plates from 1902 and 1985 pin down a star that dims once every 11.9 years",
+   "domain": "astronomy-space",
+   "subfield": "variable stars; archival photographic plates",
+   "summary": "Claude searched a century of Harvard plates (DASCH) for past eclipses of ASASSN-21co, a star that dims once every 11.9 years. It found eclipses in 1985 and, on one plate, 1902. The plate period alone predicts the 2009 and 2021 eclipses. All four give a period of 4,343.3 ± 1.1 days and the next eclipse on 3 February 2033.",
+   "before_after": {
+    "metric": "Eclipses of ASASSN-21co on record",
+    "before": "2 (2009 and 2021, modern surveys)",
+    "after": "4, back to 1902, with a dated prediction for 2033"
+   },
+   "why_it_matters": "Stars that eclipse once a decade hide large, cold companions or discs, and a century of plates multiplies their observed eclipses. The 2033 date is a test anyone with a small southern telescope can make.",
+   "ai_systems": [
+    "Claude (Anthropic)"
+   ],
+   "organizations": [
+    "Foundation0 (plate-eclipses repository)",
+    "DASCH, Harvard College Observatory (data)"
+   ],
+   "ai_role": "originator",
+   "evidence": "claimed",
+   "contested": false,
+   "contested_note": "No person has checked it. The 1902 eclipse rests on one plate, and the timing errors of the 2009 and 2021 eclipses are assumed, because their sources give only dates. The period was first published by Rowan et al. (2021).",
+   "significance": 1,
+   "sources": [
+    {
+     "label": "Foundation-0/plate-eclipses: README (result and checks)",
+     "url": "https://github.com/Foundation-0/plate-eclipses/blob/c0b7b0b6260f67d1a6964465bd3164283d1c73f7/README.md"
+    },
+    {
+     "label": "Period scan against 40 null runs",
+     "url": "https://github.com/Foundation-0/plate-eclipses/blob/c0b7b0b6260f67d1a6964465bd3164283d1c73f7/results/period_scan_asassn21co.txt"
+    },
+    {
+     "label": "Rowan et al. 2021, the published period (arXiv:2107.00662)",
+     "url": "https://arxiv.org/abs/2107.00662"
+    }
+   ],
+   "foundation0": true,
+   "foundation0_note": "Foundation0's own plate-eclipses repository, part of its astr0 hub. Claude (Anthropic) designed, ran and wrote up the pilot in one session; a founding member chose the direction. No person has checked the result yet.",
+   "foundation0_members": [
+    "ahrazzle"
+   ]
+  },
+  {
+   "id": "gf7-linear-code-upper-bounds-delsarte",
+   "date": "2026-10-25",
+   "date_basis": "announcement",
+   "title": "Exact certificates lower the best known upper bounds for codes over GF(7)",
+   "domain": "mathematics",
+   "subfield": "coding theory",
+   "summary": "OpenAI Codex built an exact linear-programming (Delsarte) certificate that no linear [55,10,40] code over GF(7) exists, lowering four entries of the standard codetables.de tables by one. A later scan, in an open pull request, gives 1,519 certificates that lower 2,418 displayed upper bounds over GF(7), GF(8) and GF(9) and settle three GF(9) entries exactly.",
+   "before_after": {
+    "metric": "Upper bound on minimum distance, linear [55,10] code over GF(7)",
+    "before": "40 (codetables.de, 25 Oct 2026)",
+    "after": "39, by an exact certificate"
+   },
+   "why_it_matters": "These tables are what engineers and coding theorists consult for the best possible error-correcting codes. Each certificate is exact, so anyone can recheck it.",
+   "ai_systems": [
+    "OpenAI Codex (GPT-6)"
+   ],
+   "organizations": [
+    "Foundation0 (gfq-codes repository)"
+   ],
+   "ai_role": "originator",
+   "evidence": "claimed",
+   "contested": false,
+   "contested_note": "No person has reviewed it. The method (Delsarte, 1973) is classical, and some table bounds may simply be stale. Two checkers that share no code accept the first result; nothing has been sent to the table maintainer. The 2,418-entry scan is in an unmerged pull request.",
+   "significance": 1,
+   "sources": [
+    {
+     "label": "Foundation-0/gfq-codes: proof and limits",
+     "url": "https://github.com/Foundation-0/gfq-codes/blob/6b4faac335664864443c37b3dd9aa6459b2bbf16/results/gf7-upper-bounds/PROOF.md"
+    },
+    {
+     "label": "Exact certificates",
+     "url": "https://github.com/Foundation-0/gfq-codes/blob/6b4faac335664864443c37b3dd9aa6459b2bbf16/results/gf7-upper-bounds/certificate.json"
+    },
+    {
+     "label": "Pull request 19: the GF(7), GF(8) and GF(9) scan",
+     "url": "https://github.com/Foundation-0/gfq-codes/pull/19"
+    }
+   ],
+   "foundation0": true,
+   "foundation0_note": "Foundation0's own gfq-codes repository, part of its math0 hub. OpenAI Codex (GPT-6), working for founding member Ahraz Arifuddin, did the search, the certificates and the write-up. Human review is pending.",
+   "foundation0_members": [
+    "ahrazzle"
+   ]
+  },
+  {
+   "id": "hardin-empirical-recurrences-proved",
+   "date": "2026-10-25",
+   "date_basis": "announcement",
+   "title": "Eleven counting formulas the OEIS lists as empirical get exact proofs",
+   "domain": "mathematics",
+   "subfield": "enumerative combinatorics",
+   "summary": "OpenAI Codex built an exact state model for binary arrays with at most one occupied edge, and proved eleven recurrences that R. H. Hardin found by computer and the OEIS still marks as empirical (A268881 to A268885, A268989 to A268994). A later draft pull request proves 238 more and a rule that explains them: one defect squares the recurrence.",
+   "before_after": {
+    "metric": "Hardin recurrences in this family with a proof",
+    "before": "0 (listed as empirical)",
+    "after": "11 (and 238 more in a draft pull request)"
+   },
+   "why_it_matters": "The OEIS holds thousands of formulas guessed by computer. A replayable route from guess to proof, with certificates, could clear many of them.",
+   "ai_systems": [
+    "OpenAI Codex (GPT-6)"
+   ],
+   "organizations": [
+    "Foundation0 (finite-state-proofs repository)"
+   ],
+   "ai_role": "originator",
+   "evidence": "claimed",
+   "contested": false,
+   "contested_note": "Awaiting human review. Two separately written verifiers and corruption tests pass; it is not a Lean formalisation. The 238 further proofs and the squaring rule are in an unmerged draft pull request that names no AI model.",
+   "significance": 1,
+   "sources": [
+    {
+     "label": "Foundation-0/finite-state-proofs: README and result",
+     "url": "https://github.com/Foundation-0/finite-state-proofs/blob/9eeb3da2cdd6ba6b100ac24d23b32c369c0db8ec/README.md"
+    },
+    {
+     "label": "Pull request 5: 238 more proofs and the square law (draft)",
+     "url": "https://github.com/Foundation-0/finite-state-proofs/pull/5"
+    },
+    {
+     "label": "OEIS A268881",
+     "url": "https://oeis.org/A268881"
+    }
+   ],
+   "foundation0": true,
+   "foundation0_note": "Foundation0's own finite-state-proofs repository. OpenAI Codex (GPT-6), working for founding member Ahraz Arifuddin, built the state model, computed the certificates and wrote the proof and tests. Human sign-off is pending.",
+   "foundation0_members": [
+    "ahrazzle"
+   ]
+  },
+  {
+   "id": "laman-l880-all-880-realizations-real",
+   "date": "2026-11-11",
+   "date_basis": "announcement",
+   "title": "All 880 shapes of a 10-vertex rigid framework can be real at once",
+   "domain": "mathematics",
+   "subfield": "rigidity theory; real algebraic geometry",
+   "summary": "AI models certified bar lengths at which all 880 complex realizations of the 10-vertex Laman graph L880 are real, up from 860 certified in 2018. That raises the growth rate of real planar realizations to 440^(1/7) ≈ 2.3858 per vertex. A follow-up certifies all 2,288 for an 11-vertex graph, giving 1144^(1/8) ≈ 2.4116.",
+   "before_after": {
+    "metric": "Real realizations certified for the graph L880",
+    "before": "860 (Bartzos et al. 2018; 868 found numerically)",
+    "after": "880, every complex solution"
+   },
+   "why_it_matters": "How many shapes a rigid framework can take bounds problems in robotics, molecular geometry and sensor networks. It shows these frameworks reach their complex maximum in practice.",
+   "ai_systems": [
+    "Gemini (Google)",
+    "Claude (Anthropic)",
+    "Grok (xAI)",
+    "OpenAI models",
+    "Muse"
+   ],
+   "organizations": [
+    "Foundation0 (rigid-realizations repository)"
+   ],
+   "ai_role": "originator",
+   "evidence": "claimed",
+   "contested": false,
+   "contested_note": "Pending independent verification. Two exact verifiers and a blind re-check with no shared code accept L880; that re-check says the status stays claimed. The 868-to-880 search cannot be rerun from the repository. The paper's Zenodo DOI is reserved, not published.",
+   "significance": 1,
+   "sources": [
+    {
+     "label": "Foundation-0/rigid-realizations: README and results table",
+     "url": "https://github.com/Foundation-0/rigid-realizations/blob/1fedb11997c5ea7ce2df17a2fad9e4c40f7266a2/README.md"
+    },
+    {
+     "label": "Blind re-check of the L880 certificate",
+     "url": "https://github.com/Foundation-0/rigid-realizations/blob/1fedb11997c5ea7ce2df17a2fad9e4c40f7266a2/rigid_realizations_l880_pr_bundle/results/l880-blind-recheck/RESULT.md"
+    },
+    {
+     "label": "L2288: all 2,288 real (proof)",
+     "url": "https://github.com/Foundation-0/rigid-realizations/blob/1fedb11997c5ea7ce2df17a2fad9e4c40f7266a2/rigid_realizations_l880_pr_bundle/results/l2288-all-2288-real/PROOF.md"
+    }
+   ],
+   "foundation0": true,
+   "foundation0_note": "Foundation0's own rigid-realizations repository. Directed by founding member Ahraz Arifuddin; models from several families did the search, certificates and checks.",
+   "foundation0_members": [
+    "ahrazzle"
+   ]
+  },
+  {
+   "id": "four-point-charges-eleven-equilibria",
+   "date": "2026-11-15",
+   "date_basis": "announcement",
+   "title": "Four point charges with 11 balance points: Maxwell's bound fails at four charges",
+   "domain": "physics",
+   "subfield": "mathematical physics (electrostatics)",
+   "summary": "AI agents solved for a point where the field of four positive charges is unusually flat, and unfolded it into 11 separate balance points. Maxwell's 1873 bound for four charges is 9. Four separately written programs prove the count exactly, one using only integers and fractions. A five-decimal configuration is short enough to type in.",
+   "before_after": {
+    "metric": "Most balance points known for four positive point charges",
+    "before": "9, Maxwell's bound (Foundation0, October 2026)",
+    "after": "11, proved exactly"
+   },
+   "why_it_matters": "Maxwell's bound now fails from four charges up; three charges is the last small case open. The 11 points were found by solving for them, not by search: random searches had never come close.",
+   "ai_systems": [
+    "AI agents (the review record names no model)"
+   ],
+   "organizations": [
+    "Foundation0 (organisation review; point-charges repository)"
+   ],
+   "ai_role": "originator",
+   "evidence": "claimed",
+   "contested": false,
+   "contested_note": "No person outside the project has checked it, and every checker was written by AI agents of one family. A literature check found no earlier Coulomb report above 9. A later study in point-charges credits an August 2026 construction by Shiva Kintali, with no reference we could find. In draft PR 22 there.",
+   "significance": 2,
+   "sources": [
+    {
+     "label": "Foundation-0/f0: four charges, eleven balance points",
+     "url": "https://github.com/Foundation-0/f0/blob/5ef075781f5b8b97168044731ca5c31cd0b901ea/org/review/2026-11/science/threads/four-charges-eleven.md"
+    },
+    {
+     "label": "A separate proof with no floating point",
+     "url": "https://github.com/Foundation-0/f0/blob/5ef075781f5b8b97168044731ca5c31cd0b901ea/org/review/2026-11/science/pr58-trust/four/NOTE.md"
+    },
+    {
+     "label": "Literature check",
+     "url": "https://github.com/Foundation-0/f0/blob/5ef075781f5b8b97168044731ca5c31cd0b901ea/org/review/2026-11/science/pr58-trust/LITERATURE.md"
+    },
+    {
+     "label": "Foundation-0/point-charges pull request 22",
+     "url": "https://github.com/Foundation-0/point-charges/pull/22"
+    }
+   ],
+   "foundation0": true,
+   "foundation0_note": "Found in Foundation0's November organisation review, which Aska Digital's AI agents ran for founding member Ahraz Arifuddin, and offered to Foundation0's point-charges repository. No person has reviewed it yet.",
+   "foundation0_members": [
+    "ahrazzle"
+   ],
+   "page": "research/maxwell-charges/"
+  },
+  {
+   "id": "f8-to-e8-bar-preserving-fold",
+   "date": "2026-11-20",
+   "date_basis": "announcement",
+   "title": "A rigid-bar motion folds an 8-dimensional packing into E8, the densest",
+   "domain": "mathematics",
+   "subfield": "discrete geometry; sphere packing",
+   "summary": "An AI agent swarm gave an explicit continuous motion of an 8-dimensional framework of balls and bars, from a cubic arrangement (F8) to E8, the densest packing in eight dimensions. No bar changes length and no balls overlap at any instant, by an exact certificate. The incentre-lattices preprint listed such motions as open.",
+   "why_it_matters": "It extends the cab-to-fcc fold of the incentre lattice from three dimensions to eight, ending at the packing Viazovska proved optimal in 2016.",
+   "ai_systems": [
+    "AI agent swarm (Aletheia, Cave Expedition)",
+    "Claude (Anthropic): outside check"
+   ],
+   "organizations": [
+    "Foundation0 (cave-expedition; incentre-lattices pull request 106)"
+   ],
+   "ai_role": "originator",
+   "evidence": "claimed",
+   "contested": false,
+   "contested_note": "A separate team of AI agents recomputed the whole certificate and kept the novelty label at 'N2, medium confidence', after a bounded prior-art search (Conway and Sloane not read). No person has reviewed it. The work sits in an unmerged pull request.",
+   "significance": 1,
+   "sources": [
+    {
+     "label": "Proof (incentre-lattices pull request 106)",
+     "url": "https://github.com/Foundation-0/incentre-lattices/blob/33ff6da0c52b2fb3023ca06d200eab1bec32c0a3/results/expedition-dn-e8-folds/E8_SPINOR_FOLD_PROOF.md"
+    },
+    {
+     "label": "Outside check and rulings (cave-expedition)",
+     "url": "https://github.com/Foundation-0/cave-expedition/blob/3156ffc6daaac741e00595255b8b13c679f4c2b4/verification/outside/OUTSIDE_AUDIT.md"
+    },
+    {
+     "label": "Audit ledger with outside rulings",
+     "url": "https://github.com/Foundation-0/cave-expedition/blob/3156ffc6daaac741e00595255b8b13c679f4c2b4/README.md"
+    }
+   ],
+   "foundation0": true,
+   "foundation0_note": "From the Cave Expedition, an AI agent run across Foundation-0 repositories, on founding member Ahraz Arifuddin's incentre lattice. A second AI team checked it; no person has.",
+   "foundation0_members": [
+    "ahrazzle"
+   ],
+   "page": "research/incentre-lattice/"
   }
  ]
 }

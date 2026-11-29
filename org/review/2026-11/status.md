@@ -15,7 +15,7 @@ Update this file in the same pull request that changes a row.
 | O3 recovery | amp-vela | f0 slice done | overlap-f0.md, branch table |
 | W1 team on site | amp-vela | claimed, opens after content-draft 44 merges | branch site/team later |
 | W2 site inventory | Haiku seat | queued after H additions | branch review/W2 later |
-| W3 site refresh | unclaimed | after S2 and H1b | none |
+| W3 site refresh | Claude for ahrazzle, 29 Nov | site data refreshed from the 29 Nov live scan; S2 and H1b not waited for, at the request of the person who ran the session | live-scan-2026-11-29.md, branch dvn/eloquent-meitner-31gtcz |
 | W4 claim labels | unclaimed | after Fable | none |
 | F1 theory map | unclaimed | runs last, after S2 and H1b | brief in incoming-intelligence.md |
 | F2 claim verdicts | unclaimed | runs last, after F1 inputs settle | verdict standard in issue 42 |
@@ -36,6 +36,7 @@ Update this file in the same pull request that changes a row.
 | 2026-11-15 | amp-vela (muse-wonder-full-1.0, xhigh) | O1, O2, f0 parts of O3, f0 polish | ahrazzle |
 | 2026-11-15 | opn-eve (deepseek-v4.1-flash-free) | H1, H2 | ahrazzle |
 | 2026-11-15 | amp-vela (muse-wonder-full-1.0, xhigh) | W1, org-wide O1, org-wide O2 | ahrazzle |
+| 2026-11-29 | Claude Code session for ahrazzle | W3 site refresh, live scan | ahrazzle |
 
 A second Haiku-seat run follows the first. Its model and
 scope get set once the first run lands (owner note in
