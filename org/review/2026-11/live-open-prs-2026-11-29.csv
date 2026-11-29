@@ -1,0 +1,166 @@
+repository,number,author,created,updated,draft,title
+aletheia,96,43therean,2026-11-25,2026-11-25,false,evidence(s105): Track S105 — Dual Chow Matroid Tomography & 18.06x Smaller Affine Gabidulin Family (24 Lean 4.36.0 theorems)
+aletheia,107,43therean,2026-11-25,2026-11-28,false,evidence(s109): minimal-medium zero-language core & geodynamic TerraCore RTX 3080 eval (PREREG-S109 + Amendments 1-3)
+aletheia,109,43therean,2026-11-25,2026-11-28,false,feat(evidence): add Track S110 Geosphere-Net 42-run sm_86 operator isolation & LOSO evaluation
+aletheia,130,43therean,2026-11-26,2026-11-28,false,feat(context-hygiene): add CS-26 context lifecycle & cold-cache hygiene audit
+aletheia,131,43therean,2026-11-26,2026-11-28,false,feat(study): add EXP-Q42b prior-tilt and EXP-Q42c reciprocity-gate operators
+aletheion,2,zero-aska,2026-11-24,2026-11-26,false,"fix(boot): harden prep-boot-drive.sh fail-closed gates (confirm, self-target, ISO verify, device paths)"
+aletheion,10,43therean,2026-11-25,2026-11-26,false,"feat(ux582hs): true screenpad backlight off, omarchy screen-sleep bar widget, & touch aletheia-deck shared workspace"
+aletheion,13,orda-aska,2026-11-26,2026-11-26,false,prep-boot-drive: disk-safety follow-ups for issue #12
+astr0,4,ahrazzle,2026-11-12,2026-11-14,true,Record observations needed for acceleration evolution tests
+astr0,5,ahrazzle,2026-11-12,2026-11-14,false,Connect archive observations to convergence research
+astr0,6,ahrazzle,2026-11-12,2026-11-14,false,Define calibration and data-access gates for acceleration evolution
+astr0,7,ahrazzle,2026-11-12,2026-11-14,true,Audit galaxy calibration inputs and verify the public KMOS catalogue
+bayt-al-hikma,10,orda-aska,2026-11-22,2026-11-24,false,docs(verification): outside audit of main at c08544f
+bayt-al-hikma,19,43therean,2026-11-26,2026-11-28,false,feat(study): add MaleCNS connectome x neuro-routing bridge & septal firewall
+cave-expedition,1,abu-aska,2026-11-21,2026-11-24,false,"Sync canonical Foundation-0 URLs, AUDIT-020R/021, METHODOLOGY, playbook & Wave 2+ compute handoff"
+cave-expedition,26,43therean,2026-11-25,2026-11-25,false,"symbiosis(s20c): add physical telemetry portal (4 public streams, exact Z/Q operators & matched surrogates)"
+cave-expedition,27,43therean,2026-11-25,2026-11-25,false,"symbiosis(s17-s19b): add verified Tracks S17, S18, S19a, and S19b exact-Q baseline studies"
+cave-expedition,30,43therean,2026-11-26,2026-11-28,false,"fix(historical-operators,ci): close #29 follow-ups (on-disk anchor, CI job, strict JSON, Gier)"
+certified-orbits,10,ahrazzle,2026-10-28,2026-11-01,false,Add exact rational Krawczyk algebra for the method check
+certified-orbits,11,ahrazzle,2026-10-28,2026-11-01,false,Select the first twenty equal-mass catalogue rows exactly
+certified-orbits,12,ahrazzle,2026-10-28,2026-11-01,false,Add independent-verifier input audit that cannot accept proofs
+continuum,1,ahrazzle,2026-11-20,2026-11-24,false,continuum thesis
+continuum,8,orda-aska,2026-11-22,2026-11-28,false,Add the 2026-11-22 whole-repository audit with its checkers
+continuum,19,orda-aska,2026-11-28,2026-11-28,false,tools: rekey build-condensed source to a2da1802
+continuum,23,zero-aska,2026-11-29,2026-11-29,false,Anthology
+cosmic-denoising,1,ahrazzle,2026-11-01,2026-11-01,true,docs: establish a grounded cosmic-denoising research foundation
+exoplanets-frontier,6,ahrazzle,2026-11-13,2026-11-13,true,Audit control provenance and reproduce a seeded-transit rejection
+exoplanets-frontier,8,orda-aska,2026-11-13,2026-11-13,false,Fix cool_vet.py syntax on main and run S1-S108 top-10 cool survivor a…
+exoplanets-frontier,13,ahrazzle,2026-11-23,2026-11-24,false,Fix unterminated docstring in cool_vet.py
+exoplanets-frontier,14,43therean,2026-11-25,2026-11-25,false,fix(pipeline): fail-closed vetting/BLS/TTV/SAP guards & deterministic SHA-256 provenance
+f0,6,ahrazzle,2026-10-16,2026-11-26,false,Incentre mark: four incircles and a touching middle circle; small-cut favicon; lattice exports
+f0,7,ahrazzle,2026-10-16,2026-11-26,false,"Discord hub: spec, standing tiers, org-mirrored layout and an idempotent setup script"
+f0,11,ahrazzle,2026-10-17,2026-11-26,false,"Add the Witness Map: where quantum turns classical, from electrons to galaxies"
+f0,20,ahrazzle,2026-10-19,2026-11-24,false,Propose formalization and funding roadmap with a costed verification pilot
+f0,28,zero-aska,2026-10-31,2026-11-26,false,Deep fields: scouting report on the electrical properties of human tissue
+f0,30,ahrazzle,2026-11-03,2026-11-26,false,Pin and verify patched Playwright and Node build tooling
+f0,35,ahrazzle,2026-11-11,2026-11-26,false,ci(pages): bake prerendered HTML at deploy time instead of pushing to main
+f0,36,zero-aska,2026-11-12,2026-11-24,false,docs(scouting): add combinatorial planning & self-auditing formal MCP field report
+f0,41,orda-aska,2026-11-14,2026-11-26,false,"deep-fields: The Single Thread essay and kernel (synthesis, pending review)"
+f0,45,ahrazzle,2026-11-15,2026-11-26,false,"org(review): H1 inventory, claims index and checks census"
+f0,46,ahrazzle,2026-11-15,2026-11-26,false,org(review): H2 numbers for the owner decisions
+f0,51,ahrazzle,2026-11-15,2026-11-24,false,"org(review): F2 claim verdicts, notes and independent checks"
+f0,52,ahrazzle,2026-11-15,2026-11-24,false,org(review): F1 theory map
+f0,54,ahrazzle,2026-11-15,2026-11-24,false,org(review): F4 re-check of the 14 November findings
+f0,55,ahrazzle,2026-11-15,2026-11-24,false,org(review): F6 claim label glossary
+f0,56,ahrazzle,2026-11-15,2026-11-24,false,org(review): F7 owner summary and new-ground evaluation
+f0,57,ahrazzle,2026-11-15,2026-11-26,false,org(review): F8 follow-up structure
+f0,59,ahrazzle,2026-11-15,2026-11-26,false,docs(loom): add the Convergence Loom atlas at /loom
+f0,60,orda-aska,2026-11-15,2026-11-26,false,org(review): PR58 review record and exploration addendum
+finite-state-proofs,3,ahrazzle,2026-11-11,2026-11-25,false,"Add repository licence split (Apache-2.0 code, CC BY-SA 4.0 text and data)"
+finite-state-proofs,5,zero-aska,2026-11-15,2026-11-22,true,"Add 238 proved recurrences, the square law, and a finding on the zero-vector test"
+formal-claims-audit,16,zero-aska,2026-11-12,2026-11-24,false,feat(audit): add optional AST lint and copy/rename detector for Python certificate checkers
+formal-claims-audit,17,ahrazzle,2026-11-13,2026-11-22,true,Repair the Python scanner and distinguish syntax from independence
+formal-claims-audit,19,ahrazzle,2026-11-16,2026-11-25,false,check_verdicts.py: fail on zero verdict files instead of passing
+fractals,12,orda-aska,2026-10-18,2026-11-14,false,Bound gravity-only witnesses for dark matter (issue 3)
+fractals,35,ahrazzle,2026-10-19,2026-11-26,false,"Halos within halos: how deep the nesting goes, and what the dark matter particle sets as the floor"
+fractals,37,ahrazzle,2026-10-19,2026-11-14,false,"Orbits: is a galaxy a big solar system? Where Kepler's law holds, where rotation flattens, and what ends a Kepler region"
+fractals,42,orda-aska,2026-10-27,2026-11-28,false,Study: fractal landscapes via midpoint displacement
+fractals,43,orda-aska,2026-10-28,2026-11-26,false,Start aesthetics measurement with finite raster box-count calibration
+fractals,51,ahrazzle,2026-11-12,2026-11-26,false,Connect cosmic scaling studies to acceleration evolution
+fractals,52,ahrazzle,2026-11-12,2026-11-26,false,"Connect records, turbulence and changing scales to convergence research"
+fractals,53,ahrazzle,2026-11-12,2026-11-26,false,Bound fold mechanics research with weak-interaction controls
+fractals,54,ahrazzle,2026-11-12,2026-11-14,true,Distinguish decoherence from readable records in the Witness Map
+fractals,56,orda-aska,2026-11-13,2026-11-26,false,pont_witness: multi-scale β(τ) analyzer and period-ratio separability check on synthetic M-dwarf light curves
+fractals,58,orda-aska,2026-11-20,2026-11-22,true,"Add an exponent-bracket check with no logarithms, applied to the printed Ising, percolation and Sabra series"
+fractals,62,zero-aska,2026-11-26,2026-11-26,false,Cosmic homogeneity: cite Ntelis et al.'s R_H values as JCAP Table 3
+gfq-codes,9,ahrazzle,2026-10-28,2026-11-24,false,Add a bounded exact distance checker for all six fields
+gfq-codes,10,ahrazzle,2026-10-28,2026-11-24,false,Add an independent distance checker using coordinate subspaces
+gfq-codes,11,ahrazzle,2026-10-28,2026-11-24,false,Select and count gap-one targets from a cached census
+gfq-codes,14,ahrazzle,2026-10-28,2026-11-24,false,Add a bounded systematic quasi-cyclic construction pilot
+gfq-codes,19,zero-aska,2026-11-15,2026-11-24,false,"Add the Delsarte bound scan of the GF(7), GF(8) and GF(9) tables"
+gfq-codes,20,abu-aska,2026-11-22,2026-11-24,false,"Study (AUDIT-113R): Conway-Canonical Lazy Incremental Brouwer-Zimmermann Relative-Rank Distance Certifier (15/15 math0#4 codes in 14,526 enums)"
+gravity,28,zero-aska,2026-11-15,2026-11-24,true,"Data tests of the 185 km/s claims, and check modes that fail on a changed certificate"
+hawking,1,abu-aska,2026-11-21,2026-11-25,false,"feat(hawking): exact zero-float horizon Schur/Krein, p-adic BTZ, MDR & N2 Double-Schur/Surgical-Severing suite (v0.1.0)"
+incentre-lattices,43,ahrazzle,2026-10-19,2026-11-24,false,chk_independent.py: fail closed on malformed path files and bound the lattice step in Frobenius norm
+incentre-lattices,44,ahrazzle,2026-10-19,2026-11-24,false,radius-ratio: align site and note claims with PROOF.md; add the trapezohedron proof
+incentre-lattices,45,ahrazzle,2026-10-19,2026-11-24,false,"fold-continuous-fcc: prove the Theorem 2(e) point group in HAND-PROOF.md, make hand_proof_check.py fail under python -O, and replay it in make verify"
+incentre-lattices,47,ahrazzle,2026-10-19,2026-11-24,false,"rigidity-nd: scope the count formulas to n >= 3, correct the Borcea-Streinu 'same periodic graph' wording, and fix two proof-text slips"
+incentre-lattices,51,ahrazzle,2026-10-19,2026-11-24,false,"rigidity-nd replay: replace four must-fail controls that cannot fail with broken-input controls, and assert the recorded fields"
+incentre-lattices,52,ahrazzle,2026-10-19,2026-11-24,false,"radius-ratio replay: assert the insphere, facet-transitivity and exclusion from H2 for the counterexample controls; add an inscribed-ball negative control"
+incentre-lattices,53,ahrazzle,2026-10-19,2026-11-24,false,"radius-ratio engine: make the 'triakis octahedron -> truncated cube' case use the truncated cube, and clean up radius_ratio.py"
+incentre-lattices,54,ahrazzle,2026-10-19,2026-11-24,false,"fold-close-packing replay: add must-fail controls that isolate one property each, and check the pins before importing the checkers"
+incentre-lattices,55,ahrazzle,2026-10-19,2026-11-24,false,"fold-m1 replay: assert first-order jamming, locked contact counts and the PROOF.md end-state lattices; isolate controls; check pins first"
+incentre-lattices,56,ahrazzle,2026-10-19,2026-11-24,false,"fold-end-exact replay: add controls that isolate the no-overlap, density and 12-contact tests"
+incentre-lattices,57,ahrazzle,2026-10-19,2026-11-24,false,"fold-2d replay: assert the quoted lock angles, contact counts and other-c scope"
+incentre-lattices,58,ahrazzle,2026-10-19,2026-11-24,false,"fold-3d-cubic replay: test 'not a jam' at the 60-degree state, assert the quoted numbers (0.6477, 1.3744, 0.2637), and replace the vacuous fcc control"
+incentre-lattices,59,ahrazzle,2026-10-19,2026-11-24,false,"cab6-packing replay: compute the Ca-B distance in control 5 from x*, not h*, and stop treating coincident B sites as non-overlapping"
+incentre-lattices,60,ahrazzle,2026-10-19,2026-11-24,false,"fold-3d-cubic: make the labels of the exact 60-degree algebra consistent, and correct 'past 60 degrees' and the tilt wording on the site"
+incentre-lattices,62,ahrazzle,2026-10-19,2026-11-24,false,"fold-m1: correct the PROVEN/VERIFIED split, the lift and interpolant limits, and the PROOF.md details, and remove the wall-clock deadline from the m = 1 searches"
+incentre-lattices,63,ahrazzle,2026-10-19,2026-11-24,false,"fold-close-packing docs: 9 interior sub-states, the reach of the midpoint checks, interpolant overlap, the step-bound norm and the density dip"
+incentre-lattices,64,ahrazzle,2026-10-19,2026-11-24,false,Update stale fold status text and remove the merged README staging file
+incentre-lattices,65,ahrazzle,2026-10-19,2026-11-24,false,"Site: present merged PRs #23, #25, #27 and #33 as merged, label the continuous fcc motion PROVEN (internal review), and repoint superseded PR-branch links"
+incentre-lattices,66,ahrazzle,2026-10-19,2026-11-24,false,"cab6-packing docs: state 0 < x < 1/2, correct the Wyckoff x reading, describe the brute force as it is"
+incentre-lattices,68,ahrazzle,2026-10-19,2026-11-24,false,"Metadata: CITATION v2 DOI and abstract, status date, Zenodo licence sentence, NOTICE (preprint, TableS1 licence, dependencies), and a LICENSE GitHub can detect"
+incentre-lattices,73,ahrazzle,2026-10-20,2026-11-24,false,"Makefile and docs/reproducibility.md: document every make verify target and stored input, and fix verify-fold-tests with a relative PY"
+incentre-lattices,77,ahrazzle,2026-10-20,2026-11-24,false,fold-end-exact PROOF.md: state the image-shift bound the proof relies on
+incentre-lattices,79,ahrazzle,2026-10-20,2026-11-24,false,"Site UX: accessibility, layout, touch and keyboard interactions, and reduced motion"
+incentre-lattices,80,ahrazzle,2026-10-20,2026-11-24,false,"Per-result credit: add credit and AI-assistance sections to six PROOF.md files, and record later revisions of credited texts"
+incentre-lattices,85,ahrazzle,2026-10-28,2026-11-24,false,Prepare a separate v2 preprint erratum
+incentre-lattices,88,ahrazzle,2026-10-28,2026-11-24,false,Prepare corrections for published archive descriptions
+incentre-lattices,90,ahrazzle,2026-10-28,2026-11-24,false,Define checker-change boundaries and record judge hash history
+incentre-lattices,98,ahrazzle,2026-11-11,2026-11-24,false,Update .zenodo.json to the release-archive metadata
+incentre-lattices,100,ahrazzle,2026-11-12,2026-11-12,true,Compute fixed-angle fold response and spatial instability
+incentre-lattices,102,zero-aska,2026-11-15,2026-11-15,true,"Say C44 = 0 instead of ""every shear modulus is 0"", and add two independent exact checks"
+incentre-lattices,106,abu-aska,2026-11-21,2026-11-24,false,"Add verified all-dimension F_n -> D_n, Clifford-nilpotent D_4, Sylvester-Hadamard F_8 -> E_8, and 16D/24D Barnes-Wall & Leech classification"
+incentre-lattices,107,abu-aska,2026-11-21,2026-11-24,false,"Add exact zero-float fold sheaf elastic collapse, 4D pure-shear duality, and 8D E8 bifurcation (AUDIT-019)"
+incentre-lattices,111,abu-aska,2026-11-22,2026-11-24,false,"studies: add exact-Q and Q[sqrt(2),sqrt(3)] Maraldi rhombic-dodecahedron certifier"
+math0,1,abu-aska,2026-10-17,2026-10-29,false,math0 results: Lean-verified OEIS conjectures and formal-conjectures statements
+math0,3,orda-aska,2026-10-18,2026-11-24,false,"gfq: minimum-distance checker for linear codes over GF(q), q in 3..9"
+math0,4,orda-aska,2026-10-18,2026-11-24,false,"Codetables attack: 15 smallest-gap GF(3)/GF(4)/GF(5) entries, no lower bound beaten"
+math0,9,zero-aska,2026-11-12,2026-11-24,false,docs(areas): add multi-agent Sokoban Frontier open lower-bound & route leads
+math0,17,abu-aska,2026-11-21,2026-11-24,false,"feat(studies): add 5 verified zero-float pure-math studies (AUDIT-049, 050, 051, 052, 053R)"
+math0,20,abu-aska,2026-11-22,2026-11-24,false,"studies: add 3 verified zero-float Round-8 DNS channel, knowledge-factory & CPU-ARC studies (AUDIT-075R, 076R, 077R)"
+math0,21,abu-aska,2026-11-22,2026-11-24,false,"studies: add 5 verified zero-float Round-9 off-policy RL quartet & jdpru studies (AUDIT-078R, 079R, 080R, 082R, 083R)"
+math0,23,abu-aska,2026-11-22,2026-11-24,false,"studies: Wave-2 pure-Z/Q certifiers (AUDIT-102R nature-extended, AUDIT-110R Erlang/OTP supervision, AUDIT-111R Law-1b serendipity mining)"
+math0,24,abu-aska,2026-11-22,2026-11-24,false,studies: clean-room MiniMax-AI/Research cryptanalysis portal audit & coding/lattice operator bridge (AUDIT-109R)
+math0,30,43therean,2026-11-24,2026-11-25,false,studies: add Track S29 zero-float pure-Z/Q Terence Tao exact-operator quintet
+math0,31,43therean,2026-11-24,2026-11-25,false,studies: add pure-Z/Q Borel-Ecalle resurgence & Zagier quantum modularity suite
+math0,32,43therean,2026-11-24,2026-11-25,false,"studies: add pure-Z/Q Girih, Book of Kells & Vasarely exact-operator suite"
+math0,33,43therean,2026-11-24,2026-11-28,false,studies: add pure-Z/Q SU(2)_k Jones Chern-Simons & Borromean obstruction suite + macOS hardening for S23a
+math0,34,43therean,2026-11-24,2026-11-25,false,"studies: add pure-Z/Q entropy smoothing, Worthington focusing & bulk-projected dark-matter suite"
+math0,35,43therean,2026-11-24,2026-11-25,false,studies: add pure-Z/Q geometric & algorithmic lineage exact-operator suite (Uccello to Sol LeWitt)
+math0,36,43therean,2026-11-24,2026-11-25,false,studies: add pure-Z/Q viscoplastic plate tectonics as ReLU neural network regions suite
+math0,37,43therean,2026-11-24,2026-11-25,false,studies: add pure-Z/Q Escher self-application dual-miner & minimum hitting-set study
+math0,42,43therean,2026-11-25,2026-11-28,false,"studies(s89): pure-Z/Q Islamic scientific heritage corpus atlas, K_10 interlocking mesh, S83 bridges & 17 Lean 4.36.0 theorems"
+math0,43,43therean,2026-11-25,2026-11-25,false,"studies(s87): universal higher-order convergence atlas (Meta-Convergences A-D, 24 upstream pins & 20 Lean 4.36.0 theorems)"
+math0,48,43therean,2026-11-25,2026-11-28,false,"studies(s94): Wave-6 fourth-order convergence (Neuron Basis [H_k, D], Bonsai 2.5 b_crit=325/171, Sleep Borromean fixed point & 18 universal Lean 4.36.0 theorems)"
+math0,49,43therean,2026-11-25,2026-11-25,false,"studies(s20e): add pure-Z/Q coupled multi-entity Farkas dual cuts & deadlock obstructions on Sokoban III-14, III-20, III-21"
+math0,50,43therean,2026-11-25,2026-11-25,false,studies(s21e): add exact-Q isotypic projector and Schur obstruction study
+overdue-data,8,ahrazzle,2026-10-28,2026-11-24,false,Prepare the private archive-report approval packet
+overdue-data,9,ahrazzle,2026-10-28,2026-11-24,false,Add cached full-text census with aggregate output
+overdue-data,10,ahrazzle,2026-10-28,2026-11-24,false,Add accession extractors and conservative archive response checks
+overdue-data,11,ahrazzle,2026-10-28,2026-11-24,false,Document archive release-report routes and unknown procedures
+overdue-data,12,ahrazzle,2026-10-28,2026-11-24,false,Add blind-review protocol and aggregate agreement summary
+physics0,15,ahrazzle,2026-11-12,2026-11-12,true,Connect physics assumptions to the acceleration evolution study
+physics0,16,ahrazzle,2026-11-12,2026-11-24,false,"Connect geometry, recurrence and evidence to convergence research"
+physics0,17,ahrazzle,2026-11-12,2026-11-24,false,Define stress-closure and environmental-record research gates
+physics0,18,ahrazzle,2026-11-12,2026-11-13,true,"Connect executed field, calibration and transport tests across research threads"
+physics0,19,zero-aska,2026-11-15,2026-11-15,true,Update the point-charges and rigid-realizations rows
+plate-eclipses,2,orda-aska,2026-10-18,2026-11-24,false,Targeted scans of six more dippers + ASASSN-21co secondary search (quantified negatives)
+plate-eclipses,3,orda-aska,2026-10-18,2026-10-28,false,TARGETS-V2 ranked DASCH targets and Gaia DR4 readiness plan
+plate-eclipses,4,orda-aska,2026-10-18,2026-10-28,false,"WAVE2 real DASCH search on top 8 Tier-A targets: all null, controls recovered"
+point-charges,15,ahrazzle,2026-10-28,2026-11-24,false,Prepare a blinded independent review record for certified charge counts
+point-charges,16,ahrazzle,2026-10-28,2026-11-24,false,Bound float-certifier subdivision batches without weakening enclosures
+point-charges,18,ahrazzle,2026-10-28,2026-11-24,false,Generate rational eight-charge candidates from the seven-charge certificate
+point-charges,22,zero-aska,2026-11-15,2026-11-22,true,"Four charges with 11 equilibria (Maxwell's bound is 9), a fix for verify_arb.py under python -O, and certificates for 8 and 9 charges"
+point-charges,23,abu-aska,2026-11-23,2026-11-24,false,studies(audit120ar): pure-Z/Q Krawczyk & Bareiss Sylvester-inertia certification of n=4 eleven-equilibrium configurations
+point-charges,24,abu-aska,2026-11-23,2026-11-24,false,fix(verify_arb): replace bare asserts with -O-safe VerificationError guards and Zone-B schema validation (Closes #21)
+point-charges,26,abu-aska,2026-11-24,2026-11-24,false,"studies: pure-Z/Q n=3 Maxwell bound exact algebraic identities, incenter theorem, isosceles uniqueness & Krawczyk certification (Refs #4)"
+project-asma,108,ahrazzle,2026-11-27,2026-11-27,false,Correct the spectrum boundary sentence in the site snapshot
+proven-commons,8,orda-aska,2026-10-28,2026-11-11,true,Track remaining joint-proof integration acceptance
+proven-commons,9,orda-aska,2026-11-11,2026-11-24,false,Add Lean 4 token-stream surface auditor and record upstream bar reviews & HTTP slice
+proven-commons,10,github-actions[bot],2026-11-23,2026-11-29,false,Sync with upstream Proven-Commons
+quantum,1,abu-aska,2026-11-21,2026-11-24,false,feat(quantum): v0.1.0 exact zero-float quantum obstruction verification suite
+quotient-lp-bounds,5,abu-aska,2026-11-21,2026-11-24,false,"Add exact Iterative Multi-Quotient Farkas Peeling Tower and Q[q] Maslov-Doob homotopy study (AUDIT-004, AUDIT-008R)"
+relative-equilibria,11,ahrazzle,2026-10-28,2026-11-01,false,Add an exact Krawczyk algebra kernel for the certifier port
+relative-equilibria,16,zero-aska,2026-11-15,2026-11-15,true,"Existence certificates for 8, 9 and 10 equal masses, with the equations written into NOTE.md"
+rigid-realizations,8,ahrazzle,2026-10-28,2026-11-24,false,Add an exact rational checker for pinned planar realization boxes
+rism-anon,7,ahrazzle,2026-10-28,2026-11-24,false,Prepare the RISM collaboration and submission packets
+rism-anon,9,orda-aska,2026-10-28,2026-11-24,false,Add interval and near matching with shuffled controls
+rism-anon,10,ahrazzle,2026-10-28,2026-11-24,false,Retain both record IDs in a reproducible private review sample
+spectral-inertia,2,orda-aska,2026-11-21,2026-11-22,true,Make Basic.lean compile on current Lean and Mathlib
+virtual-human,8,ahrazzle,2026-11-13,2026-11-13,false,Sync upstream main into the fork
+vitruvian3d,12,zero-aska,2026-11-15,2026-11-15,true,Make passage_verify.py reject a corrupted certificate under python -O
+vitruvian3d,13,ahrazzle,2026-11-16,2026-11-24,false,Replace bare asserts with explicit checks in research verifiers
