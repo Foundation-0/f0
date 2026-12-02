@@ -32,6 +32,9 @@ NOTE = ('Copy of the public catalogue Foundation-0/ground0 (PROVENANCE_MANIFEST.
         'catalogue\'s own words and ratings; the site adds none. "generated" is the manifest\'s timestamp, "updated" is '
         'when this copy was made.')
 SHA = re.compile(r'[0-9a-f]{40}')
+STAMP = re.compile(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ')
+TIERS = ('N1', 'N2')                                                   # the site gate knows these and no others;
+ORACLES = ('C11', 'CUDA', 'Lean4', 'empirical', 'exact-Q', 'methodology')  # a new one stops here, not at the gate
 REPO = re.compile(r'[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9._-]+')
 
 
@@ -58,15 +61,21 @@ def index(manifest):
         repo, sha, slug = str(e.get('origin_repo')), str(e.get('origin_commit_sha')), str(e.get('slug'))
         if repo not in allowed or not REPO.fullmatch(repo) or not SHA.fullmatch(sha) or e.get('topic_folder') not in folders:
             sys.exit(f'ground0_index: entry {slug!r} is not on the manifest\'s public list, or is malformed')
-        pr = e.get('pull_request_url')
+        merged = e.get('merge_status') == 'on-main'
+        pr = None if merged else e.get('pull_request_url')
+        th = e.get('theorem_count')
+        if (e.get('novelty_tier') not in TIERS or e.get('oracle_type') not in ORACLES
+                or not STAMP.fullmatch(str(e.get('original_published_utc')))
+                or not (th is None or isinstance(th, int) and not isinstance(th, bool) and th > 0)
+                or not merged and not (isinstance(pr, str) and re.fullmatch(rf'https://github\.com/{re.escape(repo)}/pull/[0-9]+', pr))):
+            sys.exit(f'ground0_index: entry {slug!r} uses a tier, a kind of check, a date or a state this site does not know yet')
         entries.append({
             'slug': slug, 'title': str(e['title']).strip(), 'summary': str(e['summary']).strip(),
             'topic': e['topic_folder'], 'repository': repo, 'commit': sha,
             'commit_url': f'https://github.com/{repo}/commit/{sha}',
             'entry_url': f'{HOME}/blob/main/{e["topic_folder"]}/README.md#{slug}',
             'published': e['original_published_utc'], 'tier': e['novelty_tier'], 'oracle': e['oracle_type'],
-            'theorems': e.get('theorem_count'), 'merged': e.get('merge_status') == 'on-main',
-            'pull_url': pr if isinstance(pr, str) else None})
+            'theorems': th, 'merged': merged, 'pull_url': pr})
     entries.sort(key=lambda x: (x['published'], x['slug']), reverse=True)
     repos = sorted({x['repository'] for x in entries}, key=str.lower)
     return {'note': NOTE, 'ledger': LEDGER, 'url': HOME, 'generated': manifest.get('generated_at_utc'),

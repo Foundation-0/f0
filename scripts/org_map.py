@@ -85,7 +85,10 @@ def search(kind, query):
     """Every result of one search query (at most 1000; the caller keeps its queries below that)."""
     items, page = [], 1
     while True:
-        d = api(f'search/{kind}', {'q': query, 'per_page': 100, 'page': page})
+        d = api(f'search/{kind}', {'q': query, 'sort': 'created' if kind == 'issues' else 'updated', 'order': 'asc',
+                                   'per_page': 100, 'page': page})
+        if d.get('incomplete_results'):
+            sys.exit(f'org_map: GitHub returned incomplete results for "{query}"; try again')
         got = d.get('items') or []
         items.extend(got)
         total = d.get('total_count', 0)
@@ -156,7 +159,7 @@ def snapshot(today, config=CONFIG):
 
     pulls_hidden = 0
 
-    def place(items, merged):
+    def place(items, merged, skip=()):
         nonlocal pulls_hidden
         seen = set()
         for it in items:
@@ -164,7 +167,7 @@ def snapshot(today, config=CONFIG):
             if name not in repos or not isinstance(it.get('pull_request'), dict):
                 continue          # a repository that is not in the public list, or an issue
             key = (name, it['number'])
-            if key in seen:
+            if key in seen or key in skip:
                 continue
             seen.add(key)
             row = repos[name]
@@ -174,14 +177,16 @@ def snapshot(today, config=CONFIG):
                 continue
             if not row['counts_only']:
                 row['merged' if merged else 'open'].append(pull(it, name, merged))
+        return seen
 
-    place(search('issues', f'org:{ORG} is:pr is:open is:public'), False)
+    opened = search('issues', f'org:{ORG} is:pr is:open is:public')
     merged, day = [], start
     while day <= today:
         end = min(day + datetime.timedelta(days=SLICE - 1), today)
         merged.extend(search('issues', f'org:{ORG} is:pr is:merged is:public merged:{day.isoformat()}..{end.isoformat()}'))
         day = end + datetime.timedelta(days=1)
-    place(merged, True)
+    # A pull request merged while this script runs is in both answers. It is merged: list it once, as merged.
+    place(opened, False, skip=place(merged, True))
 
     rows = sorted(repos.values(), key=lambda r: r['name'].lower())
     for row in rows:

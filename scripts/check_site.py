@@ -23,6 +23,7 @@
                known foundation0_members; Home and the Ledger state the same role-over-time numbers
 
 Usage: python3 scripts/check_site.py [--external]   (exit 0 = clean)
+       python3 scripts/check_site.py --data org|ground0   check only docs/data/org.json or docs/data/ground0.json
   --external also checks every external URL in the pages, page scripts and data files (*.json): any 2xx
   passes; doi.org links resolve through api.crossref.org, then api.datacite.org; links into this
   repository (github.com/Foundation-0/f0/blob|tree/main/...) are checked against the local
@@ -354,6 +355,15 @@ def check_discussions():
         err('forum', f'{rel}: threads must run from the most recently active, as the page shows them')
 
 
+def utc_stamp(s):
+    """True for a real UTC time written like 2026-12-02T03:00:00Z (month 13 or day 40 is not one)."""
+    try:
+        datetime.datetime.strptime(s, '%Y-%m-%dT%H:%M:%SZ')
+        return isinstance(s, str) and len(s) == 20
+    except (TypeError, ValueError):
+        return False
+
+
 def check_org():
     """data/org.json lists the organisation's public work in progress and nothing else: every repository and
     pull request URL is under github.com/Foundation-0, a repository shown by counts only carries no text, the
@@ -382,19 +392,29 @@ def check_org():
     extra(d, {'updated', 'note', 'org', 'url', 'window', 'totals', 'left_out', 'repositories'}, rel)
     if d.get('org') != 'Foundation-0' or d.get('url') != org:
         err('org', f'{rel}: org and url must name Foundation-0')
-    if not stamp.fullmatch(str(d.get('updated', ''))):
+    if not utc_stamp(d.get('updated')):
         err('org', f'{rel}: updated must be a UTC timestamp like 2026-12-02T03:00:00Z')
+        return
     w = d.get('window')
     if not (isinstance(w, dict) and set(w) == {'from', 'to', 'days'} and valid_date(w['from']) and valid_date(w['to'])
             and count(w['days']) and len(str(w['from'])) == 10 and w['from'] <= w['to'] == str(d.get('updated'))[:10]):
         err('org', f'{rel}: window needs from, to (the day it was built) and days')
         return
+    span = (datetime.date.fromisoformat(w['to']) - datetime.date.fromisoformat(w['from'])).days
+    if w['days'] != span or not 1 <= span <= 366:
+        err('org', f'{rel}: window.days must be the number of days from window.from to window.to, at most 366')
+        return
+    ids = set()
     names, tot = [], {'repositories': 0, 'branches': 0, 'open': 0, 'merged': 0, 'drafts': 0}
     for i, r in enumerate(d['repositories']):
         name = r.get('name') if isinstance(r, dict) else None
-        if not isinstance(name, str) or not name_re.fullmatch(name):
+        if not isinstance(name, str) or not name_re.fullmatch(name) or not name.strip('.'):
             err('org', f'{rel}: repositories[{i}] has a bad name {name!r}')
             continue
+        anchor = re.sub(r'[^A-Za-z0-9_-]', '-', name).lower()   # the page's id for this repository
+        if anchor in ids:
+            err('org', f'{rel}: repository {name} would share its place on the page with another (same name but for punctuation)')
+        ids.add(anchor)
         where = f'{rel}: repository {name}'
         names.append(name.lower())
         extra(r, {'name', 'url', 'description', 'default_branch', 'head', 'pushed', 'created', 'license', 'fork',
@@ -412,7 +432,7 @@ def check_org():
         if not (r.get('head') is None or re.fullmatch(r'[0-9a-f]{7}', str(r['head']))):
             err('org', f'{where}: head must be a 7-character commit or null')
         for k in ('pushed', 'created'):
-            if not stamp.fullmatch(str(r.get(k, ''))):
+            if not utc_stamp(r.get(k)):
                 err('org', f'{where}: bad {k} {r.get(k)!r}')
         opened, merged = r.get('open'), r.get('merged')
         if not isinstance(opened, list) or not isinstance(merged, list):
@@ -442,11 +462,13 @@ def check_org():
                 if not (p.get('author') is None or login.fullmatch(str(p['author']))) or not isinstance(p.get('agent'), bool):
                     err('org', f'{pw}: author must be a GitHub login or null, with agent true or false')
                 for k in ('created', 'updated', 'merged'):
-                    if k in keys and not stamp.fullmatch(str(p.get(k, ''))):
+                    if k in keys and not utc_stamp(p.get(k)):
                         err('org', f'{pw}: bad {k} {p.get(k)!r}')
+                if utc_stamp(p.get('created')) and p['created'][:10] > w['to']:
+                    err('org', f'{pw}: opened on {p["created"][:10]}, after the day the file was built')
                 if kind == 'open' and not isinstance(p.get('draft'), bool):
                     err('org', f'{pw}: draft must be true or false')
-                if kind == 'merged' and stamp.fullmatch(str(p.get('merged', ''))) and not w['from'] <= p['merged'][:10] <= w['to']:
+                if kind == 'merged' and utc_stamp(p.get('merged')) and not w['from'] <= p['merged'][:10] <= w['to']:
                     err('org', f'{pw}: merged on {p["merged"][:10]}, outside the window {w["from"]} to {w["to"]}')
         tot['repositories'] += 1
         for k, v in (('branches', r.get('branches')), ('open', r.get('open_count')), ('merged', r.get('merged_count'))):
@@ -482,7 +504,7 @@ def check_ground0():
     if d.get('ledger') != 'Foundation-0/ground0' or d.get('url') != home:
         err('ground0', f'{rel}: ledger and url must name Foundation-0/ground0')
     for k in ('updated', 'generated'):
-        if not stamp.fullmatch(str(d.get(k, ''))):
+        if not utc_stamp(d.get(k)):
             err('ground0', f'{rel}: {k} must be a UTC timestamp')
     folders = set()
     for t in d['topics']:
@@ -514,7 +536,7 @@ def check_ground0():
             err('ground0', f'{where}: topic must be listed, and entry_url must point at the entry in ground0')
         if e['tier'] not in ('N1', 'N2') or e['oracle'] not in ('C11', 'CUDA', 'Lean4', 'empirical', 'exact-Q', 'methodology'):
             err('ground0', f'{where}: tier {e["tier"]!r} or oracle {e["oracle"]!r} is not one of the catalogue\'s')
-        if not stamp.fullmatch(str(e['published'])) or not isinstance(e['merged'], bool):
+        if not utc_stamp(e['published']) or not isinstance(e['merged'], bool):
             err('ground0', f'{where}: needs a UTC published time and merged true or false')
         for k in ('title', 'summary'):
             if not isinstance(e[k], str) or not e[k].strip():
@@ -796,6 +818,15 @@ def check_external(urls):
 
 
 def main():
+    if '--data' in sys.argv:   # one data file only: the deploy runs this right after rebuilding that file
+        which = sys.argv[sys.argv.index('--data') + 1:][:1]
+        one = {'org': check_org, 'ground0': check_ground0}.get(which[0] if which else None)
+        if not one:
+            sys.exit('usage: check_site.py --data org|ground0')
+        one()
+        for e in errs:
+            print('FAIL', e)
+        sys.exit(1 if errs else 0)
     check_ledger()
     check_lists()
     check_repositories()

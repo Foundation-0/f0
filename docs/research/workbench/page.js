@@ -26,7 +26,10 @@
   function stamp(ts) { return STAMP.test(ts) ? day(ts) + ', ' + ts.slice(11, 16) + ' UTC' : 'at an unknown time'; }
   function utc(ts) { return Date.UTC(+ts.slice(0, 4), +ts.slice(5, 7) - 1, +ts.slice(8, 10)); }
   function slugId(name) { return 'repo-' + String(name).replace(/[^A-Za-z0-9_-]/g, '-'); }
-  function pullUrl(r, p) { var u = ORG + '/' + r.name + '/pull/' + num(p.number); return p.url === u ? u : r.url; }
+  function repoUrl(r) { return /^[A-Za-z0-9._-]+$/.test(r.name) && !/^\.+$/.test(r.name) ? ORG + '/' + r.name : ORG; }
+  function pullUrl(r, p) { var u = repoUrl(r) + '/pull/' + num(p.number); return p.url === u ? u : repoUrl(r); }
+  /* the element the address's #fragment names, or null (a malformed fragment names nothing) */
+  function target() { try { return location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null; } catch (e) { return null; } }
   function gh(u) { return typeof u === 'string' && /^https:\/\/github\.com\/[A-Za-z0-9][A-Za-z0-9-]*\/[A-Za-z0-9._-]+(\/[^\s"'<>]*)?$/.test(u) ? u : null; }
   function login(a) { return typeof a === 'string' && /^[A-Za-z0-9][A-Za-z0-9-]*(\[bot\])?$/.test(a) ? a : null; }
 
@@ -72,8 +75,14 @@
       for (var d = 0; d <= days; d++) byDay.push([]);
       merged.forEach(function (x) { byDay[x.m].push(x.p); });
       var all = open.concat(merged).sort(function (a, b) { return a.c - b.c || a.p.number - b.p.number; });
+      /* pull requests that are counted but not listed (a repository shown by counts only, or a single one
+         left out) have no dates here: they join every count on the last day, so the totals match the data file */
+      var xo = Math.max(0, num(r.open_count) - open.length), xm = Math.max(0, num(r.merged_count) - merged.length);
+      var queueAt = function (D) { return all.filter(function (x) { return x.c <= D && x.m > D; }); };
       return { r: r, info: i, field: i.field || UNFILED, byDay: byDay, all: all, g0: g0by['Foundation-0/' + r.name] || [],
-        queueAt: function (D) { return all.filter(function (x) { return x.c <= D && x.m > D; }); } };
+        queueAt: queueAt, unlisted: xo + xm,
+        waitingAt: function (D) { return queueAt(D).length + (D >= days ? xo : 0); },
+        mergedAt: function (D) { var n = 0; for (var k = 0; k <= Math.min(D, days); k++) n += byDay[k].length; return n + (D >= days ? xm : 0); } };
     });
     var names = (PJ.fields || []).map(function (f) { return f.name; });
     repos.forEach(function (x) { if (names.indexOf(x.field) < 0) names.push(x.field); });
@@ -81,7 +90,7 @@
     (PJ.fields || []).forEach(function (f) { hubs[f.name] = f.hub; });
     var fields = names.map(function (n) {
       var rs = repos.filter(function (x) { return x.field === n; });
-      rs.sort(function (a, b) { return (b.r.merged_count + b.r.open_count) - (a.r.merged_count + a.r.open_count) || (a.r.name < b.r.name ? -1 : 1); });
+      rs.sort(function (a, b) { return (num(b.r.merged_count) + num(b.r.open_count)) - (num(a.r.merged_count) + num(a.r.open_count)) || (a.r.name < b.r.name ? -1 : 1); });
       return { name: n, hub: hubs[n] || null, repos: rs };
     }).filter(function (f) { return f.repos.length; });
     var maxQ = 1, maxDay = 1;
@@ -93,14 +102,7 @@
   function dateOf(M, d) { return new Date(M.from + d * DAY).toISOString().slice(0, 10); }
   function totalsAt(M, D) {
     var merged = 0, waiting = 0;
-    M.repos.forEach(function (x) {
-      for (var d = 0; d <= D; d++) merged += x.byDay[d].length;
-      waiting += x.queueAt(D).length;
-      if (D >= M.days) {   /* pull requests that are counted but not listed have no dates: they join on the last day */
-        merged += Math.max(0, num(x.r.merged_count) - (x.r.merged || []).length);
-        waiting += Math.max(0, num(x.r.open_count) - (x.r.open || []).length);
-      }
-    });
+    M.repos.forEach(function (x) { merged += x.mergedAt(D); waiting += x.waitingAt(D); });
     return { merged: merged, waiting: waiting };
   }
 
@@ -112,7 +114,7 @@
       cell(fmt(t.open), 'pull requests waiting for review' + (num(t.drafts) ? ', ' + fmt(t.drafts) + ' of them drafts' : ''), src) +
       cell(fmt(t.merged), 'pull requests merged since ' + day(M.O.window.from), src) +
       cell(fmt(t.branches), 'branches besides each main branch', src) +
-      cell(fmt(g.entries), 'results pinned in the ground0 catalogue', '<span class="src"><a href="' + F0.root + 'data/ground0.json">data/ground0.json</a></span>');
+      (M.G0.missing ? '' : cell(fmt(g.entries), 'results pinned in the ground0 catalogue', '<span class="src"><a href="' + F0.root + 'data/ground0.json">data/ground0.json</a></span>'));
   }
   function g0StatsHTML(M) {
     var g = M.G0.totals || {}, src = '<span class="src"><a href="' + F0.root + 'data/ground0.json">data/ground0.json</a></span>';
@@ -166,7 +168,7 @@
       var body = [];
       M.fields.forEach(function (f) {
         var fm = 0, fw = 0;
-        f.repos.forEach(function (x) { for (var k = 0; k <= Ds; k++) fm += x.byDay[k].length; fw += x.queueAt(Ds).length; });
+        f.repos.forEach(function (x) { fm += x.mergedAt(Ds); fw += x.waitingAt(Ds); });
         body.push('<text class="t-field" x="' + padL + '" y="' + (y + 19) + '">' + esc(f.name) + '</text>' +
           '<text class="t-field-n" x="' + (W - padR) + '" y="' + (y + 19) + '">' + fm + ' merged &#183; ' + fw + ' waiting</text>' +
           '<line class="rule" x1="' + padL + '" x2="' + (W - padR) + '" y1="' + (y + headH - 4) + '" y2="' + (y + headH - 4) + '"/>');
@@ -183,7 +185,7 @@
             var grow = Math.min(1, sweep - k + .35);
             g.push('<circle class="m" data-r="' + ri + '" data-d="' + k + '" cx="' + (x0 + (k + .5) * dw).toFixed(1) + '" cy="' + cy + '" r="' + (dotR(n, Math.max(2.4, Math.min(dw, rowH) / 2 - .5)) * grow).toFixed(2) + '"/>');
           }
-          var q = x.r.counts_only ? [] : x.queueAt(Ds), qn = x.r.counts_only ? (Ds >= M.days ? x.r.open_count : 0) : q.length;
+          var q = x.r.counts_only ? [] : x.queueAt(Ds), qn = x.waitingAt(Ds);
           if (compact || x.r.counts_only) {
             if (qn) {
               var bw = Math.max(4, (qW - 26) * qn / M.maxQ);
@@ -196,7 +198,7 @@
               var it = q[i], open = it.m === Infinity;
               g.push('<a href="' + esc(pullUrl(x.r, it.p)) + '" tabindex="-1"><circle class="o' + (open && it.p.draft ? ' d' : '') + '" data-r="' + ri + '" data-q="' + i + '" cx="' + (xq + 3.5 + i * pitch) + '" cy="' + cy + '" r="2.9"/></a>');
             }
-            if (q.length) g.push('<text class="t-q" x="' + (xq + show * pitch + 5) + '" y="' + (cy + 4) + '">' + q.length + '</text>');
+            if (qn) g.push('<text class="t-q" x="' + (xq + show * pitch + 5) + '" y="' + (cy + 4) + '">' + qn + '</text>');
           }
           body.push('<g class="row" data-row="' + ri + '">' + g.join('') + '</g>');
           y += rowH;
@@ -233,6 +235,7 @@
       play.setAttribute('aria-pressed', 'true');
       var step = F0.motion() ? 1 : 5;
       timer = setInterval(function () {
+        if (document.hidden) return;   /* a hidden tab waits */
         setDay(D + step);
         if (D >= M.days) stop();
       }, F0.motion() ? 170 : 520);
@@ -258,13 +261,13 @@
             (open ? '' : ' &#183; merged ' + esc(day(p.merged))) + '</p><p class="tip-foot">The title is the author&rsquo;s own. Not checked by this site.</p>';
         }
       }
-      var m = 0; for (d = 0; d <= Math.floor(sweep); d++) m += x.byDay[d].length;
-      var w = r.counts_only ? r.open_count : x.queueAt(Math.floor(sweep)).length;
+      var m = x.mergedAt(Math.floor(sweep)), w = x.waitingAt(Math.floor(sweep));
       return '<p class="tip-k">' + esc(x.field) + '</p><p class="tip-t">' + esc(r.name) + '</p><div class="tip-rows">' +
         '<p class="tip-row"><span class="tip-v">' + m + '</span> merged since ' + esc(shortDay(M.O.window.from)) + '</p>' +
         '<p class="tip-row"><span class="tip-v">' + w + '</span> waiting for review</p>' +
         '<p class="tip-row"><span class="tip-v">' + num(r.branches) + '</span> other branches</p></div>' +
-        (r.counts_only ? '<p class="tip-foot">Shown by counts only.</p>' : '');
+        (r.counts_only ? '<p class="tip-foot">Shown by counts only; its counts join on the last day.</p>'
+          : x.unlisted ? '<p class="tip-foot">' + x.unlisted + ' counted but not listed; ' + (x.unlisted === 1 ? 'it joins' : 'they join') + ' on the last day.</p>' : '');
     }
     stage.addEventListener('pointermove', function (e) {
       var g = e.target.closest ? e.target.closest('.row') : null;
@@ -278,6 +281,8 @@
     setDay(M.days, true);
     draw();
     if (window.ResizeObserver) new ResizeObserver(function () { if (Math.floor(stage.clientWidth) !== W) draw(); }).observe(stage);
+    /* the replay stops when the figure leaves the screen */
+    if (window.IntersectionObserver) new IntersectionObserver(function (es) { if (timer && !es[es.length - 1].isIntersecting) stop(); }).observe(stage);
     if (!F0.prerendering && F0.enter) {
       entrance = F0.enter(stage, function (t) { sweep = t >= 1 ? D : t * M.days; draw(); }, { duration: 1100, threshold: .15 });
     }
@@ -308,7 +313,7 @@
       (!merged && p.draft === true ? '<span class="dr">Draft</span>' : '') + '</span></li>';
   }
   function repoHTML(M, x) {
-    var r = x.r, i = x.info, home = r.url === ORG + '/' + r.name ? r.url : ORG;
+    var r = x.r, i = x.info, home = repoUrl(r);
     var role = ROLE[i.role] || (r.fork ? ROLE.fork : 'Repository');
     var li = function (n, label) { return '<li' + (n ? '' : ' class="zero"') + '><b>' + n + '</b> ' + label + '</li>'; };
     var side = '<div class="wb-side"><h4 class="wb-name"><a href="' + esc(home) + '">' + esc(r.name) + '</a></h4><p class="wb-role">' + esc(role) + (r.fork && i.role !== 'fork' ? ' &#183; fork' : '') + '</p>' +
@@ -397,12 +402,20 @@
       apply();
     });
     $('#wb-q').addEventListener('input', function (e) { q = e.target.value.trim().toLowerCase(); apply(); });
-    /* a link to a hidden repository shows everything again, then lets the browser jump */
-    function reveal() {
-      var el = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
-      if (el && el.hidden) { kind = kinds[0]; q = ''; $('#wb-q').value = ''; $$('button[data-k]', host).forEach(function (o, n) { o.setAttribute('aria-pressed', String(n === 0)); }); apply(); el.scrollIntoView(); }
-    }
-    window.addEventListener('hashchange', reveal);
+    /* a link to a repository this filter has hidden shows every repository again */
+    RESETS.push(function (el) {
+      if (!el.classList.contains('wb-repo')) return;
+      kind = kinds[0]; q = ''; $('#wb-q').value = '';
+      $$('button[data-k]', host).forEach(function (o, n) { o.setAttribute('aria-pressed', String(n === 0)); });
+      apply();
+    });
+  }
+  /* a link to something a filter has hidden clears that filter, then goes there */
+  var RESETS = [];
+  function reveal() {
+    var el = target(); if (!el) return;
+    if (el.hidden) RESETS.forEach(function (f) { f(el); });
+    el.scrollIntoView();
   }
 
   /* ---------- 03 on the record ---------- */
@@ -441,24 +454,44 @@
       $$('.wb-entry').forEach(function (li) { li.hidden = k !== 'all' && li.getAttribute('data-oracle') !== k; });
       $$('.wb-topic').forEach(function (s) { s.hidden = !$$('.wb-entry', s).some(function (li) { return !li.hidden; }); });
     });
+    /* a link to an entry this filter has hidden shows every entry again */
+    RESETS.push(function (el) {
+      if (!el.classList.contains('wb-entry')) return;
+      $$('button[data-o]', host).forEach(function (o, n) { o.setAttribute('aria-pressed', String(n === 0)); });
+      $$('.wb-entry, .wb-topic').forEach(function (x) { x.hidden = false; });
+    });
   }
 
   /* ---------- go ---------- */
   function set(id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; }
-  Promise.all([F0.json(F0.root + 'data/org.json'), F0.json(F0.root + 'data/projects.json'), F0.json(F0.root + 'data/ground0.json')]).then(function (d) {
+  /* org.json is the page; the other two only add to it, so the page still draws if one of them cannot be read */
+  var soft = function (p, empty) { return p.catch(function (e) { console.warn('workbench data:', e); return empty; }); };
+  Promise.all([F0.json(F0.root + 'data/org.json'), soft(F0.json(F0.root + 'data/projects.json'), {}),
+    soft(F0.json(F0.root + 'data/ground0.json'), { entries: [], topics: [], totals: {}, missing: true })]).then(function (d) {
     var M = build(d[0], d[1], d[2]), t = M.O.totals;
     set('wb-stats', statsHTML(M));
     set('wb-asof', 'Snapshot of ' + esc(stamp(M.O.updated)));
     set('wb-twin', twinHTML(M));
     set('wb-fields', fieldsHTML(M));
-    set('wb-g0-stats', g0StatsHTML(M));
-    set('wb-record', recordHTML(M));
+    if (M.G0.missing) {
+      set('wb-g0-stats', '');
+      set('wb-record', '<p class="wb-quiet">The copy of the catalogue could not be loaded. Read it on <a href="https://github.com/Foundation-0/ground0">GitHub</a>.</p>');
+    } else {
+      set('wb-g0-stats', g0StatsHTML(M));
+      set('wb-record', recordHTML(M));
+    }
     set('wb-left', leftHTML(M));
     set('wb-stamp', 'Workbench snapshot ' + esc(String(M.O.updated).slice(0, 10)) + ' &#183; ' + fmt(t.repositories) + ' repositories &#183; ' + fmt(t.open) + ' waiting');
     if (F0.prerendering) return;
     Figure(M);
     Filter(M);
     RecordFilter(M);
-    if (location.hash.length > 1) { var el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) el.scrollIntoView(); }
+    window.addEventListener('hashchange', reveal);
+    if (target()) target().scrollIntoView();
+  }).catch(function (e) {
+    console.warn('workbench data:', e);
+    var st = $('#wb-stage');
+    if (st) st.innerHTML = '<p class="wb-nojs wb-fail">The data for this figure could not be loaded. The table below holds the numbers as last published.</p>';
+    $$('#wb-fig .fig-ctrl').forEach(function (c) { c.hidden = true; });
   });
 })();

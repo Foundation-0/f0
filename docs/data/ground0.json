@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T03:14:05Z",
+ "updated": "2026-12-02T04:09:46Z",
  "note": "Copy of the public catalogue Foundation-0/ground0 (PROVENANCE_MANIFEST.json), made by scripts/ground0_index.py when the site is published. Titles, summaries, novelty tiers (\"tier\") and kinds of check (\"oracle\") are the catalogue's own words and ratings; the site adds none. \"generated\" is the manifest's timestamp, \"updated\" is when this copy was made.",
  "ledger": "Foundation-0/ground0",
  "url": "https://github.com/Foundation-0/ground0",

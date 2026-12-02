@@ -50,6 +50,7 @@ OPEN = [pr('alpha', 7, '<script>alert(1)</script> & "quotes"', '2026-10-20T10:00
         pr('alpha', 9, 'Add a certificate', '2026-11-30T10:00:00Z', login='a-bot[bot]', kind='Bot'),
         pr('alpha', 9, 'Add a certificate', '2026-11-30T10:00:00Z'),                         # the same one twice
         pr('alpha', 3, 'Withheld by the switches', '2026-11-01T10:00:00Z'),
+        pr('alpha', 5, 'Merged in the window', '2026-11-10T10:00:00Z'),                      # merged while the script ran
         pr('quiet', 2, 'A title the site must not repeat', '2026-11-29T10:00:00Z'),
         pr('secret', 1, 'From a private repository', '2026-11-29T10:00:00Z'),
         pr('gone', 4, 'From a repository left out', '2026-11-29T10:00:00Z'),
@@ -67,6 +68,7 @@ def fake_api(calls):
     def api(path, params):
         q = params['q']
         calls.append(q)
+        assert params.get('order') == 'asc' and params.get('sort'), 'every search is sorted, so paging cannot skip a result'
         assert 'org:Foundation-0' in q and 'is:public' in q, 'every query is scoped to the public organisation'
         if path == 'search/repositories':
             return {'total_count': len(REPOS), 'items': copy.deepcopy(REPOS)}
@@ -104,6 +106,8 @@ def main():
     check(a['open'][1]['title'] == '<script>alert(1)</script> & "quotes"' and a['open'][1]['draft'] is True, 'titles are stored as given (the page escapes them); drafts are marked')
     check(a['open'][0]['agent'] is True and a['open'][0]['author'] == 'a-bot[bot]', 'a GitHub app is marked as one')
     check(a['merged'][0]['merged'] == '2026-11-12T09:00:00Z' and a['merged_count'] == 1, 'a merged pull request keeps its merge time')
+    check(5 not in [p['number'] for p in a['open']] and [p['number'] for p in a['merged']] == [5],
+          'a pull request merged while the script ran is listed once, as merged')
     check(by['beta']['description'] is None and by['beta']['license'] is None, 'a missing description or licence becomes null')
     qt = by['quiet']
     check(qt['counts_only'] and qt['open'] == [] and qt['merged'] == [] and qt['description'] is None and qt['open_count'] == 1 and qt['merged_count'] == 1,
@@ -146,7 +150,19 @@ def main():
         'a login that is not a login': lambda x: x['repositories'][0]['open'][0].update(author='<b>x</b>'),
         'a window that does not end on the build day': lambda x: x['window'].update(to='2026-12-01'),
         'a wrong count of what was left out': lambda x: x['left_out'].update(counts_only=0),
+        'a window whose days do not match its dates': lambda x: x['window'].update(days=100000),
+        'a date that does not exist': lambda x: x['repositories'][0]['open'][0].update(created='2026-13-40T00:00:00Z'),
+        'a pull request opened after the build day': lambda x: x['repositories'][0]['open'][0].update(created='2026-12-05T00:00:00Z'),
+        'a repository named with dots only': lambda x: x['repositories'][0].update(name='..', url=f'{ORG}/..'),
+        'two repositories that would share one place on the page': lambda x: (x['repositories'][0].update(name='be.ta', url=f'{ORG}/be.ta'), x['repositories'][1].update(name='be-ta', url=f'{ORG}/be-ta')),
     }
+    om.api = lambda path, params: {'total_count': 1, 'incomplete_results': True, 'items': []}
+    try:
+        om.main(out=os.path.join(tmp, 'partial.json'), now='2026-12-02T03:00:00Z', config=cfg)
+        stopped = False
+    except SystemExit:
+        stopped = True
+    check(stopped, 'the script stops when GitHub says a search answer is incomplete')
     for what, f in probes.items():
         bad = copy.deepcopy(d)
         f(bad)
@@ -184,6 +200,23 @@ def main():
     except SystemExit:
         refused = True
     check(refused, 'ground0 copy: an entry outside the manifest\'s public list stops the script')
+    for what, change in (('a tier this site does not know', {'novelty_tier': 'N3'}), ('a kind of check this site does not know', {'oracle_type': 'peer-review'}),
+                         ('a theorem count of zero', {'theorem_count': 0}), ('a pending entry with no pull request', {'merge_status': 'pull-request-head-pending-merge'})):
+        new = copy.deepcopy(manifest)
+        new['entries'][0].update(change)
+        json.dump(new, open(src, 'w'))
+        try:
+            g0.main(out=os.path.join(tmp, 'x.json'), now='2026-12-02T03:00:00Z', source=src)
+            refused = False
+        except SystemExit:
+            refused = True
+        check(refused, f'ground0 copy: {what} stops the script, so the deploy keeps the committed copy')
+    kept = copy.deepcopy(manifest)
+    kept['entries'][0]['pull_request_url'] = 'https://github.com/Foundation-0/alpha/pull/9'   # merged, with its old link kept
+    json.dump(kept, open(src, 'w'))
+    g0.main(out=os.path.join(tmp, 'kept.json'), now='2026-12-02T03:00:00Z', source=src)
+    check(all(e['pull_url'] is None for e in json.load(open(os.path.join(tmp, 'kept.json')))['entries'] if e['merged']),
+          'ground0 copy: a merged entry carries no pull request link, even if the manifest kept one')
     realg = json.load(open(os.path.join(ROOT, 'docs', 'data', 'ground0.json'), encoding='utf-8'))
     check(gate(g, 'ground0.json', 'check_ground0') == [], 'gate accepts the test copy')
     check(gate(realg, 'ground0.json', 'check_ground0') == [], 'gate accepts the committed docs/data/ground0.json')
