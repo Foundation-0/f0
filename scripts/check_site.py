@@ -266,8 +266,8 @@ def check_repositories():
         if ('line' in r) != ('source' in r):
             err('lists', f'{where}: a line needs the file and commit it was read from, and the other way round')
         if 'line' in r and (not isinstance(r['line'], str) or not r['line'].strip() or words(r['line']) > 70
-                            or not re.fullmatch(r'[A-Za-z0-9._/-]+\.md at [0-9a-f]{7,40}', str(r.get('source', '')))):
-            err('lists', f'{where}: line must be at most 70 words, with source "<file>.md at <commit>"')
+                            or not re.fullmatch(r'[A-Za-z0-9._/-]+\.md(?: and [A-Za-z0-9._/-]+\.md)? at [0-9a-f]{7,40}', str(r.get('source', '')))):
+            err('lists', f'{where}: line must be at most 70 words, with source "<file>.md at <commit>" (or two files joined by "and")')
 
 
 def check_discussions():

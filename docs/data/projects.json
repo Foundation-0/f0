@@ -1105,14 +1105,14 @@
    "slug": "math0",
    "field": "Mathematics",
    "role": "hub",
-   "line": "The mathematics hub. It also holds 153 results checked by the Lean proof checker, on statements from the OEIS and from the formal-conjectures collection: 74 new, 55 first formal proofs of known results, 17 independent formal proofs and 7 reports of a misstated formal statement. Its own assessor rates all 74 new results routine. The manuscripts are not peer reviewed.",
-   "source": "RESULTS.md at df559ba"
+   "line": "The mathematics hub. It also holds 153 results checked by the Lean proof checker, on statements from the OEIS and from the formal-conjectures collection: 74 new, 55 first formal proofs of known results, 17 independent formal proofs and 7 reports of a misstated formal statement. By its own account an independent assessor rates all 74 new results routine. Its README says the manuscripts are not peer reviewed.",
+   "source": "RESULTS.md and README.md at df559ba"
   },
   {
    "slug": "physics0",
    "field": "Physics and Earth science",
    "role": "hub",
-   "line": "The physics hub: the project table, a survey of ten candidate research areas, and the shared rules for checking results.",
+   "line": "The physics hub: the project table, a survey of open physics questions where people working with AI agents can make checkable progress, and the shared rules for checking results.",
    "source": "README.md at 1a63340"
   },
   {
@@ -1160,14 +1160,14 @@
    "slug": "aletheion",
    "field": "Methods and cross-domain programs",
    "role": "tools",
-   "line": "Workstation tooling for the Aletheia method: scripts and configuration for moving an agent research workspace onto one laptop and monitoring it there. It is not a study.",
+   "line": "Tooling for moving a research-swarm workspace onto one laptop (an ASUS Zenbook Pro Duo) and monitoring it there: migration scripts, a verifier and a telemetry display.",
    "source": "README.md at 63c7ced"
   },
   {
    "slug": "proven-commons",
    "field": "Methods and cross-domain programs",
    "role": "anthology",
-   "line": "One Lean workspace that collects the libraries of the separate Proven-Commons organisation, each pinned to an upstream commit, with a joint build and a check of the axioms used. The main branch is a snapshot of 27 October 2026.",
+   "line": "A Lean workspace that pins 18 of the 24 libraries of the separate Proven-Commons organisation to upstream commits, with a joint build and an axiom audit of the pinned code. Its README gives the last sync as 27 October 2026.",
    "source": "README.md at 903c185"
   },
   {
