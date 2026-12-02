@@ -37,3 +37,6 @@ jobs:
 
       - name: Forum index (fetch script against canned answers, gate against corrupted copies)
         run: python3 tests/run_discussions.py
+
+      - name: Workbench data (fetch scripts against canned answers, gate against corrupted copies)
+        run: python3 tests/run_org.py
