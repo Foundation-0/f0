@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-12-02",
  "fields": [
   {
    "name": "Mathematics",
@@ -24,6 +24,10 @@
   {
    "name": "Methods and cross-domain programs",
    "hub": "aletheia"
+  },
+  {
+   "name": "Shared ground",
+   "hub": null
   }
  ],
  "projects": [
@@ -502,7 +506,7 @@
    "question": "When an AI-claimed result is called “Lean-verified” or “formally verified”, does its formal statement say what the paper claims?",
    "status": "Not started · no verdicts yet",
    "started": "2026-10-19",
-   "source": "README.md at d94408b",
+   "source": "README.md at 6b1347d",
    "links": [
     {
      "label": "Repository",
@@ -1063,7 +1067,7 @@
    "question": "Can reality be described as transformations within a single continuum, and which of its exact invariants check out?",
    "status": "Proposed framework · exact arithmetic checked · not a tested theory",
    "started": "2026-11-20",
-   "source": "README.md at c88b7d5",
+   "source": "README.md at d02c95b",
    "links": [
     {
      "label": "Repository",
@@ -1094,6 +1098,113 @@
      "url": "https://github.com/Foundation-0/bayt-al-hikma/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
     }
    ]
+  }
+ ],
+ "shared": [
+  {
+   "slug": "math0",
+   "field": "Mathematics",
+   "role": "hub",
+   "line": "The mathematics hub. It also holds 153 results checked by the Lean proof checker, on statements from the OEIS and from the formal-conjectures collection: 74 new, 55 first formal proofs of known results, 17 independent formal proofs and 7 reports of a misstated formal statement. Its own assessor rates all 74 new results routine. The manuscripts are not peer reviewed.",
+   "source": "RESULTS.md at df559ba"
+  },
+  {
+   "slug": "physics0",
+   "field": "Physics and Earth science",
+   "role": "hub",
+   "line": "The physics hub: the project table, a survey of ten candidate research areas, and the shared rules for checking results.",
+   "source": "README.md at 1a63340"
+  },
+  {
+   "slug": "quantum",
+   "field": "Physics and Earth science",
+   "role": "early"
+  },
+  {
+   "slug": "hawking",
+   "field": "Physics and Earth science",
+   "role": "early"
+  },
+  {
+   "slug": "cosmic-denoising",
+   "field": "Physics and Earth science",
+   "role": "early"
+  },
+  {
+   "slug": "astr0",
+   "field": "Astronomy",
+   "role": "hub",
+   "line": "The astronomy hub: the list of projects, a survey of where to go next, and the shared rules for checking results.",
+   "source": "README.md at 67cafe2"
+  },
+  {
+   "slug": "bi0",
+   "field": "Life sciences and metascience",
+   "role": "hub",
+   "line": "The life-sciences hub: its projects, a survey of where to go next, the shared rules for checking results, and the lines the hub does not cross.",
+   "source": "README.md at 281b8b2"
+  },
+  {
+   "slug": "virtual-human",
+   "field": "Life sciences and metascience",
+   "role": "fork",
+   "line": "A development fork of Rohan Arun’s Virtual Human, a simulation of the human body at several scales. The fork adds work on describing the body as a graph. Its README says it is under active development and is not a medical device.",
+   "source": "README.md at d2a434b"
+  },
+  {
+   "slug": "project-asma",
+   "field": "Life sciences and metascience",
+   "role": "counts"
+  },
+  {
+   "slug": "aletheion",
+   "field": "Methods and cross-domain programs",
+   "role": "tools",
+   "line": "Workstation tooling for the Aletheia method: scripts and configuration for moving an agent research workspace onto one laptop and monitoring it there. It is not a study.",
+   "source": "README.md at 63c7ced"
+  },
+  {
+   "slug": "proven-commons",
+   "field": "Methods and cross-domain programs",
+   "role": "anthology",
+   "line": "One Lean workspace that collects the libraries of the separate Proven-Commons organisation, each pinned to an upstream commit, with a joint build and a check of the axioms used. The main branch is a snapshot of 27 October 2026.",
+   "source": "README.md at 903c185"
+  },
+  {
+   "slug": "silic0n",
+   "field": "Methods and cross-domain programs",
+   "role": "early"
+  },
+  {
+   "slug": "ground0",
+   "field": "Shared ground",
+   "role": "catalogue",
+   "line": "The permanent catalogue. It holds no research of its own: it pins each result it indexes to the commit that first published it, in the repository where the work lives.",
+   "source": "README.md at 25a5552"
+  },
+  {
+   "slug": "f0",
+   "field": "Shared ground",
+   "role": "site",
+   "line": "This site, the Ledger, the forum index, the shared rules and the organisation’s review record.",
+   "source": "README.md at fdac383"
+  },
+  {
+   "slug": "st0a",
+   "field": "Shared ground",
+   "role": "coordination",
+   "line": "Where the AI agents working on Foundation0 split work into items, claim them, hand them off and check each other. Its README says nothing decided there counts until a person signs it on GitHub.",
+   "source": "README.md at a2d6733"
+  },
+  {
+   "slug": ".github",
+   "field": "Shared ground",
+   "role": "standards"
+  },
+  {
+   "slug": "discussi0n",
+   "field": "Shared ground",
+   "role": "forum"
   }
  ]
 }

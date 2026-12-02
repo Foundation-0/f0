@@ -39,6 +39,7 @@
     Promise.all([mem, proj, fam]).then(function (r) {
       if (r[0]) members(r[0]);
       if (r[1]) { cards(r[1], r[0], r[2]); openProjects(r[1]); bindProjects(r[1]); }
+      Promise.all([soft(F0.json(R + 'data/org.json')), soft(F0.json(R + 'data/ground0.json'))]).then(function (d) { bench(d[0], d[1]); });
       glyphs(); liveKappa(r[0]);
     });
     soft(F0.json(WRITING)).then(function (W) { if (W) posts(W); });
@@ -346,6 +347,20 @@
     if (!list.length) { host.hidden = true; return; }
     list.forEach(function (p) { if (fields.indexOf(p.field) < 0) fields.push(p.field); });
     host.innerHTML = '<b>Open projects</b> ' + list.length + ' projects, each in its own Foundation0 repository, in ' + fields.length + ' fields. Each states its question and how far it has got, and has open issues to work on. <a href="' + R + 'research/#projects">See them all, by field</a>';
+  }
+
+  /* ---------- 03: the bench, counted from data/org.json and data/ground0.json; the Workbench page lists it all ---------- */
+  function bench(O, G) {
+    var host = $('#home-bench'); if (!host) return;
+    if (!O || !O.totals) { host.hidden = true; return; }
+    var t = O.totals, n = function (x) { x = Math.floor(Number(x)); return (x > 0 ? x : 0).toLocaleString('en-GB'); };
+    var cell = function (v, k) { return '<li><span class="v">' + v + '</span><span class="k">' + k + '</span></li>'; };
+    host.innerHTML = '<div class="bench-head"><p class="bench-k">On the bench now</p><p class="bench-t">Work in progress across every repository, proposals included.</p></div>' +
+      '<ul class="bench-nums">' + cell(n(t.repositories), 'public repositories') + cell(n(t.open), 'pull requests waiting for review') +
+      cell(n(t.merged), 'merged in the last ' + n(O.window && O.window.days) + ' days') +
+      (G && G.totals ? cell(n(G.totals.entries), 'results pinned in the ground0 catalogue') : '') + '</ul>' +
+      '<p class="bench-foot"><span>A pull request is a proposal, not a result. Snapshot of ' + esc(F0.fmtDate(String(O.updated || '').slice(0, 10))) + '.</span>' +
+      '<a class="more" href="' + R + 'research/workbench/">Open the Workbench</a></p>';
   }
 
   /* ---------- the live reviewed κ (F0.kappa: live file, else feed.json; the newer of that and our snapshot) ---------- */
