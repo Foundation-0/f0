@@ -1,0 +1,22 @@
+{
+ "note": "Editorial switches for scripts/org_map.py. Each entry needs a reason a reader can check. The built file (docs/data/org.json) says how many repositories and pull requests these switches left out.",
+ "repositories_left_out": [],
+ "repositories_counts_only": [
+  {
+   "repository": "project-asma",
+   "reason": "Its description and README name a private person and personal details. The site shows the repository by name with its counts and a link, and repeats none of its text (org/review/2026-11/live-scan-2026-11-29.md, 'Left off, and why')."
+  }
+ ],
+ "pulls_left_out": [
+  {
+   "repository": "continuum",
+   "number": 1,
+   "reason": "Publishes a verbatim owner session; the repository's own outside audit flags it (org/review/2026-11/live-scan-2026-11-29.md, conflict 6)."
+  },
+  {
+   "repository": "continuum",
+   "number": 23,
+   "reason": "Publishes a verbatim owner session; the repository's own outside audit flags it (org/review/2026-11/live-scan-2026-11-29.md, conflict 6)."
+  }
+ ]
+}

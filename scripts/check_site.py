@@ -7,7 +7,10 @@
                "repository") names a listed field, a question, a status, its README commit, its Foundation-0
                repository and that repository's good-first-issue list; docs/data/discussions.json
                (the forum index) is well formed, holds titles and counts only, and every URL in it is one of
-               this repository's discussions or a GitHub account
+               this repository's discussions or a GitHub account; docs/data/org.json (public work in progress)
+               links only into github.com/Foundation-0, holds titles and counts only, and its totals match its
+               lists; docs/data/ground0.json (the copy of the ground0 catalogue) is well formed, every entry
+               names a full commit on GitHub, and its totals match its entries
   3  links:    every relative href/src/fetch in docs/**/*.html resolves to a file
                inside docs/, and every same-page #anchor exists
   4  pages:    every page has <title>, a description, lang, a viewport, and an og:image that
@@ -20,6 +23,7 @@
                known foundation0_members; Home and the Ledger state the same role-over-time numbers
 
 Usage: python3 scripts/check_site.py [--external]   (exit 0 = clean)
+       python3 scripts/check_site.py --data org|ground0   check only docs/data/org.json or docs/data/ground0.json
   --external also checks every external URL in the pages, page scripts and data files (*.json): any 2xx
   passes; doi.org links resolve through api.crossref.org, then api.datacite.org; links into this
   repository (github.com/Foundation-0/f0/blob|tree/main/...) are checked against the local
@@ -245,6 +249,26 @@ def check_repositories():
             err('lists', f'{where}: needs a link to its open good-first-issue list')
         if r.get('page') and not resolve_internal('index.html', r['page']):
             err('lists', f'{where}: page {r["page"]} does not exist')
+    # "shared": the organisation's other public repositories (hubs, the catalogue, tools, early repositories)
+    roles = {'hub', 'catalogue', 'tools', 'standards', 'site', 'forum', 'early', 'fork', 'anthology', 'coordination', 'counts'}
+    seen = set(slugs)
+    for r in d.get('shared', []):
+        slug = r.get('slug') if isinstance(r, dict) else None
+        where = f'{rel}: shared {slug}'
+        if not isinstance(slug, str) or not re.fullmatch(r'[A-Za-z0-9._-]+', slug) or slug in seen:
+            err('lists', f'{where}: needs a repository name that no other entry uses')
+            continue
+        seen.add(slug)
+        unknown = sorted(set(r) - {'slug', 'field', 'role', 'line', 'source'})
+        if unknown:
+            err('lists', f'{where}: unexpected fields {unknown}')
+        if r.get('field') not in names or r.get('role') not in roles:
+            err('lists', f'{where}: needs a listed field and a role from {sorted(roles)}')
+        if ('line' in r) != ('source' in r):
+            err('lists', f'{where}: a line needs the file and commit it was read from, and the other way round')
+        if 'line' in r and (not isinstance(r['line'], str) or not r['line'].strip() or words(r['line']) > 70
+                            or not re.fullmatch(r'[A-Za-z0-9._/-]+\.md(?: and [A-Za-z0-9._/-]+\.md)? at [0-9a-f]{7,40}', str(r.get('source', '')))):
+            err('lists', f'{where}: line must be at most 70 words, with source "<file>.md at <commit>" (or two files joined by "and")')
 
 
 def check_discussions():
@@ -329,6 +353,213 @@ def check_discussions():
     order = [(str(t.get('updated')), t.get('number')) for t in threads if isinstance(t, dict) and count(t.get('number'))]
     if order != sorted(order, reverse=True):
         err('forum', f'{rel}: threads must run from the most recently active, as the page shows them')
+
+
+def utc_stamp(s):
+    """True for a real UTC time written like 2026-12-02T03:00:00Z (month 13 or day 40 is not one)."""
+    try:
+        datetime.datetime.strptime(s, '%Y-%m-%dT%H:%M:%SZ')
+        return isinstance(s, str) and len(s) == 20
+    except (TypeError, ValueError):
+        return False
+
+
+def check_org():
+    """data/org.json lists the organisation's public work in progress and nothing else: every repository and
+    pull request URL is under github.com/Foundation-0, a repository shown by counts only carries no text, the
+    counts agree with the lists, and no field appears beyond the ones named here (titles and counts, never the
+    text of a pull request)."""
+    rel = 'data/org.json'
+    d = load(rel)
+    if d is None:
+        return
+    org = 'https://github.com/Foundation-0'
+    stamp = re.compile(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ')
+    name_re = re.compile(r'[A-Za-z0-9._-]+')
+    login = re.compile(r'[A-Za-z0-9][A-Za-z0-9-]*(?:\[bot\])?')
+
+    def count(x):
+        return isinstance(x, int) and not isinstance(x, bool) and x >= 0
+
+    def extra(obj, allowed, where):
+        unknown = sorted(set(obj) - allowed)
+        if unknown:
+            err('org', f'{where}: fields not allowed in the file: {unknown}')
+
+    if not isinstance(d, dict) or not isinstance(d.get('repositories'), list) or not d['repositories']:
+        err('org', f'{rel}: expected an object with a non-empty "repositories" list')
+        return
+    extra(d, {'updated', 'note', 'org', 'url', 'window', 'totals', 'left_out', 'repositories'}, rel)
+    if d.get('org') != 'Foundation-0' or d.get('url') != org:
+        err('org', f'{rel}: org and url must name Foundation-0')
+    if not utc_stamp(d.get('updated')):
+        err('org', f'{rel}: updated must be a UTC timestamp like 2026-12-02T03:00:00Z')
+        return
+    w = d.get('window')
+    if not (isinstance(w, dict) and set(w) == {'from', 'to', 'days'} and valid_date(w['from']) and valid_date(w['to'])
+            and count(w['days']) and len(str(w['from'])) == 10 and w['from'] <= w['to'] == str(d.get('updated'))[:10]):
+        err('org', f'{rel}: window needs from, to (the day it was built) and days')
+        return
+    span = (datetime.date.fromisoformat(w['to']) - datetime.date.fromisoformat(w['from'])).days
+    if w['days'] != span or not 1 <= span <= 366:
+        err('org', f'{rel}: window.days must be the number of days from window.from to window.to, at most 366')
+        return
+    ids = set()
+    names, tot = [], {'repositories': 0, 'branches': 0, 'open': 0, 'merged': 0, 'drafts': 0}
+    for i, r in enumerate(d['repositories']):
+        name = r.get('name') if isinstance(r, dict) else None
+        if not isinstance(name, str) or not name_re.fullmatch(name) or not name.strip('.'):
+            err('org', f'{rel}: repositories[{i}] has a bad name {name!r}')
+            continue
+        anchor = re.sub(r'[^A-Za-z0-9_-]', '-', name).lower()   # the page's id for this repository
+        if anchor in ids:
+            err('org', f'{rel}: repository {name} would share its place on the page with another (same name but for punctuation)')
+        ids.add(anchor)
+        where = f'{rel}: repository {name}'
+        names.append(name.lower())
+        extra(r, {'name', 'url', 'description', 'default_branch', 'head', 'pushed', 'created', 'license', 'fork',
+                  'archived', 'counts_only', 'branches', 'open_count', 'merged_count', 'open', 'merged'}, where)
+        if r.get('url') != f'{org}/{name}':
+            err('org', f'{where}: url {r.get("url")!r} is not this organisation\'s')
+        for k in ('fork', 'archived', 'counts_only'):
+            if not isinstance(r.get(k), bool):
+                err('org', f'{where}: {k} must be true or false')
+        for k in ('branches', 'open_count', 'merged_count'):
+            if not count(r.get(k)):
+                err('org', f'{where}: {k} must be a whole number')
+        if not (r.get('description') is None or isinstance(r['description'], str) and r['description'].strip()):
+            err('org', f'{where}: description must be text or null')
+        if not (r.get('head') is None or re.fullmatch(r'[0-9a-f]{7}', str(r['head']))):
+            err('org', f'{where}: head must be a 7-character commit or null')
+        for k in ('pushed', 'created'):
+            if not utc_stamp(r.get(k)):
+                err('org', f'{where}: bad {k} {r.get(k)!r}')
+        opened, merged = r.get('open'), r.get('merged')
+        if not isinstance(opened, list) or not isinstance(merged, list):
+            err('org', f'{where}: needs open [] and merged []')
+            continue
+        if r.get('counts_only') is True and (opened or merged or r.get('description') is not None):
+            err('org', f'{where}: is shown by counts only, yet carries a description or pull request titles')
+        if count(r.get('open_count')) and len(opened) > r['open_count'] or count(r.get('merged_count')) and len(merged) > r['merged_count']:
+            err('org', f'{where}: lists more pull requests than it counts')
+        seen = set()
+        for kind, rows, keys in (('open', opened, {'number', 'title', 'author', 'agent', 'created', 'url', 'updated', 'draft'}),
+                                 ('merged', merged, {'number', 'title', 'author', 'agent', 'created', 'url', 'merged'})):
+            for p in rows:
+                if not isinstance(p, dict) or not count(p.get('number')) or not p['number']:
+                    err('org', f'{where}: a {kind} pull request has no number')
+                    continue
+                pw = f'{where} #{p["number"]}'
+                if set(p) != keys:
+                    err('org', f'{pw}: a {kind} pull request carries exactly {sorted(keys)}')
+                if p.get('url') != f'{org}/{name}/pull/{p["number"]}':
+                    err('org', f'{pw}: url {p.get("url")!r} is not this repository\'s pull request')
+                if p['number'] in seen:
+                    err('org', f'{pw}: listed twice')
+                seen.add(p['number'])
+                if not isinstance(p.get('title'), str) or not p['title'].strip():
+                    err('org', f'{pw}: no title')
+                if not (p.get('author') is None or login.fullmatch(str(p['author']))) or not isinstance(p.get('agent'), bool):
+                    err('org', f'{pw}: author must be a GitHub login or null, with agent true or false')
+                for k in ('created', 'updated', 'merged'):
+                    if k in keys and not utc_stamp(p.get(k)):
+                        err('org', f'{pw}: bad {k} {p.get(k)!r}')
+                if utc_stamp(p.get('created')) and p['created'][:10] > w['to']:
+                    err('org', f'{pw}: opened on {p["created"][:10]}, after the day the file was built')
+                if kind == 'open' and not isinstance(p.get('draft'), bool):
+                    err('org', f'{pw}: draft must be true or false')
+                if kind == 'merged' and utc_stamp(p.get('merged')) and not w['from'] <= p['merged'][:10] <= w['to']:
+                    err('org', f'{pw}: merged on {p["merged"][:10]}, outside the window {w["from"]} to {w["to"]}')
+        tot['repositories'] += 1
+        for k, v in (('branches', r.get('branches')), ('open', r.get('open_count')), ('merged', r.get('merged_count'))):
+            tot[k] += v if count(v) else 0
+        tot['drafts'] += sum(1 for p in opened if isinstance(p, dict) and p.get('draft') is True)
+    if names != sorted(names) or len(names) != len(set(names)):
+        err('org', f'{rel}: repositories must be sorted by name, each listed once')
+    if d.get('totals') != tot:
+        err('org', f'{rel}: totals {d.get("totals")} do not match the lists ({tot})')
+    lo = d.get('left_out')
+    if not (isinstance(lo, dict) and set(lo) == {'repositories', 'counts_only', 'pulls'} and all(count(v) for v in lo.values())
+            and lo['counts_only'] == sum(1 for r in d['repositories'] if isinstance(r, dict) and r.get('counts_only') is True)):
+        err('org', f'{rel}: left_out must count the repositories left out, those shown by counts only, and the pull requests left out')
+
+
+def check_ground0():
+    """data/ground0.json is a copy of the public ground0 catalogue: every entry names a GitHub repository, a
+    full commit and that commit's address, a topic the file lists, and one of the catalogue's own tiers and
+    kinds of check; nothing links anywhere but github.com, and the totals agree with the entries."""
+    rel = 'data/ground0.json'
+    d = load(rel)
+    if d is None:
+        return
+    home = 'https://github.com/Foundation-0/ground0'
+    stamp = re.compile(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ')
+    repo_re = re.compile(r'[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9._-]+')
+    if not isinstance(d, dict) or not isinstance(d.get('entries'), list) or not isinstance(d.get('topics'), list):
+        err('ground0', f'{rel}: expected an object with "topics" and "entries" lists')
+        return
+    unknown = sorted(set(d) - {'updated', 'note', 'ledger', 'url', 'generated', 'totals', 'topics', 'entries'})
+    if unknown:
+        err('ground0', f'{rel}: fields not allowed in the file: {unknown}')
+    if d.get('ledger') != 'Foundation-0/ground0' or d.get('url') != home:
+        err('ground0', f'{rel}: ledger and url must name Foundation-0/ground0')
+    for k in ('updated', 'generated'):
+        if not utc_stamp(d.get(k)):
+            err('ground0', f'{rel}: {k} must be a UTC timestamp')
+    folders = set()
+    for t in d['topics']:
+        f = t.get('folder') if isinstance(t, dict) else None
+        if not isinstance(f, str) or not re.fullmatch(r'[0-9]{2}-[a-z0-9-]+', f) or not str(t.get('title', '')).strip() \
+                or t.get('url') != f'{home}/tree/main/{f}' or set(t) != {'folder', 'title', 'url'}:
+            err('ground0', f'{rel}: bad topic {t!r}')
+            continue
+        folders.add(f)
+    keys = {'slug', 'title', 'summary', 'topic', 'repository', 'commit', 'commit_url', 'entry_url', 'published',
+            'tier', 'oracle', 'theorems', 'merged', 'pull_url'}
+    slugs, repos, theorems, pending = [], set(), 0, 0
+    for i, e in enumerate(d['entries']):
+        slug = e.get('slug') if isinstance(e, dict) else None
+        if not isinstance(slug, str) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', slug):
+            err('ground0', f'{rel}: entries[{i}] has a bad slug {slug!r}')
+            continue
+        where = f'{rel}: entry {slug}'
+        slugs.append(slug)
+        if set(e) != keys:
+            err('ground0', f'{where}: an entry carries exactly {sorted(keys)}')
+            continue
+        repo, sha = str(e['repository']), str(e['commit'])
+        if not repo_re.fullmatch(repo) or not re.fullmatch(r'[0-9a-f]{40}', sha):
+            err('ground0', f'{where}: needs an owner/name repository and a full 40-character commit')
+        if e['commit_url'] != f'https://github.com/{repo}/commit/{sha}':
+            err('ground0', f'{where}: commit_url is not that commit\'s address on GitHub')
+        if e['topic'] not in folders or e['entry_url'] != f'{home}/blob/main/{e["topic"]}/README.md#{slug}':
+            err('ground0', f'{where}: topic must be listed, and entry_url must point at the entry in ground0')
+        if e['tier'] not in ('N1', 'N2') or e['oracle'] not in ('C11', 'CUDA', 'Lean4', 'empirical', 'exact-Q', 'methodology'):
+            err('ground0', f'{where}: tier {e["tier"]!r} or oracle {e["oracle"]!r} is not one of the catalogue\'s')
+        if not utc_stamp(e['published']) or not isinstance(e['merged'], bool):
+            err('ground0', f'{where}: needs a UTC published time and merged true or false')
+        for k in ('title', 'summary'):
+            if not isinstance(e[k], str) or not e[k].strip():
+                err('ground0', f'{where}: no {k}')
+        th = e['theorems']
+        if not (th is None or isinstance(th, int) and not isinstance(th, bool) and th > 0):
+            err('ground0', f'{where}: theorems must be a positive whole number or null')
+        pr = e['pull_url']
+        if e['merged'] is True and pr is not None or e['merged'] is False and not (
+                isinstance(pr, str) and re.fullmatch(rf'https://github\.com/{re.escape(repo)}/pull/[0-9]+', pr)):
+            err('ground0', f'{where}: an entry still in a pull request names that pull request; a merged one names none')
+        repos.add(repo)
+        theorems += th if isinstance(th, int) and not isinstance(th, bool) else 0
+        pending += e['merged'] is False
+    if len(slugs) != len(set(slugs)):
+        err('ground0', f'{rel}: a slug is used twice')
+    order = [(e.get('published'), e.get('slug')) for e in d['entries'] if isinstance(e, dict)]
+    if order != sorted(order, key=lambda x: (str(x[0]), str(x[1])), reverse=True):
+        err('ground0', f'{rel}: entries must run from the newest')
+    want = {'entries': len(slugs), 'theorems': theorems, 'repositories': len(repos),
+            'organisations': len({r.split('/')[0] for r in repos}), 'topics': len(folders), 'pending': pending}
+    if d.get('totals') != want:
+        err('ground0', f'{rel}: totals {d.get("totals")} do not match the entries ({want})')
 
 
 # ---------------- 3 links, 4 pages, 5 scripts ------------------------------------
@@ -587,10 +818,21 @@ def check_external(urls):
 
 
 def main():
+    if '--data' in sys.argv:   # one data file only: the deploy runs this right after rebuilding that file
+        which = sys.argv[sys.argv.index('--data') + 1:][:1]
+        one = {'org': check_org, 'ground0': check_ground0}.get(which[0] if which else None)
+        if not one:
+            sys.exit('usage: check_site.py --data org|ground0')
+        one()
+        for e in errs:
+            print('FAIL', e)
+        sys.exit(1 if errs else 0)
     check_ledger()
     check_lists()
     check_repositories()
     check_discussions()
+    check_org()
+    check_ground0()
     urls = set()
     check_pages(urls)
     check_record()

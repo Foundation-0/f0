@@ -43,6 +43,7 @@ python3 tests/run_golden.py
 python3 tests/run_regressions.py
 python3 tests/run_gate_corruptions.py
 python3 tests/run_discussions.py
+python3 tests/run_org.py
 node scripts/prerender.mjs --check   # after changing docs/data
 ```
 

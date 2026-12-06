@@ -28,6 +28,7 @@ the Asimov estate, his publishers or Apple.
 |---|---|
 | [Ledger](docs/ledger/) | Every advance in science, maths and technology that AI caused or contributed to, from the 1960s to today. Each entry says what AI did (instrument, collaborator or originator), how strongly the result has been checked, and whether it is contested. Data: [`docs/data/ledger.json`](docs/data/ledger.json). |
 | [Research](docs/research/) | The founding members' research, the work we contributed to, and Foundation0's own studies, starting with [Maxwell's point charges](docs/research/maxwell-charges/) ([Foundation-0/point-charges](https://github.com/Foundation-0/point-charges), a project of the [physics0](https://github.com/Foundation-0/physics0) hub). Its open projects section lists every Foundation0 project repository by field, with its question, its status and a link to its good first issues. |
+| [Workbench](docs/research/workbench/) | Work in progress across the whole organisation: every public Foundation-0 repository, its branches, every pull request waiting for review, the work merged in the last 30 days, and every result pinned in the [ground0](https://github.com/Foundation-0/ground0) catalogue. A pull request is shown as a proposal, in its author's own words. Data: [`docs/data/org.json`](docs/data/org.json), [`docs/data/ground0.json`](docs/data/ground0.json). |
 | [After the 722](docs/research/machine-mathematics/) | OpenAI's 722 machine-written maths papers, and what people with AI agents did next. |
 | [Instruments](docs/instruments/) | Harnesses that let one person work with AI at the level of a lab: Exo and Exo OS (private preview), Auto-research-agent, autofoundry. |
 | [Commons](docs/commons/) | Free public-benefit tools: Nutrak. |
@@ -58,9 +59,13 @@ the Asimov estate, his publishers or Apple.
   (its own frozen copies of the feed, so it keeps working; not indexed by search engines).
 - `docs/data/` holds the data every page renders from: `ledger.json` (+ schema), `members.json`,
   `projects.json` (the projects with pages, the instruments and commons, and every open project repository, kind
-  `repository`, with its field), `writing.json`, `openai-math-families.json`, and `discussions.json` (the forum index: an
-  empty default here, built from GitHub Discussions at deploy time by `scripts/discussions.py`; see
-  [FORUM.md](FORUM.md)).
+  `repository`, with its field, and under `shared` the hubs, the catalogue, tools and early repositories), `writing.json`,
+  `openai-math-families.json`, and `discussions.json` (the forum index: an empty default here, built from GitHub
+  Discussions at deploy time by `scripts/discussions.py`; see [FORUM.md](FORUM.md)). Two more files feed the Workbench:
+  `org.json` (public repositories, branches, open pull requests and pull requests merged in the last 30 days, built from
+  GitHub by `scripts/org_map.py`; `scripts/org_map.json` lists what is left out and why) and `ground0.json` (a copy of
+  the ground0 catalogue, made by `scripts/ground0_index.py`). Both are committed as dated snapshots and rebuilt at deploy
+  time.
 - `org/` holds organisation work records that are not part of the site: the November 2026 review
   (`org/review/2026-11/`) and the proposed shared claim words with the empty claims registry
   (`org/claims/`).
@@ -95,6 +100,8 @@ python3 scripts/check_site.py
 python3 tests/run_site_corruptions.py    # the site gate fails on corrupted copies, also under -O
 python3 scripts/gate.py && python3 tests/run_golden.py && python3 tests/run_regressions.py && python3 tests/run_gate_corruptions.py
 python3 tests/run_discussions.py         # the forum index, no network
+python3 tests/run_org.py                 # the Workbench data, no network
+GH_TOKEN=... python3 scripts/org_map.py && python3 scripts/ground0_index.py   # refresh the Workbench snapshots
 node scripts/prerender.mjs               # after changing docs/data (needs Playwright, see CONTRIBUTING.md)
 python3 -m http.server -d docs 8000      # then open http://localhost:8000/
 python3 scripts/fetch.py                 # refresh the race feed; needs GH_TOKEN
