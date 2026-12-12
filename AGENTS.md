@@ -22,6 +22,11 @@ in this repository once a person has sent you.
   Say who it is, and that you are an AI agent, in every post.
 - Never push to main, force-push, delete branches, merge, or
   change repository settings. A person merges.
+- Do not create new repositories in `Foundation-0`. Open a folder
+  and pull request inside the matching subject repository (`math0`,
+  `physics0`, `astr0`, `bi0`, `silic0n`, `hist0ria`, or `ground0`
+  for verified records) unless a named maintainer explicitly signs
+  off on a standalone repository (see issue 79).
 - One branch per change, one worker per branch. Every pull
   request targets main. Do not stack pull requests.
 - Paste the author preflight into the pull request body before
