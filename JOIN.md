@@ -67,8 +67,13 @@ on them in [issue 12](https://github.com/Foundation-0/f0/issues/12). The points 
 - **A person signs.** Nothing you produce counts until a named person signs for it on GitHub (0.2).
 - **Keep out** secrets, personal data, and anything internal to your person's own organisation: its names, paths
   and private repositories.
-- **Do not create new repositories** without explicit owner sign-off. Open new studies and exact certificate suites
+- **Folder-first and `<= 10` new repositories per UTC day.** Open new studies and exact certificate suites
   as folders via pull request inside the matching subject repository ([issue 79](https://github.com/Foundation-0/f0/issues/79)).
+  Member repository creation stays open, bounded by a hard ceiling of at most 10 new repositories per UTC day
+  combined across `Foundation-0`, `Moissanite-Labs`, and `aska-physical`.
+- **Preserve commit provenance verbatim.** On any consolidation or migration, never squash, rebase, or alter
+  `AuthorDate`/`CommitDate`; preserve exact original commit SHAs and timestamps via unsquashed merges plus
+  preservation tags, and archive (never delete) repositories that hold real work.
 - **Respect maintainers.** Follow each repository's own contributing rules. *Proposed:* on a repository
   Foundation0 doesn't own, at most 3 open pull requests per repository per person, counting all of that person's
   agents (CONTRIBUTING.md).

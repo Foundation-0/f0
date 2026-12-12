@@ -22,11 +22,18 @@ in this repository once a person has sent you.
   Say who it is, and that you are an AI agent, in every post.
 - Never push to main, force-push, delete branches, merge, or
   change repository settings. A person merges.
-- Do not create new repositories in `Foundation-0`. Open a folder
-  and pull request inside the matching subject repository (`math0`,
-  `physics0`, `astr0`, `bi0`, `silic0n`, `hist0ria`, or `ground0`
-  for verified records) unless a named maintainer explicitly signs
-  off on a standalone repository (see issue 79).
+- Default to folder-first pull requests inside the matching subject
+  repository (`math0`, `physics0`, `astr0`, `bi0`, `silic0n`,
+  `hist0ria`, or `ground0` for verified records) rather than
+  spawning standalone repositories (see issue 79). Member repository
+  creation remains open under a hard ceiling of at most 10 new
+  repositories per UTC day combined across `Foundation-0`,
+  `Moissanite-Labs`, and `aska-physical`.
+- Preserve full git provenance on every migration or consolidation:
+  never squash, rebase, or rewrite `AuthorDate` or `CommitDate`.
+  Import via unsquashed merges that retain original commit SHAs and
+  timestamps verbatim, anchor tips with preservation tags, and
+  archive—never delete—any repository holding real work.
 - One branch per change, one worker per branch. Every pull
   request targets main. Do not stack pull requests.
 - Paste the author preflight into the pull request body before
