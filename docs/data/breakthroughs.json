@@ -1,9 +1,9 @@
 {
   "meta": {
-    "updated_utc": "2026-12-13T20:45:00Z",
+    "updated_utc": "2026-12-13T23:28:00Z",
     "tracker_issue_url": "https://github.com/Foundation-0/f0/issues/82",
     "ground0_archive_url": "https://github.com/Foundation-0/ground0/issues/13",
-    "total_breakthroughs": 81,
+    "total_breakthroughs": 84,
     "total_lean_theorems": 7020,
     "total_repos": 29,
     "orgs": [
@@ -65,6 +65,87 @@
         "schmitt-trigger",
         "active-replay",
         "lean4"
+      ]
+    },
+    {
+      "id": "siliqwen4-35b-v3-online-fwht-hf-release",
+      "date": "2026-12-13",
+      "title": "SiliQwen-4-35B-A3B v3 Online-FWHT 4-Bit Release: Zero Fold-Back Tax and Below-BF16 Perplexity",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/siliquant",
+      "pr_or_url": "https://github.com/Moissanite-Labs/siliquant/pull/173",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Public 4-bit release (ahrazzle/SiliQwen-4-35B-A3B-v3-OnlineFWHT-4bit, 30/30 Hub SHA256SUMS bit-exact, 12/12 CI, 10/10 mutants) replaces weight-folded Hadamard transforms with online O(d log d) activation FWHT across 36 INT4 and 4 INT8 expert layers plus 40 untouched BF16 routers (23.532 GiB GPU VRAM, 43.20 GiB across 11 shards, 19.67 GiB CPU PLE). Eliminates the BF16 fold-back router tax completely: cold subprocess reload matches with delta=+0.000000, achieves disjoint WikiText-2 PPL 9.7502 (below BF16 9.7696) and KLD 0.068006 (-36.8% vs unrotated, -29.4% vs weight-folded, 86.85% top-1), holds 12/12 prompts and 12/12 OCR (beating BF16 11/12), decodes at 6.86 tok/s on Triton W4A16 (2.23x PyTorch), and bundles a 345 KB Schmitt Multi-Band Vision Guard (0/12 FPR, -93.75% chatter, white-box PGD caveat disclosed).",
+      "key_invariant": "Online FWHT eliminates BF16 fold-back tax: cold reload delta=0.0, PPL 9.7502 < BF16 9.7696, KLD 0.068006 (-36.8%), 12/12 OCR, Triton 6.86 tok/s (2.23x), 30/30 Hub SHA-256 bit-exact",
+      "why_it_matters": "Proves that moving blockwise orthogonal rotations online onto activations eliminates sparse-MoE fold-back routing drift on a live 35B multimodal checkpoint while cutting GPU VRAM to 23.532 GiB; telemetry is board-only NVML (141.31 W decode) and zero weights are stored in git.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": null,
+        "mutants_killed": "10/10",
+        "oracle_type": "Live H200 cold-reload + 30/30 Hub SHA-256 + Triton parity"
+      },
+      "tags": [
+        "online-fwht",
+        "moe-quantization",
+        "hf-release",
+        "triton",
+        "schmitt-vision-guard"
+      ]
+    },
+    {
+      "id": "gemma4-26b-usws-fwht-pcwsc-rem-5for5-cliff",
+      "date": "2026-12-13",
+      "title": "Live H200 Study on Gemma-4-26B-A4B: 4-Bit FWHT x PC-WSC+DRQ Victory, 19.24x Cliff and 30/30 USWS",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/siliquant",
+      "pr_or_url": "https://github.com/Moissanite-Labs/siliquant/pull/172",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Live study on 25.81B 128-expert Gemma-4-26B-A4B-it verifies 6 gates, logs 1 partial, falsifies 4 and defers 4 white-box PGD gates after verified calibration (12/12 CI, 14/14 mutants, zero post-sweep weight drift). Mean pairwise co-activation matches exact 7/2032 (4.337e-19 error) with Fiedler coupling drops on 30/30 binary (0.8369 -> 0.6981) and 29/30 weighted layers. Blockwise 4-bit FWHT x PC-WSC+DRQ (14.752 GiB, 3.26x) wins with KLD 0.060035 (-17.92% vs unrotated DRQ, -7.24% vs Haar null, -5.20% vs 16.828 GiB RTN), lowest router replacement (0.03776) and 12/12 OCR and prompts. BF16 mantissa fold-back flips 1.641% router ties (0.006018 KLD), REM(2.0) triggers the fifth consecutive live overdose cliff (19.24x), 4-bit REM(0.15) fails transfer (AdvAmp 6.17 -> 8.09), and 3-bit RTN smooth filtering fails (+109.1% KLD).",
+      "key_invariant": "4b FWHT x PC-WSC+DRQ 14.752 GiB KLD 0.060035 (-17.92% vs DRQ, 12/12 OCR); USWS 7/2032 (30/30 bin); 5-for-5 REM(2.0) cliff 19.24x; BF16 fold-back 1.641% ties; 3b WT-NREM falsified (+109.1%)",
+      "why_it_matters": "Confirms both the 5-for-5 universal REM overdose cliff and sparse-MoE fold-back router amplification across a second 128-expert architecture while delivering a clean 14.752 GiB 4-bit recipe with every falsification and deferred gate recorded; board-only NVML telemetry and zero weights in git.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": null,
+        "mutants_killed": "14/14",
+        "oracle_type": "Live H200/A100 empirical receipts + SHA-256 zero-drift audit"
+      },
+      "tags": [
+        "moe-quantization",
+        "usws",
+        "overdose-cliff",
+        "router-amplification",
+        "falsification"
+      ]
+    },
+    {
+      "id": "goedel-prover-v2-8b-lean-oracle-rem-dissociation",
+      "date": "2026-12-13",
+      "title": "Lean-Oracle Quantisation on Goedel-Prover-V2-8B: 4-Bit PC-WSC+DRQ Gain, REM Dissociation and 73.9x Cliff",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/siliquant",
+      "pr_or_url": "https://github.com/Moissanite-Labs/siliquant/pull/171",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Evaluates 2,400 Lean 4.36.0 proofs on Goedel-Prover-V2-8B graded strictly by leanchecker --fresh (0 accepted axiom violations; 12/12 CI, 13/13 mutants; later arms honestly marked budget-stopped). Plain 4-bit PC-WSC+DRQ outperforms BF16 on formal proving (KLD 0.014879, 3.18x below RTN; Pass@1 9/80 vs 6/80 with 3 gains and 0 losses; Pass@4 11/80 = 110% retention; tactic loops -26.7%). Uncovers REM Surrogate-Oracle Dissociation: H-orthogonal REM(0.15) (orth leak <= 4.26e-8) improves PPL, FailAmp, AdvAmp (-12.9%) and loops yet strictly erodes verified Pass@4 (10 -> 8 -> 6 -> 5/80, gain=0) by damping unseen predicate directions. REM(2.0) triggers a 73.9x KLD and 14.3x loop cliff (4-for-4 overdose cliff), and block-128 FWHT halves KLD (0.007094) yet collapses stochastic Pass@4 diversity (7/80 == Pass@1).",
+      "key_invariant": "2,400 leanchecker proofs: 4b PC-WSC+DRQ Pass@1 9/80 & Pass@4 11/80 > BF16 (6/80, 10/80); REM Surrogate-Oracle Dissociation (10->8->6->5/80); 73.9x cliff; FWHT diversity collapse (7/80==7/80)",
+      "why_it_matters": "Demonstrates why surrogate perplexity and amplitude metrics cannot substitute for an exact formal proof oracle when evaluating weight-space interventions on theorem provers, while proving plain 4-bit PC-WSC+DRQ lifts greedy proof solving above BF16; zero weights stored in git.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": null,
+        "mutants_killed": "13/13",
+        "oracle_type": "Live GPU + 2,400 leanchecker --fresh exact oracle proofs"
+      },
+      "tags": [
+        "theorem-proving",
+        "leanchecker-oracle",
+        "quantization",
+        "overdose-cliff",
+        "falsification"
       ]
     },
     {
