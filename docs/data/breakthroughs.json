@@ -1,10 +1,10 @@
 {
   "meta": {
-    "updated_utc": "2026-12-13T17:16:00Z",
+    "updated_utc": "2026-12-13T20:45:00Z",
     "tracker_issue_url": "https://github.com/Foundation-0/f0/issues/82",
     "ground0_archive_url": "https://github.com/Foundation-0/ground0/issues/13",
-    "total_breakthroughs": 78,
-    "total_lean_theorems": 6786,
+    "total_breakthroughs": 81,
+    "total_lean_theorems": 7020,
     "total_repos": 29,
     "orgs": [
       "Foundation-0",
@@ -13,6 +13,33 @@
     ]
   },
   "items": [
+    {
+      "id": "caelis-holosphere-sleep-resolvent",
+      "date": "2026-12-13",
+      "title": "Exact Unification of Consolidation Resolvents, Faddeev-LeVerrier Solvers, Foster Leverage and SU(2) Schmitt-Cayley",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/continuum",
+      "pr_or_url": "https://github.com/Foundation-0/continuum/pull/59",
+      "status": "Open PR",
+      "domain": "Systems & Control",
+      "summary": "Proves (H + a I_d)^(-1) = (1/a)(I_d + (1/a)H)^(-1) = lambda(I_d + lambda S)^(-1) across 234 Pure-Init zero-axiom Lean 4 theorems (357/357 non-private coverage, 594/594 axiom-free constants, 88/88 mutants, 31/31 CI passing; 480 combined theorems with bi0#4 and bi0#5). Derives closed-form O((N+m)d^2) zero-Cholesky Faddeev-LeVerrier resolvents for d = 3, 4 (16.69M ops/s ISO C11), a constructive general-d rank ceiling and PSD grounded bond-Laplacian for Ridge Foster leverage and S^(d-1) quadrature (crediting arXiv:2611.22070 as prior art), and companion SU(2) 4x4 rational Cayley frame-locking with bidirectional Schmitt dwell bounds (4.20M trajectories/s, cutting boundary chatter 16 -> 1).",
+      "key_invariant": "(H+aI)^(-1) = (1/a)(I+H/a)^(-1) = lambda(I+lambda S)^(-1); 234 Pure-Init Lean 4 theorems (480 combined); d=3,4 Faddeev-LeVerrier 16.69M ops/s; general-d Foster rank ceiling & SU(2) Schmitt-Cayley 4.20M traj/s",
+      "why_it_matters": "Establishes that smooth variational consolidation, polynomial Thomson-Schur continuum inversion, and ridge-leverage adaptive quadrature share a single algebraic resolvent object in fixed dimensions, with exact machine-checked proofs and strict ISO C11 reference parity; scope covers finite-dimensional PSD Gram operators and discrete switching.",
+      "verification": {
+        "lean_theorems": 234,
+        "lean_pure_init": true,
+        "c11_throughput": "16.69M faddeev4 ops/s / 4.20M schmitt_cayley traj/s",
+        "mutants_killed": "88/88",
+        "oracle_type": "Pure-Init Lean 4 + exact rational + C11/ASan"
+      },
+      "tags": [
+        "resolvent",
+        "faddeev-leverrier",
+        "foster-leverage",
+        "schmitt-cayley",
+        "lean4"
+      ]
+    },
     {
       "id": "comparative-sleep-variational-operators",
       "date": "2026-12-13",
@@ -38,6 +65,60 @@
         "schmitt-trigger",
         "active-replay",
         "lean4"
+      ]
+    },
+    {
+      "id": "qwen4-35b-strike-e-moe-router-amplification-cliff",
+      "date": "2026-12-13",
+      "title": "Live H200 MoE Consolidation on Qwen4-35B-A3B: Overdose Cliff, Sparse-MoE Router Amplification and Schmitt Control",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/siliquant",
+      "pr_or_url": "https://github.com/Moissanite-Labs/siliquant/pull/170",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Live H200 study on 35B 256-expert Qwen4-35B-A3B verifies 7 pre-registered gates, logs 3 partial outcomes and falsifies 4 (20/20 mutants, 12/12 CI, SHA-256 zero drift across 10,240 experts). Confirms the third live REM overdose cliff (REM(2.00) jumps 12.6x to 0.5764 KL), uniting 3B dense (11.01x), 26.4B looped MoE (12.49x) and 35B MoE (12.6x), while 4-bit REM(0.15) trims DreamAmp -4.2% and AdvAmp -9.9% (+0.0062 KL). Uncovers the Sparse-MoE Router Amplification Law: exact FP32 fold-back (W Q) Q^T -> bf16 (rel_frob 3e-8) amplifies across 40 layers into 3.83% top-8 router flips and 0.0226 KL; folded FWHT x 4b DRQ still beats unrotated C1e by -10.49% (0.0963, 12/12 OCR), 40/40 USWS cuts coupling 0.8467 -> 0.7218, and Schmitt-MultiBand restores 12/12 OCR (0/12 FPR, -93.75% chatter) while honestly reporting a 1/2 PGD bypass.",
+      "key_invariant": "3-for-3 REM overdose cliff (12.6x, 0.5764 KL); Router Amplification Law (3e-8 bf16 fold-back -> 3.83% flips, 0.0226 KL); folded FWHT x 4b DRQ -10.49% (0.0963, 12/12 OCR); Schmitt-MultiBand 0/12 FPR & -93.75% chatter (1/2 PGD bypass falsified)",
+      "why_it_matters": "Demonstrates why weight-folded orthogonal rotations incur a depth-amplified routing tax on sparse MoE architectures — pointing directly to online activation-side transforms — while verifying the REM overdose cliff and hysteretic filtering on a live 35B model with all four falsifications recorded; board-only NVML telemetry and zero weights stored in git.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": null,
+        "mutants_killed": "20/20",
+        "oracle_type": "Live H200 empirical receipts + SHA-256 zero-drift audit"
+      },
+      "tags": [
+        "moe-quantization",
+        "router-amplification",
+        "overdose-cliff",
+        "schmitt-trigger",
+        "falsification"
+      ]
+    },
+    {
+      "id": "inkling2-mini-looped-moe-rem-schmitt-pac",
+      "date": "2026-12-13",
+      "title": "Live Looped-MoE Evaluation on Inkling-2-Mini (26.4B): Router Sign-Flip, 12.49x Cliff and Zero-GPU Schmitt-PAC",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/siliquant",
+      "pr_or_url": "https://github.com/Moissanite-Labs/siliquant/pull/169",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Live H200 and zero-GPU control-plane study on the 26.4B 3-pass looped 128-expert MoE Inkling-2-Mini records 2 passing and 2 failing gates (24/24 mutants, 12/12 CI, honest NO_GO release gate). Across 48/48 steps and 24/24 layers, pairwise density matches exact 7/2032 (0.00 error), Fiedler beats random 48/48 and coupling tightens across passes (0.6774 -> 0.6255), with Gate 1 failing strictly on an unstratified split-half domain shift (0.543). Gate 2 isolates a router sign-flip: untouched 92.7% quantised experts cap safe suppression and perturbing the 24 routers flips DreamRed +0.87% -> -1.60%, while updating only the 14.16M loop controllers holds 0.00131 KL and triples trap accuracy (1/8 -> 3/8). Gate 3 confirms a 12.49x overdose cliff (7.77x at eps=1.50), and Gate 4 verifies zero-GPU Schmitt-PAC (20/20 acc, 0/4 FPR, -66.7% stalls, -7.84% KV tokens, -83.33% chatter).",
+      "key_invariant": "USWS exact 7/2032 & 48/48 Fiedler tightening (0.6774->0.6255); router sign-flip (+0.87%->-1.60%, honest NO_GO) vs 14.16M loop-controller 3x trap gain; 12.49x cliff PASS; $0 Schmitt-PAC 20/20 & -66.7% stalls PASS",
+      "why_it_matters": "Separates what works immediately at zero weight cost (hysteretic Schmitt-PAC stall control) from where control-plane-only weight edits hit a sparse-router wall, placing a clean NO_GO release verdict and causal router isolation directly on the public record; board-only NVML telemetry and zero weights stored in git.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": null,
+        "mutants_killed": "24/24",
+        "oracle_type": "Live H200 + inference receipts + SHA-256 zero-drift audit"
+      },
+      "tags": [
+        "looped-moe",
+        "router-sign-flip",
+        "overdose-cliff",
+        "schmitt-pac",
+        "falsification"
       ]
     },
     {
