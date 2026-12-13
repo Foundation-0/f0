@@ -38,7 +38,7 @@
     });
     Promise.all([mem, proj, fam]).then(function (r) {
       if (r[0]) members(r[0]);
-      if (r[1]) { cards(r[1], r[0], r[2]); openProjects(r[1]); bindProjects(r[1]); }
+      if (r[1]) { cards(r[1], r[0], r[2]); openProjects(r[1]); latestFindings(r[1]); bindProjects(r[1]); }
       Promise.all([soft(F0.json(R + 'data/org.json')), soft(F0.json(R + 'data/ground0.json'))]).then(function (d) { bench(d[0], d[1]); });
       glyphs(); liveKappa(r[0]);
     });
@@ -343,20 +343,48 @@
   /* ---------- 03: the open projects, counted from data/projects.json; the Research page lists them by field ---------- */
   function openProjects(PJ) {
     var host = $('#home-repos'); if (!host) return;
-    var list = (PJ.projects || []).filter(function (p) { return p.kind === 'repository'; }), fields = [];
+    var list = (PJ.projects || []).filter(isOpen), fields = [];
     if (!list.length) { host.hidden = true; return; }
     list.forEach(function (p) { if (fields.indexOf(p.field) < 0) fields.push(p.field); });
-    host.innerHTML = '<b>Open projects</b> ' + list.length + ' projects, each in its own Foundation0 repository, in ' + fields.length + ' fields. Each states its question and how far it has got, and has open issues to work on. <a href="' + R + 'research/#projects">See them all, by field</a>';
+    var inHub = list.filter(function (p) { return p.kind === 'folder'; }).length;
+    host.innerHTML = '<b>Open projects</b> ' + list.length + ' projects in ' + fields.length + ' fields, ' + (inHub ? (list.length - inHub) + ' in their own Foundation0 repository and ' + inHub + ' in a field hub&rsquo;s folder' : 'each in its own Foundation0 repository') +
+      '. Each states its question and how far it has got, and has open issues to work on. <a href="' + R + 'research/#projects">See them all, by field</a>';
+  }
+  function isOpen(p) { return p.kind === 'repository' || p.kind === 'folder'; }
+
+  /* ---------- 03: the newest findings on a project's main branch (data/projects.json); the Research page lists them all ---------- */
+  var CLASS_WORD = { exact: 'Exact', sampled: 'Sampled', anchor: 'Anchor', reference_replay: 'Reference replay' };
+  function latestFindings(PJ) {
+    var host = $('#home-latest'); if (!host) return;
+    var rows = [], all = 0;
+    (PJ.projects || []).filter(isOpen).forEach(function (p) { (p.findings || []).forEach(function (f) { all++; if (f.merged) rows.push({ p: p, f: f }); }); });
+    rows.forEach(function (r, k) { r.k = k; });
+    rows.sort(function (a, b) { return a.f.merged < b.f.merged ? 1 : a.f.merged > b.f.merged ? -1 : a.k - b.k; });
+    var seen = {}; rows = rows.filter(function (r) { if (seen[r.p.slug]) return false; seen[r.p.slug] = 1; return true; });
+    if (!rows.length) { host.innerHTML = ''; host.hidden = true; return; }
+    host.innerHTML = '<div class="bench-head"><p class="bench-k">Latest on main</p><p class="bench-t">The newest result from each project merged into its main branch. Each says how it is checked and links to the file that holds the evidence.</p></div>' +
+      '<ol class="latest">' + rows.slice(0, 5).map(function (r) {
+        var f = r.f, sr = '<span class="sr-only"> for ' + esc(r.p.title) + '</span>';
+        return '<li><p class="lp"><a href="' + R + 'research/#repo-' + esc(r.p.slug) + '">' + esc(r.p.title) + '</a><span class="cls cls-' + esc(f['class']) + '">' + esc(CLASS_WORD[f['class']] || f['class']) + '</span></p>' +
+          '<p class="fc">' + esc(f.claim) + '</p><p class="fm"><a href="' + esc(f.evidence) + '">Evidence' + sr + '</a>' +
+          (f.pr ? '<a href="' + esc(f.pr) + '">Merged ' + esc(F0.fmtDate(f.merged)) + sr + '</a>' : '') + '</p></li>';
+      }).join('') + '</ol>' +
+      '<p class="bench-foot"><span>' + all + ' findings on main across the open projects; none is peer reviewed. Work still in a pull request is a proposal and is not listed.</span><a class="more" href="' + R + 'research/#projects">All findings, by project</a></p>';
   }
 
   /* ---------- 03: the bench, counted from data/org.json and data/ground0.json; the Workbench page lists it all ---------- */
+  /* public repositories in use; those archived after their work moved into a field hub are counted apart */
+  function repoCell(O, cell, n) {
+    var all = Math.floor(Number(O.totals.repositories)) || 0, arch = (O.repositories || []).filter(function (r) { return r && r.archived; }).length;
+    return arch ? cell(n(all - arch), 'public repositories in use, plus ' + n(arch) + ' archived') : cell(n(all), 'public repositories');
+  }
   function bench(O, G) {
     var host = $('#home-bench'); if (!host) return;
     if (!O || !O.totals) { host.hidden = true; return; }
     var t = O.totals, n = function (x) { x = Math.floor(Number(x)); return (x > 0 ? x : 0).toLocaleString('en-GB'); };
     var cell = function (v, k) { return '<li><span class="v">' + v + '</span><span class="k">' + k + '</span></li>'; };
     host.innerHTML = '<div class="bench-head"><p class="bench-k">On the bench now</p><p class="bench-t">Work in progress across every repository, proposals included.</p></div>' +
-      '<ul class="bench-nums">' + cell(n(t.repositories), 'public repositories') + cell(n(t.open), 'pull requests waiting for review') +
+      '<ul class="bench-nums">' + repoCell(O, cell, n) + cell(n(t.open), 'pull requests waiting for review') +
       cell(n(t.merged), 'merged in the last ' + n(O.window && O.window.days) + ' days') +
       (G && G.totals ? cell(n(G.totals.entries), 'results pinned in the ground0 catalogue') : '') + '</ul>' +
       '<p class="bench-foot"><span>A pull request is a proposal, not a result. Snapshot of ' + esc(F0.fmtDate(String(O.updated || '').slice(0, 10))) + '.</span>' +

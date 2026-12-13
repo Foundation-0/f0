@@ -187,7 +187,8 @@ def totals(rows):
             'domains': len({r.get('domain') for r in rows}),
             'merged': status.get('Merged', 0),
             'open': status.get('Open PR', 0),
-            'published': status.get('Published', 0)}
+            'published': status.get('Published', 0),
+            'not_on_main': status.get('Not on main', 0)}
 
 
 # ---------------- the home page counts ----------------

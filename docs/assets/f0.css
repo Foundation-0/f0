@@ -849,3 +849,21 @@ html:not(.js) .agent-box .ab-tools { display: none; }
   .twin > :not(summary) { display: block !important; }
 }
 @media (forced-colors: active) { .page-hero::before, .door::before, .mcard::before, .callout::before { forced-color-adjust: none; } }
+
+/* home 03: the newest findings on main; home 07: where to follow the work */
+#home-latest .latest { list-style: none; margin: 0; padding: 4px 18px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 28px; }
+#home-latest .latest li { min-width: 0; padding: 12px 0; border-bottom: 1px solid var(--line); }
+#home-latest .lp { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font: 600 13px/1.3 var(--f-mono); }
+#home-latest .lp a { color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+#home-latest .lp a:hover { color: var(--link); text-decoration: underline; }
+#home-latest .cls { font: 600 10.5px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; padding: 3px 5px; border: 1px solid currentColor; }
+#home-latest .cls-exact { color: var(--st-verified); } #home-latest .cls-sampled { color: var(--st-preprint); }
+#home-latest .cls-anchor, #home-latest .cls-reference_replay { color: var(--st-reviewed); }
+#home-latest .fc { margin-top: 6px; font: 400 15px/1.45 var(--f-serif); color: var(--ink-2); }
+#home-latest .fm { display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 4px; font: 500 11.5px/1.4 var(--f-mono); }
+#home-latest .fm a { padding: 6px 0; }
+.follow { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 28px; border-top: 1px solid var(--line); }
+.follow li { display: grid; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.follow li > a { font: 600 13px/1.3 var(--f-mono); letter-spacing: .04em; color: var(--link); padding: 4px 0; justify-self: start; }
+.follow li > span { font: 400 var(--fs-sm)/1.5 var(--f-sans); color: var(--ink-2); }
+@media (max-width: 760px) { #home-latest .fm a { padding: 11px 0; } }
