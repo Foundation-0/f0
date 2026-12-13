@@ -1,10 +1,10 @@
 {
   "meta": {
-    "updated_utc": "2026-12-13T15:05:00Z",
+    "updated_utc": "2026-12-13T17:16:00Z",
     "tracker_issue_url": "https://github.com/Foundation-0/f0/issues/82",
     "ground0_archive_url": "https://github.com/Foundation-0/ground0/issues/13",
-    "total_breakthroughs": 76,
-    "total_lean_theorems": 6646,
+    "total_breakthroughs": 78,
+    "total_lean_theorems": 6786,
     "total_repos": 29,
     "orgs": [
       "Foundation-0",
@@ -14,13 +14,67 @@
   },
   "items": [
     {
+      "id": "comparative-sleep-variational-operators",
+      "date": "2026-12-13",
+      "title": "Comparative Sleep Operators: Variational Optimality, Block-Schur USWS, Schmitt Dwell and Active-Replay Necessity",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/bi0",
+      "pr_or_url": "https://github.com/Foundation-0/bi0/pull/5",
+      "status": "Open PR",
+      "domain": "Systems & Control",
+      "summary": "Formalises five consolidation operator families over exact rationals with 140 pure-Init zero-axiom Lean 4 theorems (246 combined with bi0#4, 66,557 replayed constants, 100/100 mutants, C11 up to 204.37 Mops/s): (1) variational optimality of W(H + gamma a I)(H + a I)^(-1) with exact AM-GM mode ceiling (1-gamma)^2 a/4 attained iff lambda = a; (2) unihemispheric block-Schur contraction rho = b^2/(ac) < 1 and MoE pairwise co-activation P(k,E) = k(k-1)/(E(E-1)) (7/8160 for 8/256, explicitly separated from macro-half co-activation ~99.30%); (3) microsleep cadence T_* = sqrt(beta/alpha), clamped duty cycle eta_*, and resolvent commutator [R,S]=0 iff [H_blk,H_off]=0; (4) Schmitt-trigger dwell ceil((theta_hi-theta_lo)/Delta_max) and bond-Laplacian Foster trace (crediting arXiv:2611.22070 as prior art); and (5) torpor active-replay necessity barrier (640/441) preserving Larkin & Heller's caveat.",
+      "key_invariant": "Variational WT optimality & exact AM-GM iff lambda=a; block-Schur rho=b^2/(ac)<1; [R,S]=0 iff [H_blk,H_off]=0; Schmitt dwell & Foster tr(P)=dr; active-replay barrier 640/441",
+      "why_it_matters": "Unifies non-mammalian sleep mechanisms into domain-stripped, machine-checked matrix and switching theorems while explicitly separating prior physical results and preserving physiological caveats; scope covers finite-dimensional quadratic, block-Schur, and discrete-switch models.",
+      "verification": {
+        "lean_theorems": 140,
+        "lean_pure_init": true,
+        "c11_throughput": "204.37M Schmitt / 114.14M USWS ops/s",
+        "mutants_killed": "100/100",
+        "oracle_type": "Pure-Init Lean 4 + exact rational + C11/ASan"
+      },
+      "tags": [
+        "comparative-sleep",
+        "block-schur",
+        "schmitt-trigger",
+        "active-replay",
+        "lean4"
+      ]
+    },
+    {
+      "id": "nanbeige43-rem-overdose-cliff-and-schur-unification",
+      "date": "2026-12-13",
+      "title": "Live L4 Anti-Hebbian REM Overdose Cliff and Pre-Quantisation Schur Double-Counting Proof on Nanbeige4.3-3B",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/siliquant",
+      "pr_or_url": "https://github.com/Moissanite-Labs/siliquant/pull/168",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Live cached-Cholesky L4 evaluation on Nanbeige4.3-3B verifies 4 pre-registered gates, records 2 partial outcomes, and falsifies 3 (238/238 tamper + AST mutants, zero weight drift): anti-Hebbian REM (eps=0.30, k=64) lowers BF16 WikiText-2 PPL (31.7334 -> 31.2269, KL 0.02225 <= 0.05, 9/16 prompts, DreamAmp -9.58%, AdvAmp -10.71%, beating both rank-64 nulls), while pushing eps from 1.0 to 2.5 triggers an 11.01x KL overdose cliff (0.1391 -> 1.5312, PPL 31.03 -> 92.88, AdvAmp -46.1% -> +363.5%), confirming the formal therapeutic window live. Falsifies pre-quantisation smooth filtering ahead of curvature-weighted DRQ at both 4-bit (0.2011 vs 0.1945) and 3-bit (1.6641 vs 1.1570) because both apply the same H+aI Schur operator; conversely, H-orthogonal REM(0.30) + 4-bit DRQ composes cleanly (+0.0028 KL, -10.0% DreamAmp).",
+      "key_invariant": "Live Nanbeige4.3-3B L4: REM(0.30) PPL 31.73->31.23 (-9.6%/-10.7% amp); eps 1.0->2.5 triggers 11.01x overdose cliff; pre-quant smooth filter double-counts H+aI vs DRQ (falsified), while H-orthogonal REM+DRQ composes cleanly",
+      "why_it_matters": "Demonstrates both the therapeutic window and sharp overdose cliff of rank-64 anti-Hebbian deflation on a live 3B model and exposes why pre-quantisation Schur filtering double-counts curvature-weighted quantisation; board-only NVML telemetry, no weights redistributed.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": null,
+        "mutants_killed": "238/238",
+        "oracle_type": "Live L4 empirical receipts + SHA-256 zero-drift & AST audit"
+      },
+      "tags": [
+        "anti-hebbian",
+        "overdose-cliff",
+        "quantization",
+        "falsification",
+        "empirical-l4"
+      ]
+    },
+    {
       "id": "sleep-consolidation-woodbury-tikhonov",
       "date": "2026-12-13",
       "title": "Sleep-Consolidation Spectral Operators and Woodbury-Tikhonov Dreaming Unification",
       "org": "Foundation-0",
       "repo": "Foundation-0/bi0",
       "pr_or_url": "https://github.com/Foundation-0/bi0/pull/4",
-      "status": "Open PR",
+      "status": "Merged",
       "domain": "Systems & Control",
       "summary": "Formalises four spectral consolidation operator families over exact rationals: (1) protected-subspace downscaling y = bt + au (t . u = 0, Hu = 0, 0 < a < b) preserving (y-bw)^T H (y-bw) = 0 while strictly contracting ||u||_2^2 and proving a positive gap (a-b)^2 t^T H t > 0 against uniform shrinkage; (2) anti-Hebbian rank-1 unlearning R(x) = qW(x) - p(u.x)u with exact three-memory therapeutic window 1/2 < p/q < 2 and overdose collapse at p/q >= 2; (3) nested 1:r:r^2 phase-amplitude coupling zero crosstalk and pulsatile clearance x_k < L = pd/(q-p); and (4) the exact push-through identity G(t) = (1+t) G_bar^T (I + (t/n) K)^(-1) G_bar = (n(1+t)/t)(G + aI)^(-1) G (a = n/t, crediting arXiv:2612.07754 for the binary dreaming limit), compressing condition numbers monotonically.",
       "key_invariant": "Protected downscaling zero H-loss vs (a-b)^2 t^T Ht; anti-Hebbian window 1/2 < p/q < 2; Woodbury-Tikhonov G(t) = (n(1+t)/t)(G+aI)^(-1)G compresses kappa(t) monotonically",
@@ -74,7 +128,7 @@
       "org": "Foundation-0",
       "repo": "Foundation-0/math0",
       "pr_or_url": "https://github.com/Foundation-0/math0/pull/103",
-      "status": "Open PR",
+      "status": "Merged",
       "domain": "Mathematics",
       "summary": "Proves unconditionally that the Hamming graph H(3,4) = K_4 box K_4 box K_4 admits no equitable partition with block-size multiset (6^3, 4^5, 3^2, 2^9, 1^2) (21 blocks, 64 vertices). Establishes the universal Two-Singleton 3-Divisibility Theorem: every equitable partition with two singletons satisfies S_{0 mod 3} >= 48 sharply across all three Aut(H(3,4)) pair orbits (d_H=1 exact 60; d_H=2 >= 48; d_H=3 >= 54; 63 canonical partitions total), ruling out the target multiset's 24 < 48 by a deficit of at least 24. Completes the full singleton phase diagram (k=1: >= 36; k=2: >= 48; k=3: impossible across 186/186 triples; k=4: possible with S_{0 mod 3} = 0 via an explicit 21-block control (8^2, 4^7, 2^8, 1^4)) and quantifies standard genetic code defects (11/21 blocks).",
       "key_invariant": "Every 2-singleton equitable partition of H(3,4) satisfies S_{0 mod 3} >= 48 (orbits 60, >=48, >=54), ruling out (6^3,4^5,3^2,2^9,1^2) (24 < 48); k=3 impossible, k=4 possible",
@@ -776,7 +830,7 @@
       "org": "Foundation-0",
       "repo": "Foundation-0/ground0",
       "pr_or_url": "https://github.com/Foundation-0/ground0/pull/47",
-      "status": "Open PR",
+      "status": "Merged",
       "domain": "Systems & Control",
       "summary": "Formalises discrete rewrite-loop holonomy across 118 Pure-Init Lean 4 theorems, strictly separating 24 faithful closed rewrite cycles from 67 drifting loops across all 1,608/1,608 pairwise comparisons (AUROC = 1.0, resolving 2^-108 residual loop energy) and killing 1,274/1,274 mutants.",
       "key_invariant": "24 faithful vs 67 drifting rewrite loops separated with 1,608/1,608 strict wins (AUROC = 1.0, 2^-108 residual energy)",
@@ -803,7 +857,7 @@
       "org": "Foundation-0",
       "repo": "Foundation-0/silic0n",
       "pr_or_url": "https://github.com/Foundation-0/silic0n/pull/8",
-      "status": "Open PR",
+      "status": "Merged",
       "domain": "Materials & Physical",
       "summary": "Formalises exact Kirchhoff/Thomson-Dirichlet conductive lower bounds (>= K), exact Elmore delay ratios (8 and 32/3 with optimal tree lengths 5 and 3), and stationary SRAM switching energy across 97 Pure-Init Lean 4 theorems and a 16.25M checks/s C11 replay killing 1,564/1,564 mutants.",
       "key_invariant": "Conductive energy >= K; exact Elmore delay ratios 8 and 32/3 (lengths 5 and 3) at 16.25M C11 checks/s with 1,564/1,564 mutants killed",
@@ -1042,7 +1096,7 @@
       "org": "Foundation-0",
       "repo": "Foundation-0/rigid-realizations",
       "pr_or_url": "https://github.com/Foundation-0/rigid-realizations/pull/24",
-      "status": "Open PR",
+      "status": "Merged",
       "domain": "Mathematics",
       "summary": "Splitting a vertex into a small triangle and running exact rational Krawczyk contraction raises certified real spatial placements modulo SE(3) on G2560 from 364 numerical solutions to >= 824 (+460) and on G640 from 292 to >= 312 (+20), while certifying G160 = 144 locally across 1,280 disjoint real boxes and documenting an honest quadratic stiffness-gap collapse in unpinned 3D frameworks.",
       "key_invariant": "Certified real placements modulo SE(3): G2560 >= 824 (+460), G640 >= 312 (+20), G160 = 144 locally exact",
