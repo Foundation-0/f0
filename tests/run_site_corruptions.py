@@ -9,11 +9,16 @@ Corruptions (applied to a temp copy of the whole tree):
   2 dead internal link  (home page links to a file that does not exist)
   3 third-party script  (home page loads a script from another origin)
   4 bad tier under -O   (case 1 rerun with python -O)
+  5 breakthrough id twice      (two entries of data/breakthroughs.json share an id)
+  6 breakthrough totals        (meta.total_lean_theorems no longer matches the items)
+  7 breakthrough host path     (an entry's summary names a path on someone's machine)
+  8 stale home count           (the home page's Breakthroughs count disagrees with the data)
 
 Usage: python3 tests/run_site_corruptions.py   (exit 0 = gate behaves)
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -52,11 +57,56 @@ def corrupt_third_party_script(root):
     return 'scripts: no third-party origins'
 
 
+def _breakthroughs(root, change):
+    path = os.path.join(root, 'docs', 'data', 'breakthroughs.json')
+    data = json.load(open(path))
+    change(data)
+    with open(path, 'w') as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
+        f.write('\n')
+
+
+def corrupt_breakthrough_dup_id(root):
+    def change(d):
+        d['items'][1]['id'] = d['items'][0]['id']
+    _breakthroughs(root, change)
+    return 'breakthroughs: unique ids'
+
+
+def corrupt_breakthrough_totals(root):
+    def change(d):
+        d['meta']['total_lean_theorems'] += 1
+    _breakthroughs(root, change)
+    return 'breakthroughs: totals match the items'
+
+
+def corrupt_breakthrough_host_path(root):
+    def change(d):
+        d['items'][0]['summary'] += ' Replayed from /mnt/scratch/run.log.'
+    _breakthroughs(root, change)
+    return 'breakthroughs: public copy only'
+
+
+def corrupt_home_breakthrough_count(root):
+    path = os.path.join(root, 'docs', 'index.html')
+    text = open(path).read()
+    new = re.sub(r'(data-bt="total">)(\d+)', lambda m: m.group(1) + str(int(m.group(2)) + 1), text, count=1)
+    if new == text:
+        raise SystemExit('FAIL: docs/index.html has no data-bt="total" count to corrupt')
+    with open(path, 'w') as f:
+        f.write(new)
+    return 'breakthroughs: home counts match the data'
+
+
 CASES = [
     ('bad_evidence_tier', corrupt_bad_tier, []),
     ('dead_internal_link', corrupt_dead_link, []),
     ('third_party_script', corrupt_third_party_script, []),
     ('bad_tier_under_O', corrupt_bad_tier, ['-O']),
+    ('breakthrough_dup_id', corrupt_breakthrough_dup_id, []),
+    ('breakthrough_totals', corrupt_breakthrough_totals, []),
+    ('breakthrough_host_path', corrupt_breakthrough_host_path, []),
+    ('home_breakthrough_count', corrupt_home_breakthrough_count, []),
 ]
 
 
