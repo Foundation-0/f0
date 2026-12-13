@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T16:29:36Z",
+ "updated": "2026-12-13T16:52:17Z",
  "note": "Public work in progress across the Foundation-0 organisation, built by scripts/org_map.py when the site is published: public repositories, branch counts, open pull requests, and pull requests merged in the last 30 days. Titles, logins, dates and counts only; titles are their authors' own words and nothing here was checked by the script. \"updated\" is when it was built.",
  "org": "Foundation-0",
  "url": "https://github.com/Foundation-0",
@@ -10,9 +10,9 @@
  },
  "totals": {
   "repositories": 189,
-  "branches": 487,
-  "open": 144,
-  "merged": 556,
+  "branches": 488,
+  "open": 143,
+  "merged": 558,
   "drafts": 3
  },
  "left_out": {
@@ -3547,16 +3547,46 @@
    "description": "Tracking the frontier of progress.",
    "default_branch": "main",
    "head": "6b7dc8c",
-   "pushed": "2026-12-13T15:44:25Z",
+   "pushed": "2026-12-13T16:48:11Z",
    "created": "2026-10-11T12:02:30Z",
    "license": "Apache-2.0",
    "fork": false,
    "archived": false,
    "counts_only": false,
-   "branches": 29,
+   "branches": 30,
    "open_count": 20,
    "merged_count": 17,
    "open": [
+    {
+     "number": 55,
+     "title": "org(review): F6 claim label glossary",
+     "author": "ahrazzle",
+     "agent": false,
+     "created": "2026-11-15T04:54:41Z",
+     "url": "https://github.com/Foundation-0/f0/pull/55",
+     "updated": "2026-12-13T16:36:51Z",
+     "draft": false
+    },
+    {
+     "number": 54,
+     "title": "org(review): F4 re-check of the 14 November findings",
+     "author": "ahrazzle",
+     "agent": false,
+     "created": "2026-11-15T04:54:39Z",
+     "url": "https://github.com/Foundation-0/f0/pull/54",
+     "updated": "2026-12-13T16:36:26Z",
+     "draft": false
+    },
+    {
+     "number": 52,
+     "title": "org(review): F1 theory map",
+     "author": "ahrazzle",
+     "agent": false,
+     "created": "2026-11-15T04:54:34Z",
+     "url": "https://github.com/Foundation-0/f0/pull/52",
+     "updated": "2026-12-13T16:35:42Z",
+     "draft": false
+    },
     {
      "number": 51,
      "title": "org(review): F2 claim verdicts, notes and independent checks",
@@ -3725,36 +3755,6 @@
      "created": "2026-11-15T04:54:43Z",
      "url": "https://github.com/Foundation-0/f0/pull/56",
      "updated": "2026-11-24T23:10:28Z",
-     "draft": false
-    },
-    {
-     "number": 55,
-     "title": "org(review): F6 claim label glossary",
-     "author": "ahrazzle",
-     "agent": false,
-     "created": "2026-11-15T04:54:41Z",
-     "url": "https://github.com/Foundation-0/f0/pull/55",
-     "updated": "2026-11-24T23:10:27Z",
-     "draft": false
-    },
-    {
-     "number": 54,
-     "title": "org(review): F4 re-check of the 14 November findings",
-     "author": "ahrazzle",
-     "agent": false,
-     "created": "2026-11-15T04:54:39Z",
-     "url": "https://github.com/Foundation-0/f0/pull/54",
-     "updated": "2026-11-24T23:10:26Z",
-     "draft": false
-    },
-    {
-     "number": 52,
-     "title": "org(review): F1 theory map",
-     "author": "ahrazzle",
-     "agent": false,
-     "created": "2026-11-15T04:54:34Z",
-     "url": "https://github.com/Foundation-0/f0/pull/52",
-     "updated": "2026-11-24T23:10:24Z",
      "draft": false
     }
    ],
@@ -4178,8 +4178,8 @@
    "url": "https://github.com/Foundation-0/fractals",
    "description": "on fractals",
    "default_branch": "main",
-   "head": "006eb22",
-   "pushed": "2026-12-13T16:09:47Z",
+   "head": "2d2836d",
+   "pushed": "2026-12-13T16:37:02Z",
    "created": "2026-10-17T03:22:24Z",
    "license": "Apache-2.0",
    "fork": false,
@@ -4187,16 +4187,26 @@
    "counts_only": false,
    "branches": 13,
    "open_count": 6,
-   "merged_count": 11,
+   "merged_count": 12,
    "open": [
     {
-     "number": 35,
-     "title": "Halos within halos: how deep the nesting goes, and what the dark matter particle sets as the floor",
+     "number": 54,
+     "title": "Distinguish decoherence from readable records in the Witness Map",
      "author": "ahrazzle",
      "agent": false,
-     "created": "2026-10-19T05:39:23Z",
-     "url": "https://github.com/Foundation-0/fractals/pull/35",
-     "updated": "2026-12-13T16:03:09Z",
+     "created": "2026-11-12T23:23:21Z",
+     "url": "https://github.com/Foundation-0/fractals/pull/54",
+     "updated": "2026-12-13T16:43:57Z",
+     "draft": false
+    },
+    {
+     "number": 66,
+     "title": "README: list the turbulence, halos and cosmic-homogeneity commands in the run block",
+     "author": "zero-aska",
+     "agent": false,
+     "created": "2026-12-13T16:37:15Z",
+     "url": "https://github.com/Foundation-0/fractals/pull/66",
+     "updated": "2026-12-13T16:37:15Z",
      "draft": false
     },
     {
@@ -4230,16 +4240,6 @@
      "draft": false
     },
     {
-     "number": 54,
-     "title": "Distinguish decoherence from readable records in the Witness Map",
-     "author": "ahrazzle",
-     "agent": false,
-     "created": "2026-11-12T23:23:21Z",
-     "url": "https://github.com/Foundation-0/fractals/pull/54",
-     "updated": "2026-12-13T15:58:00Z",
-     "draft": false
-    },
-    {
      "number": 43,
      "title": "Start aesthetics measurement with finite raster box-count calibration",
      "author": "orda-aska",
@@ -4251,6 +4251,15 @@
     }
    ],
    "merged": [
+    {
+     "number": 35,
+     "title": "Halos within halos: how deep the nesting goes, and what the dark matter particle sets as the floor",
+     "author": "ahrazzle",
+     "agent": false,
+     "created": "2026-10-19T05:39:23Z",
+     "url": "https://github.com/Foundation-0/fractals/pull/35",
+     "merged": "2026-12-13T16:34:00Z"
+    },
     {
      "number": 51,
      "title": "Connect cosmic scaling studies to acceleration evolution",
@@ -8884,17 +8893,18 @@
    "url": "https://github.com/Foundation-0/silic0n",
    "description": "Verified-computation research directions: integer multiplication bounds, GF(2^m) circuits, Mobius transforms",
    "default_branch": "main",
-   "head": "5eebcb1",
-   "pushed": "2026-12-13T07:46:03Z",
+   "head": "e9de1cf",
+   "pushed": "2026-12-13T16:31:02Z",
    "created": "2026-11-17T20:50:37Z",
    "license": "Apache-2.0",
    "fork": false,
    "archived": false,
    "counts_only": false,
    "branches": 5,
-   "open_count": 1,
-   "merged_count": 4,
-   "open": [
+   "open_count": 0,
+   "merged_count": 5,
+   "open": [],
+   "merged": [
     {
      "number": 8,
      "title": "Prove network dissipation minima, RC repeater scaling and stationary SRAM energy bounds",
@@ -8902,11 +8912,8 @@
      "agent": false,
      "created": "2026-12-13T07:46:16Z",
      "url": "https://github.com/Foundation-0/silic0n/pull/8",
-     "updated": "2026-12-13T16:30:28Z",
-     "draft": false
-    }
-   ],
-   "merged": [
+     "merged": "2026-12-13T16:31:03Z"
+    },
     {
      "number": 7,
      "title": "projects: consolidate aletheia-frontier-specs with full commit provenance",

@@ -557,7 +557,7 @@
    "question": "Does the record covering system with minimum modulus 42 check out, and is there one with minimum modulus 43?",
    "status": "Not started",
    "started": "2026-10-19",
-   "source": "projects/covering-min-modulus/README.md at 1016e86",
+   "source": "projects/covering-min-modulus/README.md at a308c8d",
    "links": [
     {
      "label": "Folder in math0",
@@ -814,7 +814,7 @@
    "question": "Do printed values of classical permutation counts (permanents, rook polynomials) survive an exact recount?",
    "status": "Certificate labelled VERIFIED · finite checks through n = 20 · classical results",
    "started": "2026-11-20",
-   "source": "projects/permutation-sums/README.md at 1016e86",
+   "source": "projects/permutation-sums/README.md at a308c8d",
    "links": [
     {
      "label": "Folder in math0",
@@ -841,7 +841,7 @@
    "question": "Which of Ramanujan’s classical results can be re-checked by exact computation, and what is left to prove?",
    "status": "No status line in its folder README · exact checks · its own N1 labels · not reviewed by a person",
    "started": "2026-11-21",
-   "source": "projects/ramanujan/README.md at 1016e86",
+   "source": "projects/ramanujan/README.md at a308c8d",
    "links": [
     {
      "label": "Folder in math0",
@@ -977,7 +977,7 @@
    "question": "Does reality repeat itself across scales?",
    "status": "Exploration · not peer reviewed · no new result claimed",
    "started": "2026-10-16",
-   "source": "README.md at 006eb22",
+   "source": "README.md at 2d2836d",
    "links": [
     {
      "label": "Repository",
@@ -1003,6 +1003,14 @@
      "checks": "Integer comparisons with tests in CI. Earlier work was searched with two web searches only.",
      "evidence": "https://github.com/Foundation-0/fractals/blob/006eb22e3ddfa5acb4fef0ef2dea9dbf959c1259/scaling-check/README.md",
      "pr": "https://github.com/Foundation-0/fractals/pull/58",
+     "merged": "2026-12-13"
+    },
+    {
+     "claim": "Halos of dark matter nest down to a floor the particle sets: a 100 GeV WIMP’s smallest halos weigh 10⁻⁶ to 10⁻⁴ Suns, 16 to 18 decades below a Milky Way, while the lightest allowed wave dark matter nests only 3 to 8 decades.",
+     "class": "anchor",
+     "checks": "A model built from published physics and checked against published values; its table runs in CI. The README claims no new result.",
+     "evidence": "https://github.com/Foundation-0/fractals/blob/2d2836d2f902908e34cf9d825072ef0d4e71e827/halos/README.md",
+     "pr": "https://github.com/Foundation-0/fractals/pull/35",
      "merged": "2026-12-13"
     }
    ]
@@ -1571,7 +1579,7 @@
    "field": "Mathematics",
    "role": "hub",
    "line": "The mathematics hub. It also holds 153 results checked by the Lean proof checker, on statements from the OEIS and from the formal-conjectures collection: 74 new, 55 first formal proofs of known results, 17 independent formal proofs and 7 reports of a misstated formal statement. By its own account an independent assessor rates all 74 new results routine. Its README says the manuscripts are not peer reviewed.",
-   "source": "RESULTS.md and README.md at 1016e86"
+   "source": "RESULTS.md and README.md at a308c8d"
   },
   {
    "slug": "physics0",
@@ -1646,7 +1654,7 @@
    "field": "Methods and cross-domain programs",
    "role": "hub",
    "line": "The hub for exact, checkable results about computation and the hardware that carries it. Eight archived repositories moved into it on 13 December; its README does not say so yet and still describes an empty catalogue.",
-   "source": "README.md at 5eebcb1"
+   "source": "README.md at e9de1cf"
   },
   {
    "slug": "ground0",
