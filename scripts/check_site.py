@@ -21,6 +21,9 @@
   6  record:   every ledger/#<id> link in pages, scripts and data names a ledger.json id; every key of the
                Ledger page's CREDIT map is a ledger id; founding members' items carry foundation0_note and
                known foundation0_members; Home and the Ledger state the same role-over-time numbers
+  7  breakthroughs: docs/data/breakthroughs.json (the Breakthroughs page, mirrored from the tracker issue
+               Foundation-0/f0#82) passes scripts/validate_breakthroughs.py: its schema, unique ids, links under each
+               entry's own repository, totals that match the items, public copy only, and the home page's counts
 
 Usage: python3 scripts/check_site.py [--external]   (exit 0 = clean)
        python3 scripts/check_site.py --data org|ground0   check only docs/data/org.json or docs/data/ground0.json
@@ -747,6 +750,23 @@ def check_record():
             err('record', f'Home and the Ledger state different role-over-time numbers: {nums(home)} vs {nums(ledg)} (both must use F0.rolePeriods)')
 
 
+# ---------------- 7 breakthroughs ---------------------------------------------------
+def check_breakthroughs():
+    """Run scripts/validate_breakthroughs.py on the site's copy. It is loaded by path, so the gate works under
+    python3 -I too (isolated mode leaves the script's own folder off sys.path)."""
+    import importlib.util
+    path = os.path.join(ROOT, 'scripts', 'validate_breakthroughs.py')
+    try:
+        spec = importlib.util.spec_from_file_location('validate_breakthroughs', path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+    except (OSError, ImportError, SyntaxError) as e:
+        err('breakthroughs', f'scripts/validate_breakthroughs.py could not be loaded: {e}')
+        return
+    for e in mod.check_site_copy(DOCS):
+        err('breakthroughs', e)
+
+
 # ---------------- --external ---------------------------------------------------------
 def fetch_code(u, timeout=20):
     req = urllib.request.Request(u, method='GET', headers={'User-Agent': 'foundation0-linkcheck', 'Accept': 'application/json, text/html;q=0.9, */*;q=0.5'})
@@ -836,6 +856,7 @@ def main():
     urls = set()
     check_pages(urls)
     check_record()
+    check_breakthroughs()
     if '--external' in sys.argv:
         led = load('data/ledger.json') or {}
         for m in led.get('milestones', []):
