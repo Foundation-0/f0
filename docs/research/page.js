@@ -399,9 +399,9 @@ var G = {
     $$('.ri-rung').forEach(function (h) { h.innerHTML = ''; });
     var list = (PJ.projects || []).filter(function (p) { return p.kind === 'research' || p.kind === 'contribution'; });
     /* open projects join the ladder once they claim a result; the two with a card above are already on it */
-    var open = (PJ.projects || []).filter(function (p) { return p.kind === 'repository' && !p.page && repoRung(p); });
+    var open = (PJ.projects || []).filter(function (p) { return isOpen(p) && !p.page && repoRung(p); });
     list.concat(open).forEach(function (p) {
-      var repo = p.kind === 'repository';
+      var repo = isOpen(p);
       var host = $('.ri-rung[data-rung="' + (repo ? repoRung(p) : rungOf(p)) + '"]'); if (!host) return;
       var note = P[p.slug] && P[p.slug].rungNote;
       var a = document.createElement('a');
@@ -445,7 +445,8 @@ var G = {
     var r = ORG && (ORG.repositories || []).filter(function (x) { return x.name === p.slug; })[0];
     if (!r) return '';
     var o = Math.max(0, Math.floor(r.open_count) || 0), m = Math.max(0, Math.floor(r.merged_count) || 0);
-    return '<p class="wip"><a href="workbench/#repo-' + esc(String(p.slug).replace(/[^A-Za-z0-9_-]/g, '-')) + '">' + o + ' waiting for review &#183; ' + m + ' merged in ' +
+    /* a folder project's counts are its old, archived repository's: its new work is counted with the hub */
+    return '<p class="wip"><a href="workbench/#repo-' + esc(String(p.slug).replace(/[^A-Za-z0-9_-]/g, '-')) + '">' + (p.kind === 'folder' ? 'Archived repository: ' : '') + o + ' waiting for review &#183; ' + m + ' merged in ' +
       (Math.floor(ORG.window && ORG.window.days) || 30) + ' days<span class="sr-only"> in ' + esc(p.title) + ', on the Workbench</span></a></p>';
   }
   function bench() {
@@ -454,25 +455,69 @@ var G = {
     var t = ORG.totals, n = function (x) { x = Math.floor(Number(x)); return (x > 0 ? x : 0).toLocaleString('en-GB'); };
     var cell = function (v, k) { return '<li><span class="v">' + v + '</span><span class="k">' + k + '</span></li>'; };
     host.innerHTML = '<div class="bench-head"><p class="bench-k">Work in progress</p><p class="bench-t">The cards above give each project&rsquo;s question and status. The Workbench shows what is moving in them, and in every other repository.</p></div>' +
-      '<ul class="bench-nums">' + cell(n(t.repositories), 'public repositories') + cell(n(t.open), 'pull requests waiting for review') +
+      '<ul class="bench-nums">' + (function () { var arch = (ORG.repositories || []).filter(function (r) { return r && r.archived; }).length, all = Math.floor(Number(t.repositories)) || 0;
+        return arch ? cell(n(all - arch), 'public repositories in use, plus ' + n(arch) + ' archived') : cell(n(all), 'public repositories'); })() + cell(n(t.open), 'pull requests waiting for review') +
       cell(n(t.merged), 'merged in the last ' + n(ORG.window && ORG.window.days) + ' days') +
       (G0 && G0.totals ? cell(n(G0.totals.entries), 'results pinned in the ground0 catalogue') : '') + '</ul>' +
       '<p class="bench-foot"><span>A pull request is a proposal, not a result. Snapshot of ' + esc(F0.fmtDate(String(ORG.updated || '').slice(0, 10))) + '.</span>' +
       '<a class="more" href="workbench/">Open the Workbench</a></p>';
   }
+  /* an open project is a Foundation0 repository, or a folder in a field hub (folder-first; many moved there in Dec 2026) */
+  function isOpen(p) { return p.kind === 'repository' || p.kind === 'folder'; }
+  /* the README a status was read from, at its commit */
+  function srcURL(p) {
+    var m = /^(.*)\bat ([0-9a-f]{7,40})$/.exec(p.source || ''); if (!m) return '';
+    return p.kind === 'folder' ? 'https://github.com/Foundation-0/' + p.hub + '/blob/' + m[2] + '/' + p.path + '/README.md'
+      : 'https://github.com/Foundation-0/' + p.slug + '/blob/' + m[2] + '/README.md';
+  }
+  /* findings: results on the project's main branch, each with its Aletheia claim class and evidence pinned to a commit */
+  var CLASS_WORD = { exact: 'Exact', sampled: 'Sampled', anchor: 'Anchor', reference_replay: 'Reference replay' };
+  var CLASS_TIP = { exact: 'a proof, a per-input certificate or a finished finite check', sampled: 'finite random or numeric checks; true on what was checked',
+    anchor: 'agreement with outside data', reference_replay: 'agreement with untouched upstream code' };
+  function findingMeta(f, p) {
+    var sr = p ? '<span class="sr-only"> for ' + esc(p.title) + '</span>' : '';
+    return '<p class="fm"><span class="cls cls-' + esc(f['class']) + '" title="' + esc(CLASS_TIP[f['class']] || '') + '">' + esc(CLASS_WORD[f['class']] || f['class']) + '</span>' +
+      (f.novelty ? '<span class="nov" title="novelty label, N0 unless a prior-art record says otherwise">' + esc(f.novelty) + '</span>' : '') +
+      '<span class="ck">' + esc(f.checks) + '</span>' +
+      '<a href="' + esc(f.evidence) + '">Evidence' + sr + '</a>' +
+      (f.pr ? '<a href="' + esc(f.pr) + '">' + (f.merged ? 'Merged ' + esc(F0.fmtDate(f.merged)) : 'Pull request') + sr + '</a>' : '') + '</p>';
+  }
+  function findingsHTML(p) {
+    var F = p.findings || []; if (!F.length) return '';
+    return '<details class="ri-finds"' + (F.length <= 2 ? ' open' : '') + '><summary>' + F.length + (F.length === 1 ? ' finding' : ' findings') + ' on main</summary><ul>' +
+      F.map(function (f) { return '<li><p class="fc">' + esc(f.claim) + '</p>' + findingMeta(f, p) + '</li>'; }).join('') + '</ul></details>';
+  }
   function repoHTML(p) {
-    var L = p.links || [], home = L[0] || {}, sha = /\bat ([0-9a-f]{7,40})$/.exec(p.source || ''), sr = '<span class="sr-only"> for ' + esc(p.title) + '</span>';
+    var L = p.links || [], home = L[0] || {}, sr = '<span class="sr-only"> for ' + esc(p.title) + '</span>', src = srcURL(p);
     var links = L.slice(1).map(function (l) { return '<a href="' + esc(l.url) + '">' + esc(l.label) + sr + '</a>'; }).join('') +
       (p.page ? '<a href="' + esc(rel(p.page)) + '">On Foundation0' + sr + '</a>' : '');
-    return '<li class="ri-repo" id="repo-' + esc(p.slug) + '"><h4><a href="' + esc(home.url) + '">' + esc(p.title) + '</a></h4>' +
+    var where = p.kind === 'folder' ? '<p class="in">In <a href="https://github.com/Foundation-0/' + esc(p.hub) + '">' + esc(p.hub) + '</a>, folder ' + esc(p.path) +
+      (p.moved_from ? '; moved from its own repository, now archived' : '') + '</p>' : '';
+    return '<li class="ri-repo' + (p.kind === 'folder' ? ' is-folder' : '') + '" id="repo-' + esc(p.slug) + '"><h4><a href="' + esc(home.url) + '">' + esc(p.title) + '</a></h4>' + where +
       '<p class="q">' + esc(p.question || '') + '</p>' +
-      '<div class="badges">' + repoBadges(p.status) + '</div>' +
+      '<div class="badges">' + repoBadges(p.status) + '</div>' + findingsHTML(p) +
       benchLine(p) + '<p class="links">' + links + '</p>' +
-      (p.source ? '<p class="src">Status: ' + (sha && home.url ? '<a href="' + esc(home.url + '/blob/' + sha[1] + '/README.md') + '">' + esc(p.source) + '</a>' : esc(p.source)) + '</p>' : '') + '</li>';
+      (p.source ? '<p class="src">Status: ' + (src ? '<a href="' + esc(src) + '">' + esc(p.source) + '</a>' : esc(p.source)) + '</p>' : '') + '</li>';
+  }
+  /* the newest findings to reach main, across every open project */
+  function latest(PJ) {
+    var host = $('#ri-latest'); if (!host) return;
+    var rows = [];
+    (PJ.projects || []).filter(isOpen).forEach(function (p) { (p.findings || []).forEach(function (f) { if (f.merged) rows.push({ p: p, f: f }); }); });
+    rows.forEach(function (r, k) { r.k = k; });
+    rows.sort(function (a, b) { return a.f.merged < b.f.merged ? 1 : a.f.merged > b.f.merged ? -1 : a.k - b.k; });
+    var seen = {}; rows = rows.filter(function (r) { if (seen[r.p.slug]) return false; seen[r.p.slug] = 1; return true; });
+    if (!rows.length) { host.innerHTML = ''; host.hidden = true; return; }
+    var all = 0; (PJ.projects || []).filter(isOpen).forEach(function (p) { all += (p.findings || []).length; });
+    host.innerHTML = '<div class="bench-head"><p class="bench-k">Latest on main</p><p class="bench-t">The newest result from each project to be merged into its main branch, with its claim class and the file that holds the evidence. None is peer reviewed.</p></div>' +
+      '<ol class="ri-latest">' + rows.slice(0, 8).map(function (r) {
+        return '<li><p class="lp"><a href="#repo-' + esc(r.p.slug) + '">' + esc(r.p.title) + '</a></p><p class="fc">' + esc(r.f.claim) + '</p>' + findingMeta(r.f, r.p) + '</li>';
+      }).join('') + '</ol>' +
+      '<p class="bench-foot"><span>' + all + ' findings on main across the open projects below, each pinned to a commit. Work still in a pull request is a proposal, so it is not listed here.</span><a class="more" href="workbench/">See the proposals</a></p>';
   }
   function repos(PJ) {
     var host = $('#repo-fields'); if (!host) return;
-    var list = (PJ.projects || []).filter(function (p) { return p.kind === 'repository'; });
+    var list = (PJ.projects || []).filter(isOpen);
     var fields = (PJ.fields || []).slice();
     list.forEach(function (p) { if (!fields.some(function (f) { return f.name === p.field; })) fields.push({ name: p.field, hub: null }); });
     host.innerHTML = fields.map(function (f) {
@@ -610,13 +655,14 @@ var G = {
       ORG = d[3]; G0 = d[4];
       bench();
       /* every project on the page once: the cards, and the open projects that have no card */
-      var n = (PJ.projects || []).filter(function (p) { return p.kind === 'research' || p.kind === 'contribution' || (p.kind === 'repository' && !p.page); }).length;
+      var n = (PJ.projects || []).filter(function (p) { return p.kind === 'research' || p.kind === 'contribution' || (isOpen(p) && !p.page); }).length;
       $$('[data-count-proj]').forEach(function (e) { e.textContent = n; });
       if (PJ.updated) $$('[data-updated]').forEach(function (e) { e.textContent = F0.fmtDate(PJ.updated); });
       loopFig(PJ);
       ladder(PJ);
       cards(PJ, MB, FD);
       repos(PJ);
+      latest(PJ);
       members(MB, FD);
     }).catch(function (e) { console.warn('research data:', e); });
   }

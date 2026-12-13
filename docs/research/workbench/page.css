@@ -175,3 +175,15 @@ html.js .wb-nojs.wb-fail { display: block; }
 .wb-method p { font: 400 var(--fs-sm)/1.6 var(--f-sans); color: var(--ink-2); margin-top: 10px; }
 .prevnext .pn-k { display: block; }
 .prevnext .pn-t { font: 500 var(--fs-sm)/1.4 var(--f-sans) !important; letter-spacing: 0 !important; text-transform: none !important; color: inherit !important; }
+
+/* a project's old repository, archived after its work moved into a field hub's folder */
+.wb-moved { margin-bottom: 8px; font: 500 var(--fs-xs)/1.5 var(--f-sans); color: var(--ink-2); }
+.wb-moved a { color: var(--link); }
+/* archived repositories with no activity: one collapsed list of names after the fields */
+.wb-arch { margin-top: var(--s-7); }
+.wb-arch-lede { margin: 12px 0 4px; max-width: 70ch; font: 400 var(--fs-sm)/1.55 var(--f-sans); color: var(--ink-2); }
+.wb-arch-lede a { color: var(--link); }
+.wb-arch-list { list-style: none; margin: 0; padding: 4px 14px 14px; columns: 3 15rem; column-gap: 24px; font: 400 12.5px/1.9 var(--f-mono); }
+.wb-arch-list li { break-inside: avoid; overflow-wrap: anywhere; }
+.wb-arch-list a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line); }
+.wb-arch-list a:hover, .wb-arch-list a:focus-visible { color: var(--link); border-color: currentColor; }

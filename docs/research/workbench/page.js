@@ -40,7 +40,7 @@
   var ORACLE_ORDER = ['Lean4', 'exact-Q', 'empirical', 'methodology', 'CUDA', 'C11'];
   var ROLE = { project: 'Open project', hub: 'Field hub', catalogue: 'Catalogue', tools: 'Tools', standards: 'Standards', site: 'This site',
     forum: 'Forum', early: 'Early: no question stated yet', fork: 'Fork', anthology: 'Anthology', coordination: 'Coordination',
-    counts: 'Shown by counts only' };
+    counts: 'Shown by counts only', game: 'Game, not research', moved: 'Archived: moved into a field hub' };
   var SHARED = 'Shared ground';
   var UNFILED = 'Not yet filed under a field';
   /* a status line as badges, the way the Research page draws an open project's: a segment that says what has
@@ -61,12 +61,23 @@
   /* ---------- the model: join the three files ---------- */
   function build(O, PJ, G0) {
     var info = {};
-    (PJ.projects || []).forEach(function (p) { if (p.kind === 'repository') info[p.slug] = { role: 'project', field: p.field, question: p.question, status: p.status, source: p.source, page: p.page }; });
+    (PJ.projects || []).forEach(function (p) {
+      if (p.kind === 'repository') info[p.slug] = { role: 'project', field: p.field, question: p.question, status: p.status, source: p.source, page: p.page };
+      /* a project that moved into a folder of a field hub: its old, archived repository keeps its row and says where the work went */
+      else if (p.kind === 'folder' && p.moved_from) info[p.moved_from] = { role: 'moved', field: p.field, question: p.question, status: p.status, source: p.hub + ', ' + p.source, page: p.page, hub: p.hub, path: p.path };
+    });
     (PJ.shared || []).forEach(function (p) { if (!info[p.slug]) info[p.slug] = { role: p.role, field: p.field, line: p.line, source: p.source }; });
     var from = utc(O.window.from), days = num(O.window.days), toDay = days;
     var g0by = {};
     (G0.entries || []).forEach(function (e) { (g0by[e.repository] = g0by[e.repository] || []).push(e); });
-    var repos = (O.repositories || []).map(function (r) {
+    /* an archived repository with no entry of its own and no pull request in the window was moved into a field hub with its
+       history; it is listed by name at the end, not drawn as an empty row */
+    var archived = [];
+    var repos = (O.repositories || []).filter(function (r) {
+      var quiet = r.archived === true && !info[r.name] && !num(r.open_count) && !num(r.merged_count);
+      if (quiet) archived.push(r);
+      return !quiet;
+    }).map(function (r) {
       var i = info[r.name] || { role: null, field: UNFILED };
       var di = function (ts) { return Math.floor((utc(ts) - from) / DAY); };
       var open = (r.open || []).map(function (p) { return { p: p, c: di(p.created), m: Infinity }; });
@@ -97,7 +108,8 @@
     repos.forEach(function (x) {
       for (var d = 0; d <= days; d++) { maxQ = Math.max(maxQ, x.queueAt(d).length); maxDay = Math.max(maxDay, x.byDay[d].length); }
     });
-    return { O: O, G0: G0, repos: repos, fields: fields, from: from, days: days, maxQ: maxQ, maxDay: maxDay };
+    archived.sort(function (a, b) { return a.name < b.name ? -1 : 1; });
+    return { O: O, G0: G0, repos: repos, fields: fields, archived: archived, from: from, days: days, maxQ: maxQ, maxDay: maxDay };
   }
   function dateOf(M, d) { return new Date(M.from + d * DAY).toISOString().slice(0, 10); }
   function totalsAt(M, D) {
@@ -110,7 +122,9 @@
   function statsHTML(M) {
     var t = M.O.totals, g = M.G0.totals || {}, src = '<span class="src"><a href="' + F0.root + 'data/org.json">data/org.json</a></span>';
     var cell = function (v, k, s) { return '<li><p class="v">' + v + '</p><p class="k">' + k + '</p>' + s + '</li>'; };
-    return cell(fmt(t.repositories), 'public repositories, in ' + plural(M.fields.filter(function (f) { return f.name !== SHARED && f.name !== UNFILED; }).length, 'field') + ' and shared ground', src) +
+    var arch = (M.O.repositories || []).filter(function (r) { return r.archived === true; }).length, nf = plural(M.fields.filter(function (f) { return f.name !== SHARED && f.name !== UNFILED; }).length, 'field');
+    return (arch ? cell(fmt(num(t.repositories) - arch), 'public repositories in use, in ' + nf + ' and shared ground, plus ' + fmt(arch) + ' archived', src)
+      : cell(fmt(t.repositories), 'public repositories, in ' + nf + ' and shared ground', src)) +
       cell(fmt(t.open), 'pull requests waiting for review' + (num(t.drafts) ? ', ' + fmt(t.drafts) + ' of them drafts' : ''), src) +
       cell(fmt(t.merged), 'pull requests merged since ' + day(M.O.window.from), src) +
       cell(fmt(t.branches), 'branches besides each main branch', src) +
@@ -319,6 +333,9 @@
     var side = '<div class="wb-side"><h4 class="wb-name"><a href="' + esc(home) + '">' + esc(r.name) + '</a></h4><p class="wb-role">' + esc(role) + (r.fork && i.role !== 'fork' ? ' &#183; fork' : '') + '</p>' +
       '<ul class="wb-nums">' + li(num(r.open_count), 'waiting for review') + li(num(r.merged_count), 'merged in ' + M.days + ' days') + li(num(r.branches), 'other ' + (num(r.branches) === 1 ? 'branch' : 'branches')) + '</ul>' + sparkSVG(M, x) + '</div>';
     var main = '';
+    if (i.role === 'moved' && /^[a-z0-9][a-z0-9-]*$/.test(i.hub) && /^[A-Za-z0-9._\/-]+$/.test(i.path)) {
+      main += '<p class="wb-moved">Archived. Its work, with its history, now lives in <a href="' + ORG + '/' + esc(i.hub) + '/tree/main/' + esc(i.path) + '">' + esc(i.hub) + '/' + esc(i.path) + '</a>.</p>';
+    }
     if (i.question) {
       main += '<p class="wb-q">' + esc(i.question) + '</p>';
       main += '<div class="wb-status">' + badges(i.status) + '<span class="src">Status: ' + esc(i.source || 'its README') +
@@ -362,7 +379,16 @@
         plural(f.repos.length, 'repository', 'repositories') + ' &#183; ' + open + ' waiting &#183; ' + merged + ' merged' +
         (f.hub ? ' &#183; <a href="#' + slugId(f.hub) + '">hub: ' + esc(f.hub) + '</a>' : '') + '</p></div>' +
         f.repos.map(function (x) { return repoHTML(M, x); }).join('') + '</section>';
-    }).join('');
+    }).join('') + archivedHTML(M);
+  }
+  function archivedHTML(M) {
+    if (!M.archived.length) return '';
+    return '<section class="wb-arch" id="wb-archived" aria-labelledby="wb-arch-h"><div class="wb-field-head"><h3 id="wb-arch-h">Archived</h3><p>' +
+      plural(M.archived.length, 'repository', 'repositories') + ' &#183; none waiting &#183; none merged</p></div>' +
+      '<p class="wb-arch-lede">Moved into field hubs in December 2026, each with its full history; the repositories stay readable on GitHub. Most are certificate suites. ' +
+      'See <a href="https://github.com/Foundation-0/f0/issues/79">f0 issue 79</a> for the folder-first policy.</p>' +
+      '<details class="wb-list"><summary><span><b>' + M.archived.length + '</b> names</span><span class="tail">each links to its archived repository</span></summary><ul class="wb-arch-list">' +
+      M.archived.map(function (r) { return '<li id="' + slugId(r.name) + '"><a href="' + esc(repoUrl(r)) + '">' + esc(r.name) + '</a></li>'; }).join('') + '</ul></details></section>';
   }
   function Filter(M) {
     var host = $('#wb-filter'), count = $('#wb-count');
@@ -393,7 +419,15 @@
         shown += ok;
       });
       $$('.wb-field').forEach(function (s) { s.hidden = !$$('.wb-repo', s).some(function (a) { return !a.hidden; }); });
+      /* the archived list: shown under "All"; a search shows only the names that match */
+      var arch = $('#wb-archived'), hit = 0;
+      if (arch) {
+        $$('.wb-arch-list li', arch).forEach(function (li) { var ok = !q || li.textContent.toLowerCase().indexOf(q) >= 0; li.hidden = !ok; hit += ok; });
+        arch.hidden = kind !== kinds[0] || !hit;
+        if (q && hit) $('details', arch).open = true;
+      }
       count.textContent = shown === M.repos.length ? '' : 'Showing ' + shown + ' of ' + plural(M.repos.length, 'repository', 'repositories');
+      if (arch && q && hit && !arch.hidden) count.textContent += ', and ' + plural(hit, 'archived repository', 'archived repositories') + ' at the end';
     }
     host.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-k]'); if (!b) return;
