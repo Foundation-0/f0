@@ -1,10 +1,10 @@
 {
   "meta": {
-    "updated_utc": "2026-12-13T09:35:00Z",
+    "updated_utc": "2026-12-13T11:50:00Z",
     "tracker_issue_url": "https://github.com/Foundation-0/f0/issues/82",
     "ground0_archive_url": "https://github.com/Foundation-0/ground0/issues/13",
-    "total_breakthroughs": 64,
-    "total_lean_theorems": 5316,
+    "total_breakthroughs": 71,
+    "total_lean_theorems": 6064,
     "total_repos": 28,
     "orgs": [
       "Foundation-0",
@@ -13,6 +13,195 @@
     ]
   },
   "items": [
+    {
+      "id": "ibn-sahl-anaclastic-optics",
+      "date": "2026-12-13",
+      "title": "Ibn Sahl Anaclastic Conic Phase-Equalisation and Global TIR Immunity",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/bayt-al-hikma",
+      "pr_or_url": "https://github.com/Foundation-0/bayt-al-hikma/pull/33",
+      "status": "Open PR",
+      "domain": "Historical Science & Method",
+      "summary": "Formalises Ibn Sahl's Kitab al-Harraqat (Baghdad, c. 984 CE) hyperbolic burning lens B u^2 - q^2(y^2 + z^2) = q^2 B (0 < q < p, B = p^2 - q^2) over cleared denominators. Proves exact phase-equalisation and constant positive hyperbolic total-internal-reflection discriminant Delta_TIR_hyp = q^4 B^2 > 0 across every finite aperture (vanishing only on the asymptotic cone), contrasting with the osculating sphere wall Delta_TIR_sph = q^2(B^2 - p^2 y^2) < 0 (passing 16/25 rays in 3/2 crown glass and 10/25 in 12/5 diamond versus 25/25 on the hyperboloid) and universal spherical aberration 2 p^3 q^3 y^2 (p + q)(u - q) > 0. Isolates a binary64 sign collapse at p = 2^27, q = 2^26 where floating-point collapses (+1, 0, -1) to (0, 0, 0).",
+      "key_invariant": "Cleared-denominator hyperbolic TIR discriminant q^4 B^2 > 0 for all apertures vs spherical wall q^2(B^2 - p^2 y^2) < 0 and aberration 2p^3 q^3 y^2(p+q)(u-q) > 0",
+      "why_it_matters": "Turns a tenth-century geometric-optics construction into machine-checked exact algebra that separates global conic transmission from spherical truncation and exposes floating-point boundary collapse; scope is monochromatic geometric optics without diffraction or dispersion.",
+      "verification": {
+        "lean_theorems": 153,
+        "lean_pure_init": true,
+        "c11_throughput": "2.25M hyperbolic / 1.80M spherical rays/s",
+        "mutants_killed": "80/80",
+        "oracle_type": "Pure-Init Lean 4 + exact rational + C11/ASan"
+      },
+      "tags": [
+        "historical-optics",
+        "ibn-sahl",
+        "conic-geometry",
+        "exact-rational",
+        "lean4"
+      ]
+    },
+    {
+      "id": "athermal-tolerance-stackup-cnc",
+      "date": "2026-12-13",
+      "title": "Exact Linear Athermal Tolerance Stackup, RSS Blind Spots and CNC Overcut Bounds",
+      "org": "aska-physical",
+      "repo": "aska-physical/optifab",
+      "pr_or_url": "https://github.com/aska-physical/optifab/pull/37",
+      "status": "Open PR",
+      "domain": "Materials & Physical",
+      "summary": "Formalises exact linear athermal tolerance stackups C(dT, delta) = C_0 + S_th dT + sum s_i delta_i over exact rationals. Certifies an exact zero-thermal-sensitivity optical bench (10 cm aluminium, 50 cm Invar, 20 cm titanium) invariant on [6000, 14000] nm across [-60, +65] K, and exhibits a five-part spindle assembly where both full root-sum-square and hybrid exact-thermal plus geometric-RSS checks pass while the feasible corner [1500, 2000, 1000, -1200, 800] nm strictly binds at -2260 nm < 0. Proves opposing-sign serial Minkowski cancellation rescues -171140 nm to +8860 nm (+180000 nm gain), certifies a 3 mm CNC endmill passing at 30 K (+4460/+920 nm) yet overcutting 2160 nm at 120 K, and catches a binary64 sign flip on 1/10 + 2/10 - 3/10 - 2^-55.",
+      "key_invariant": "S_th = 0 optical bench invariant on [-60,+65] K; five-part spindle passes RSS/hybrid yet binds at -2260 nm; opposing-sign Minkowski adds +180000 nm",
+      "why_it_matters": "Provides a fast exact-rational tolerance verifier showing precisely when statistical RSS hides physical interference and thermal CNC overcuts before parts are machined; scope is linear first-order thermal expansion without nonlinear creep or elastic contact deformation.",
+      "verification": {
+        "lean_theorems": 89,
+        "lean_pure_init": true,
+        "c11_throughput": "25.28M stackup evals/s",
+        "mutants_killed": "83/83",
+        "oracle_type": "Pure-Init Lean 4 + exact rational + C11/ASan"
+      },
+      "tags": [
+        "athermal-optics",
+        "tolerance-stackup",
+        "cnc-machining",
+        "exact-rational",
+        "lean4"
+      ]
+    },
+    {
+      "id": "tikhonov-whitened-spectral-dmo",
+      "date": "2026-12-13",
+      "title": "Tikhonov-Whitened Spectral Obstructions, Dual-Loop Minimax and Rational DMO Jensen Gaps",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/hone",
+      "pr_or_url": "https://github.com/Moissanite-Labs/hone/pull/19",
+      "status": "Open PR",
+      "domain": "Systems & Control",
+      "summary": "Formalises Tikhonov-whitened Loewner and Rayleigh spectral envelopes for C = (1 - beta) H + beta I and M_- = C^(-1/2) Delta^T Delta C^(-1/2), isolating a sharp large-spectrum obstruction: for H = diag(100, 0), beta = 1/2, Delta = diag(10, 0), the naive inverse-beta proxy (1/beta) lambda_max(M_-) = 400/101 strictly underestimates ||Delta||_2^2 = 100, whereas scaling by c_11 recovers 100 exactly. Proves the theta = 1/2 dual-loop minimax lower bound 2 H_joint >= H_k + a I (Pass-1 0 vs Pass-2 175 vs joint 225) and the exact rational weighted Jensen gap K_W = S^W / (W^W prod p_d^{w_d}) >= 1 (evaluating to 25/9 on (9/10, 1/10)) governing cross-domain mixture optimality.",
+      "key_invariant": "Sharp Tikhonov obstruction (1/beta) lambda_max(M_-) = 400/101 < 100 = ||Delta||_2^2; 2 H_joint >= H_k + a I; rational DMO gap K_2 = 25/9 >= 1",
+      "why_it_matters": "Establishes the exact finite-dimensional matrix inequalities separating valid whitened perturbation bounds from unsafe inverse-regulariser shortcuts, and provides the exact rational core behind dual-loop and multi-domain quantisation schedules; diagonal/PSD witnesses do not claim non-commuting optimality.",
+      "verification": {
+        "lean_theorems": 45,
+        "lean_pure_init": true,
+        "c11_throughput": "18.57M DMO / 2.00M minimax evals/s",
+        "mutants_killed": "68/68",
+        "oracle_type": "Pure-Init Lean 4 + exact rational + C11/ASan"
+      },
+      "tags": [
+        "tikhonov-whitening",
+        "spectral-bounds",
+        "minimax",
+        "jensen-gap",
+        "lean4"
+      ]
+    },
+    {
+      "id": "spectral-phase-obstruction-lipschitz-cap",
+      "date": "2026-12-13",
+      "title": "2D Haar Annihilation, Pythagorean Spectral Phase Obstruction and Lipschitz Radial Caps",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/transverse-interp",
+      "pr_or_url": "https://github.com/Moissanite-Labs/transverse-interp/pull/13",
+      "status": "Open PR",
+      "domain": "Systems & Control",
+      "summary": "Formalises exact 2D Haar / box-pool Parseval splitting 4 ||X||_F^2 = ||LL||^2 + ||LH||^2 + ||HL||^2 + ||HH||^2 (100% Nyquist and cross-band removal at 0% block-constant OCR distortion) alongside an exact algebraic obstruction to all purely radial power-spectrum defences: Pythagorean unit-circle phase rotations (C, S, D) = (q^2 - p^2, 2pq, q^2 + p^2) preserve every radial power bin |Y_hat_k|^2 = D^2 |X_hat_k|^2 identically while inducing strictly positive chordal divergence 4 p^2 D |X_hat_k|^2 > 0 (4 |X_hat_k|^2 at pi) with 100% passband survival over Z[sqrt(2)][i]. Also proves a Lipschitz radial cap ||h'||_2 <= ||h||_2 + gamma R curing unbounded rank-1 blowup.",
+      "key_invariant": "Pythagorean phase group preserves |Y_hat_k|^2 = D^2 |X_hat_k|^2 while creating chordal divergence 4p^2 D |X_hat_k|^2 > 0; radial cap bounds ||h'||_2 <= ||h||_2 + gamma R",
+      "why_it_matters": "Proves mathematically why any defence that only attenuates high spatial frequencies remains blind to in-band phase-steered attacks, a prediction immediately confirmed empirically by adaptive in-band PGD on Gemma-4-26B; algebraic model covers linear DFT passbands and norm-capped residual blocks.",
+      "verification": {
+        "lean_theorems": 197,
+        "lean_pure_init": true,
+        "c11_throughput": "19.94M passes/s (1,276.29 Mpixels/s)",
+        "mutants_killed": "91/91",
+        "oracle_type": "Pure-Init Lean 4 + exact rational + C11/ASan"
+      },
+      "tags": [
+        "spectral-phase",
+        "haar-wavelet",
+        "lipschitz-bound",
+        "adversarial-robustness",
+        "lean4"
+      ]
+    },
+    {
+      "id": "circulant-butson-hadamard-obstructions",
+      "date": "2026-12-13",
+      "title": "Circulant Butson Hadamard Algebraic Bifurcation Over Z, Z[i] and Odd-Prime Cyclotomics",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/math0",
+      "pr_or_url": "https://github.com/Foundation-0/math0/pull/102",
+      "status": "Open PR",
+      "domain": "Mathematics",
+      "summary": "Formalises exact existence and obstruction laws for circulant Butson Hadamard matrices BH(n, q) across real (q=2), Gaussian (q=4), and odd-prime (q=p) alphabets. Over Z, proves S^2 = n forcing n = 4k^2 and gives an unconditional zero-search impossibility proof at n = 16 via antipodal splitting alongside the Turyn Phi_16 and Phi_36 residue ceilings (|c_r - c_{r+8}| <= 2 < 4, |A_r|, |B_r| <= 4 < 6; classical ideal-divisibility lemmas are cited externally). Over Z[i], proves n != 3 (mod 4), certifies exhaustive order 1..8 counts [4, 8, 0, 32, 0, 0, 0, 128] and Frank's n = 16 flat-spectrum witness (|c_hat_k|^2 = 16), separating q=4 from q=2 at n in {2, 8, 16}. Over Z[x]/(Phi_p), proves universal quadratic-phase flat spectrum |c_hat_k|^2 = p (PAR = 1, coherence 1/sqrt(p)) and the even-n naive-chirp wall |R(n/2)|^2 = n^2.",
+      "key_invariant": "BH(16,2) empty unconditionally (zero search); BH(n,4) counts [4,8,0,32,0,0,0,128] + Frank n=16; odd-prime chirp |c_hat_k|^2 = p vs even-n wall |R(n/2)|^2 = n^2",
+      "why_it_matters": "Maps the exact algebraic boundary separating impossible real circulant orthogonal transforms from flat-spectrum Gaussian and cyclotomic phase codes relevant to structured rotations and low-PAR transforms; Turyn's classical ideal-divisibility step is explicitly scoped as an external citation.",
+      "verification": {
+        "lean_theorems": 264,
+        "lean_pure_init": true,
+        "c11_throughput": "29.39M masks/s (448 order-16/s)",
+        "mutants_killed": "168/168",
+        "oracle_type": "Pure-Init Lean 4 + exact Z/Z[i]/cyclotomic + C11/ASan"
+      },
+      "tags": [
+        "hadamard-matrices",
+        "cyclotomic-fields",
+        "flat-spectrum",
+        "algebraic-combinatorics",
+        "lean4"
+      ]
+    },
+    {
+      "id": "nanbeige43-dual-loop-pcwsc-drq-dmo",
+      "date": "2026-12-13",
+      "title": "Live L4 Verification of Cross-Loop Hessian Shift, DMO Mixtures and 3-Bit Holonomy Control on Nanbeige4.3-3B",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/siliquant",
+      "pr_or_url": "https://github.com/Moissanite-Labs/siliquant/pull/162",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Live L4 evaluation on Nanbeige4.3-3B verifies 11/11 pre-registered predictions spanning multi-domain calibration and dual-loop quantisation. Reproduces the exact DMO Jensen-gap identity to 7.11e-15 (optimal mixing weight pi_1* = 0.025613, mixture PPL = 31.2923) and measures a 2.2665x Frobenius / 7.4373x generalised-condition cross-loop Hessian shift (87/88 sites exceeding the split-half null, peaking at 15.423x on qkv projections). 4-bit curvature-weighted dynamic-range quantisation achieves 31.8222 WikiText-2 PPL versus 31.7334 BF16 and 9/16 prompts (KL = 0.19311 vs round-to-nearest 0.47453 and 5/16). At 3 bits, pinning shared attention (30.77% of decoder linears) cuts KL by -56.20% (1.15602 -> 0.50637) and damps layer holonomy amplification from 1.3172x to 1.0644x (14/22 middle layers contracting, min 0.9128x), while 3-bit MLPs still cap exact prompt matches at 2/16.",
+      "key_invariant": "Live Nanbeige4.3-3B L4 (11/11 verified): cross-loop Hessian shift 2.27x Frob / 7.44x GenCond; 4-bit PPL 31.82 vs 31.73 BF16; 3-bit shared-attn pinning cuts KL -56.20% and holonomy 1.317x -> 1.064x",
+      "why_it_matters": "Extends curvature-weighted quantisation and shared-attention pinning from sparse MoEs to a dense 3-billion-parameter looped reasoning model, showing that 3-bit holonomy contraction is real while honestly recording the 3-bit MLP accuracy ceiling; telemetry is board-only NVML (40.59 Wh) and no weights are published.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": null,
+        "mutants_killed": "60/60",
+        "oracle_type": "Live L4 empirical receipts + split-half null audit"
+      },
+      "tags": [
+        "quantization",
+        "hessian-shift",
+        "holonomy",
+        "empirical-l4",
+        "dense-reasoning"
+      ]
+    },
+    {
+      "id": "gemma4-26b-cross-arch-router-cliff-spectral-pgd",
+      "date": "2026-12-13",
+      "title": "Live H200 Cross-Architecture MoE Router Cliff and Adaptive In-Band Spectral PGD Bypass on Gemma-4-26B-A4B",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/siliquant",
+      "pr_or_url": "https://github.com/Moissanite-Labs/siliquant/pull/163",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Live H200 evaluation on Gemma-4-26B-A4B-it verifies 9/13 pre-registered gates, falsifies 3, and leaves 1 joint arm unrun. Confirms the cross-architecture MoE router cliff: quantising 0.0422% of parameters (routers alone) causes 1.296954 KL and 11.875% top-8 churn; 4-bit curvature-weighted quantisation beats round-to-nearest by -6.44%, and dynamic-range clipping improves by -1.83% across all 3,840 experts (1.484996 vs 1.512675). Fourth-order Butterworth filtering crushes static Nyquist attacks (KL 6.57812 -> 0.0000, 12/12 OCR vs 10/12 for 2x2 box), yet 60-step adaptive STE+EoT PGD breaks standalone Butterworth (KL=26.625, flipping QX7492 to OX7492) with 99.29% in-band energy (sp<4px = 0.00709) — empirically confirming the spectral phase obstruction. Static filter+adapter interference drops OCR 12/12 -> 9/12 (erank 59.7-62.5 > 47.835).",
+      "key_invariant": "Live Gemma-4-26B H200 (9/13 verified, 3 falsified, 1 unrun): 0.0422% router cliff (1.297 KL, 11.88% churn); 60-step adaptive PGD breaks standalone Butterworth (KL=26.625, 99.29% in-band)",
+      "why_it_matters": "Establishes cross-architecture generality of the MoE router cliff while delivering a live empirical confirmation of the formal spectral phase obstruction and documenting static filter-adapter interference that requires joint post-filter calibration; telemetry is board-only NVML (118.97 Wh) and no weights are published.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": null,
+        "mutants_killed": "48/48",
+        "oracle_type": "Live H200 empirical receipts + adaptive PGD falsification"
+      },
+      "tags": [
+        "moe-quantization",
+        "router-pinning",
+        "spectral-phase",
+        "adaptive-pgd",
+        "falsification"
+      ]
+    },
     {
       "id": "kuo-condensation-non-pfaffian-k33",
       "date": "2026-12-13",
@@ -205,20 +394,20 @@
     {
       "id": "qwen4-35b-h200-genjutsu-router-pinning",
       "date": "2026-12-13",
-      "title": "Live H200 Verification of 35B MoE Router Pinning, Visual Exploits and Honest Falsifications",
+      "title": "Live H200 Verification of 35B MoE Router Pinning, Butterworth Filtering and Contractive Control Adapters",
       "org": "Moissanite-Labs",
       "repo": "Moissanite-Labs/siliquant",
       "pr_or_url": "https://github.com/Moissanite-Labs/siliquant/pull/161",
       "status": "Open PR",
       "domain": "Efficient Computing",
-      "summary": "Live H200 evaluation on Qwen4-35B-A3B replicates 3/3 visual exploit prompts against 0/3 across four matched nulls (7.72x merger effective-rank excitation: 50.26 vs 6.51/6.98) and confirms a sharp 35B MoE router-pinning cliff: quantising only 40 routing gates inflicts 0.137625 WikiText-2 KL drift and 18.02% router churn, unpinning adds +0.092342 KL (1.702x), 4.25-bpw curvature-weighted quantisation beats round-to-nearest by 2.059x (0.056468 vs 0.116278, 12/12 OCR), and 3.25-bpw pinned quantisation reaches 0/3 exploits with 11/12 OCR (beating 2x2 box filtering's 8/12) with zero drift across all 10,240 experts. Honestly falsifies radial/icosahedral clipping (-1.3%/-7.0% KL), pure merger SVD (0-2/12 OCR), and unconstrained control-plane adapters (Frobenius blowup to 351.95 clean / 9,529 adversarial, 1/12 OCR).",
-      "key_invariant": "Live 35B H200: 40-gate unpinning adds +0.092342 KL (1.702x); 4.25-bpw beats RTN 2.059x; 3.25-bpw pinned gives 0/3 exploits + 11/12 OCR; radial/SVD/unbounded arms falsified",
-      "why_it_matters": "Directly tests theoretical MoE router-pinning and visual-carrier predictions on a live 35-billion-parameter model while documenting four falsified defences alongside verified gains; energy telemetry is GPU board-level only and adaptive red-teaming is bounded to 46 local steps.",
+      "summary": "Live H200 evaluation on Qwen4-35B-A3B replicates 3/3 visual exploit prompts against 0/3 across four matched nulls (7.72x merger rank excitation: 50.26 vs 6.51/6.98) and confirms a sharp MoE router-pinning cliff: quantising 40 gates adds 0.137625 WikiText-2 KL and 18.02% churn, while a 5.25-bpw attention and vision knee saves 2.175 GiB (19.857 vs 22.032 GiB) at zero KL cost (0.074838 vs 0.075063, 12/12 OCR). Fourth-order Butterworth filtering (r=0.50) gives 0/3 exploits and 12/12 OCR (KL=0.02321, 87.9x better than 2x2 box), and an 86,021-param contractive adapter (0.000242% of params, zero drift across 10,240 experts) reaches 0/3 active (-99.29% adversarial KL 0.09417, max Frobenius ratio 0.57953, 11/12 OCR). Honestly falsifies the <=0.02 expert KL target (0.075063), loose eps=0.15 clamping (2/3 OOD), radial/icosahedral clipping, pure merger SVD, and unbounded adapters.",
+      "key_invariant": "Live 35B H200: 4th-order Butterworth gives 0/3 exploits + 12/12 OCR (87.9x < 2x2 box); 86K-param contractive adapter gives 0/3 OOD (-99.29% KL, frob 0.58, 0 expert drift); 5.25-bpw knee saves 2.175 GiB at 0 KL; <=0.02 target & loose clamping falsified",
+      "why_it_matters": "Measures MoE router pinning, spectral input filtering, and contractive control-plane adaptation on a live 35-billion-parameter model while placing every falsified target and defence on the record; power telemetry is board-level NVML only and no weights are redistributed.",
       "verification": {
         "lean_theorems": 0,
         "lean_pure_init": false,
         "c11_throughput": null,
-        "mutants_killed": "36/36",
+        "mutants_killed": "55/55",
         "oracle_type": "Live H200 empirical receipts + SHA-256 zero-drift audit"
       },
       "tags": [
