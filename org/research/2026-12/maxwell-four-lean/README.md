@@ -77,6 +77,19 @@ python3 gen.py 11 ../lean/Mw4/Points.lean
 
 Lean `v4.36.0`, Mathlib `v4.36.0` (revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`), pinned in `lean/lake-manifest.json`.
 
+## Process notes for whoever does the next one
+
+These are about how the work was done, so the time spent here is not spent again.
+
+- **The recipe is general.** Nothing in `Contraction.lean` mentions charges, and `Certificate.lean` and `Bounds.lean` take the number of charges and the sites as data. To certify another finite list of non-degenerate balance points: put the charges and sites in `gen/gen.py`, put approximate roots in `gen/roots11.json` (`gen/roots.py` finds them), run `gen/gen.py N out.lean`, and rebuild. `Main.lean` then needs its count and its pairwise-distance step adjusted. The six files other than `Points.lean` are about 650 lines.
+- **What the certificate holds, per point**: a centre rounded to 10 decimal places, a rational approximate inverse of the Hessian there, and rational bounds on distances to the charges. The radius is 10⁻⁶ for every point. Lean checks only inequalities between rationals, with `norm_num`, so the proof term stays small and no `native_decide` is needed.
+- **Statements first, proofs second.** The definitions and all lemma statements were written and frozen before any proof. Three helper agents then proved `Calculus.lean`, `Contraction.lean` and `Bounds.lean`, one file each. Afterwards a script compared every statement with the frozen copy. This guards against a helper quietly weakening a statement to make its proof go through.
+- **Copy the target's definitions, then diff them by script.** The four definitions are those of the formal-conjectures file, compared by script and pinned by hash. A theorem about a private restatement would not have counted for that project.
+- **Negative controls are cheap here.** `MUT=charge` and `MUT=shift` in `gen/gen.py` produce a wrong certificate in seconds, and the build then fails at a named inequality. A certificate generator without such a switch should not be trusted.
+- **Build cost.** With the Mathlib cache downloaded, a build from an empty build folder takes 1 min 21 s on 4 cores. The cache is about 5 GB unpacked, which matters in a container with a disk allowance.
+- **What cost the most time was not Lean.** The target was chosen from `main` and the November review record, before reading the open pull requests and the key author's own page. Both held the prior work. The order to check sources in is written down in point-charges, `studies/four-charge-degenerate-points/METHODS.md`, section 1.
+- **Why "exactly 11" was not attempted.** It needs a proof that no balance point lies in any of about 34,000 to 37,000 boxes (33,873 and 36,897 are the box counts of the organisation's `indep_count.py` in `org/review/2026-11/science/threads/four-charges-eleven.md`). That is a different certificate (an exclusion test per box) and a much larger proof term. It is listed in the f0 issue on future directions.
+
 ## Side result: charges of mixed sign
 
 [F] `scans/` holds a numerical search, by Newton's method from random starts, for configurations with charges of both signs. It can miss balance points, so the counts are what was found.
