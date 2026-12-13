@@ -5,7 +5,10 @@
                docs/data/ledger.schema.json (types, enums, lengths, dates, ids)
   2  projects: docs/data/projects.json and docs/data/writing.json are well formed; every open project (kind
                "repository") names a listed field, a question, a status, its README commit, its Foundation-0
-               repository and that repository's good-first-issue list; docs/data/discussions.json
+               repository and that repository's good-first-issue list; a project in a field hub's folder (kind
+               "folder") names the hub, the folder and the folder README's commit; each finding listed under a
+               project names an Aletheia claim class and evidence pinned to a full commit in that project's own
+               repository; docs/data/discussions.json
                (the forum index) is well formed, holds titles and counts only, and every URL in it is one of
                this repository's discussions or a GitHub account; docs/data/org.json (public work in progress)
                links only into github.com/Foundation-0, holds titles and counts only, and its totals match its
@@ -215,6 +218,50 @@ def check_lists():
                 err('lists', f'{rel}[{i}]: bad date {r["date"]!r}')
 
 
+# A finding is a result that is on the project's main branch. It says what is claimed, its claim class in the
+# Aletheia method's terms (Foundation-0/aletheia spec/LAWS_AND_GATES.md, section 2.2), what checks it, and the file
+# that holds the evidence, pinned to a full commit in the project's own repository. A result that sits only in an open
+# pull request is a proposal: it belongs on the Workbench, not here.
+FINDING_CLASSES = ('exact', 'sampled', 'anchor', 'reference_replay')
+FINDING_KEYS = {'claim', 'class', 'checks', 'evidence', 'pr', 'merged', 'novelty'}
+HOST_PATH = re.compile(r'(?:/Users/|/home/|~/|[A-Za-z]:\\)')
+
+
+def check_findings(where, repo, findings):
+    if findings is None:
+        return
+    if not isinstance(findings, list) or not findings:
+        err('lists', f'{where}: findings must be a non-empty list (or left out)')
+        return
+    ev = re.compile(rf'https://github\.com/Foundation-0/{re.escape(repo)}/(?:blob|tree)/[0-9a-f]{{40}}/[^\s?#]+')
+    for i, f in enumerate(findings):
+        w = f'{where}: finding {i + 1}'
+        if not isinstance(f, dict):
+            err('lists', f'{w}: must be an object')
+            continue
+        unknown = sorted(set(f) - FINDING_KEYS)
+        if unknown:
+            err('lists', f'{w}: unexpected fields {unknown}')
+        for k, most in (('claim', 45), ('checks', 30)):
+            v = f.get(k)
+            if not isinstance(v, str) or not v.strip() or words(v) > most:
+                err('lists', f'{w}: {k} must be text of at most {most} words')
+            elif HOST_PATH.search(v):
+                err('lists', f'{w}: {k} names a path on someone\'s machine')
+        if f.get('class') not in FINDING_CLASSES:
+            err('lists', f'{w}: class must be one of {list(FINDING_CLASSES)}, not {f.get("class")!r}')
+        if not ev.fullmatch(str(f.get('evidence', ''))):
+            err('lists', f'{w}: evidence must be a file in Foundation-0/{repo}, pinned to a full commit '
+                         f'(https://github.com/Foundation-0/{repo}/blob/<40-hex commit>/<path>)')
+        if 'pr' in f and not re.fullmatch(rf'https://github\.com/Foundation-0/{re.escape(repo)}/pull/[1-9][0-9]*', str(f['pr'])):
+            err('lists', f'{w}: pr must be a pull request of Foundation-0/{repo}')
+        if 'merged' in f and ('pr' not in f or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(f['merged']))
+                              or not valid_date(str(f['merged']))):
+            err('lists', f'{w}: merged needs a valid date and the pull request that merged it')
+        if 'novelty' in f and f['novelty'] not in ('N0', 'N1', 'N2'):
+            err('lists', f'{w}: novelty must be N0, N1 or N2 (N0 unless a prior-art record says otherwise)')
+
+
 def check_repositories():
     """Open projects in data/projects.json (kind "repository"): one Foundation-0 repository each, in a field the file
     lists, with the question, the status as its README states it, the README commit that status was read at, and
@@ -233,27 +280,45 @@ def check_repositories():
     if len(slugs) != len(set(slugs)):
         err('lists', f'{rel}: a slug is used twice')
     for r in d.get('projects', []):
-        if not isinstance(r, dict) or r.get('kind') != 'repository':
+        if not isinstance(r, dict) or r.get('kind') not in ('repository', 'folder'):
             continue
         slug = str(r.get('slug', ''))
-        where = f'{rel}: repository {slug}'
+        folder = r.get('kind') == 'folder'
+        where = f'{rel}: {r.get("kind")} {slug}'
         for k in ('field', 'question', 'status', 'source'):
             if not isinstance(r.get(k), str) or not r[k].strip():
                 err('lists', f'{where}: missing {k}')
         if r.get('field') not in names:
             err('lists', f'{where}: field {r.get("field")!r} is not one of the fields listed in {rel}')
-        if not re.fullmatch(r'README\.md at [0-9a-f]{7,40}', str(r.get('source', ''))):
-            err('lists', f'{where}: source must read "README.md at <commit>"')
-        home = 'https://github.com/Foundation-0/' + slug
+        if folder:
+            # A project that lives in a folder of a field hub (folder-first, f0 issue 79), often moved there from
+            # its own repository, which is archived: it names the hub, the folder, and the folder README it was read at.
+            hub, path = str(r.get('hub', '')), str(r.get('path', ''))
+            if not re.fullmatch(r'[a-z0-9][a-z0-9-]*', hub) or not re.fullmatch(r'[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*', path) \
+                    or '..' in path.split('/'):
+                err('lists', f'{where}: needs a hub (a Foundation-0 repository name) and a folder path inside it')
+                continue
+            if not re.fullmatch(re.escape(path) + r'/README\.md at [0-9a-f]{7,40}', str(r.get('source', ''))):
+                err('lists', f'{where}: source must read "{path}/README.md at <commit>"')
+            repo = hub
+            home = f'https://github.com/Foundation-0/{hub}/tree/main/{path}'
+            if r.get('moved_from') is not None and not re.fullmatch(r'[a-z0-9][a-z0-9.-]*', str(r.get('moved_from'))):
+                err('lists', f'{where}: moved_from must be the name of the Foundation-0 repository the folder came from')
+        else:
+            if not re.fullmatch(r'README\.md at [0-9a-f]{7,40}', str(r.get('source', ''))):
+                err('lists', f'{where}: source must read "README.md at <commit>"')
+            repo = slug
+            home = 'https://github.com/Foundation-0/' + slug
         urls = [l.get('url') for l in r.get('links', []) if isinstance(l, dict)]
         if not urls or urls[0] != home:
             err('lists', f'{where}: its first link must be {home}')
-        if home + '/issues?q=is%3Aopen+label%3A%22good+first+issue%22' not in urls:
+        if f'https://github.com/Foundation-0/{repo}/issues?q=is%3Aopen+label%3A%22good+first+issue%22' not in urls:
             err('lists', f'{where}: needs a link to its open good-first-issue list')
         if r.get('page') and not resolve_internal('index.html', r['page']):
             err('lists', f'{where}: page {r["page"]} does not exist')
+        check_findings(where, repo, r.get('findings'))
     # "shared": the organisation's other public repositories (hubs, the catalogue, tools, early repositories)
-    roles = {'hub', 'catalogue', 'tools', 'standards', 'site', 'forum', 'early', 'fork', 'anthology', 'coordination', 'counts'}
+    roles = {'hub', 'catalogue', 'tools', 'standards', 'site', 'forum', 'early', 'fork', 'anthology', 'coordination', 'counts', 'game'}
     seen = set(slugs)
     for r in d.get('shared', []):
         slug = r.get('slug') if isinstance(r, dict) else None

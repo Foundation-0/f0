@@ -13,6 +13,11 @@ Corruptions (applied to a temp copy of the whole tree):
   6 breakthrough totals        (meta.total_lean_theorems no longer matches the items)
   7 breakthrough host path     (an entry's summary names a path on someone's machine)
   8 stale home count           (the home page's Breakthroughs count disagrees with the data)
+  9 finding class              (a project's finding carries a word that is not an Aletheia claim class)
+ 10 finding not pinned         (a finding's evidence points at a branch, not a commit)
+ 11 finding elsewhere          (a finding's evidence sits in another project's repository)
+ 12 folder project home        (a project in a hub folder links to its archived repository instead of the folder)
+ 13 finding class under -O     (case 9 rerun with python -O)
 
 Usage: python3 tests/run_site_corruptions.py   (exit 0 = gate behaves)
 """
@@ -98,6 +103,65 @@ def corrupt_home_breakthrough_count(root):
     return 'breakthroughs: home counts match the data'
 
 
+def _projects(root, change):
+    path = os.path.join(root, 'docs', 'data', 'projects.json')
+    data = json.load(open(path))
+    change(data)
+    with open(path, 'w') as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
+        f.write('\n')
+
+
+def _first_repo(d):
+    for r in d['projects']:
+        if r.get('kind') == 'repository':
+            return r
+    raise SystemExit('FAIL: docs/data/projects.json has no repository entry to corrupt')
+
+
+def _finding(slug, **over):
+    f = {'claim': 'A test claim.', 'class': 'exact', 'checks': 'A test check.',
+         'evidence': f'https://github.com/Foundation-0/{slug}/blob/{"a" * 40}/README.md'}
+    f.update(over)
+    return f
+
+
+def corrupt_finding_class(root):
+    def change(d):
+        r = _first_repo(d)
+        r.setdefault('findings', []).append(_finding(r['slug'], **{'class': 'proved'}))
+    _projects(root, change)
+    return 'projects: finding class is an Aletheia claim class'
+
+
+def corrupt_finding_unpinned(root):
+    def change(d):
+        r = _first_repo(d)
+        r.setdefault('findings', []).append(_finding(r['slug'], evidence=f'https://github.com/Foundation-0/{r["slug"]}/blob/main/README.md'))
+    _projects(root, change)
+    return 'projects: finding evidence pinned to a commit'
+
+
+def corrupt_finding_elsewhere(root):
+    def change(d):
+        r = _first_repo(d)
+        r.setdefault('findings', []).append(_finding(r['slug'] + '-elsewhere'))
+    _projects(root, change)
+    return 'projects: finding evidence in the project\'s own repository'
+
+
+def corrupt_folder_home(root):
+    def change(d):
+        d['projects'].append({
+            'slug': 'corrupt-folder-probe', 'kind': 'folder', 'title': 'probe', 'field': d['fields'][0]['name'],
+            'question': 'A test question?', 'status': 'Not started', 'hub': 'math0', 'path': 'projects/probe',
+            'source': 'projects/probe/README.md at ' + 'a' * 7, 'moved_from': 'probe',
+            'links': [{'label': 'Repository', 'url': 'https://github.com/Foundation-0/probe'},
+                      {'label': 'Good first issues', 'url': 'https://github.com/Foundation-0/math0/issues?q=is%3Aopen+label%3A%22good+first+issue%22'}]})
+    _projects(root, change)
+    return 'projects: a hub-folder project links to its folder first'
+
+
 CASES = [
     ('bad_evidence_tier', corrupt_bad_tier, []),
     ('dead_internal_link', corrupt_dead_link, []),
@@ -107,6 +171,11 @@ CASES = [
     ('breakthrough_totals', corrupt_breakthrough_totals, []),
     ('breakthrough_host_path', corrupt_breakthrough_host_path, []),
     ('home_breakthrough_count', corrupt_home_breakthrough_count, []),
+    ('finding_class', corrupt_finding_class, []),
+    ('finding_unpinned', corrupt_finding_unpinned, []),
+    ('finding_elsewhere', corrupt_finding_elsewhere, []),
+    ('folder_home', corrupt_folder_home, []),
+    ('finding_class_under_O', corrupt_finding_class, ['-O']),
 ]
 
 
