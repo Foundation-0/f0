@@ -1,11 +1,11 @@
 {
   "meta": {
-    "updated_utc": "2026-12-13T11:50:00Z",
+    "updated_utc": "2026-12-13T15:05:00Z",
     "tracker_issue_url": "https://github.com/Foundation-0/f0/issues/82",
     "ground0_archive_url": "https://github.com/Foundation-0/ground0/issues/13",
-    "total_breakthroughs": 71,
-    "total_lean_theorems": 6064,
-    "total_repos": 28,
+    "total_breakthroughs": 76,
+    "total_lean_theorems": 6646,
+    "total_repos": 29,
     "orgs": [
       "Foundation-0",
       "Moissanite-Labs",
@@ -13,6 +13,141 @@
     ]
   },
   "items": [
+    {
+      "id": "sleep-consolidation-woodbury-tikhonov",
+      "date": "2026-12-13",
+      "title": "Sleep-Consolidation Spectral Operators and Woodbury-Tikhonov Dreaming Unification",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/bi0",
+      "pr_or_url": "https://github.com/Foundation-0/bi0/pull/4",
+      "status": "Open PR",
+      "domain": "Systems & Control",
+      "summary": "Formalises four spectral consolidation operator families over exact rationals: (1) protected-subspace downscaling y = bt + au (t . u = 0, Hu = 0, 0 < a < b) preserving (y-bw)^T H (y-bw) = 0 while strictly contracting ||u||_2^2 and proving a positive gap (a-b)^2 t^T H t > 0 against uniform shrinkage; (2) anti-Hebbian rank-1 unlearning R(x) = qW(x) - p(u.x)u with exact three-memory therapeutic window 1/2 < p/q < 2 and overdose collapse at p/q >= 2; (3) nested 1:r:r^2 phase-amplitude coupling zero crosstalk and pulsatile clearance x_k < L = pd/(q-p); and (4) the exact push-through identity G(t) = (1+t) G_bar^T (I + (t/n) K)^(-1) G_bar = (n(1+t)/t)(G + aI)^(-1) G (a = n/t, crediting arXiv:2612.07754 for the binary dreaming limit), compressing condition numbers monotonically.",
+      "key_invariant": "Protected downscaling zero H-loss vs (a-b)^2 t^T Ht; anti-Hebbian window 1/2 < p/q < 2; Woodbury-Tikhonov G(t) = (n(1+t)/t)(G+aI)^(-1)G compresses kappa(t) monotonically",
+      "why_it_matters": "Turns four neurobiological sleep hypotheses into one exact, domain-stripped matrix algebra whose Woodbury-Tikhonov law directly predicts the smooth filter that cures Gibbs ringing in live model consolidation; scope covers finite-dimensional quadratic and Hopfield operators.",
+      "verification": {
+        "lean_theorems": 106,
+        "lean_pure_init": true,
+        "c11_throughput": "821.6M Woodbury-Tikhonov / 710.1M SHY ops/s",
+        "mutants_killed": "112/112",
+        "oracle_type": "Pure-Init Lean 4 + exact rational + C11/ASan"
+      },
+      "tags": [
+        "sleep-consolidation",
+        "woodbury-tikhonov",
+        "anti-hebbian",
+        "exact-rational",
+        "lean4"
+      ]
+    },
+    {
+      "id": "harmonic-poincare-hopf-sensitivity-lp",
+      "date": "2026-12-13",
+      "title": "3D Harmonic Poincare-Hopf Index-Lock and Symmetry-Broken Sensitivity-LP Certification",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/rigid-realizations",
+      "pr_or_url": "https://github.com/Foundation-0/rigid-realizations/pull/27",
+      "status": "Open PR",
+      "domain": "Physics & Geometry",
+      "summary": "Formalises 3D harmonic critical-point index-lock (Delta h = 0 implies m_0 = m_3 = 0, m_2 - m_1 = d_top, N_real = 2 m_1 + d_top <= (d-1)^3), spherical-harmonic C1 parameter dimension sum_{k=1}^{d-1}(2k+1) = d^2 - 1 (35 at d=6), and rational Krawczyk interval-Newton root uniqueness with Morse-index certification. Proves exact degree-6 thresholds for m_1 >= 56 (N_real >= 123 at d_top=+11 vs 113 at +1 and 111 at -1) and certifies 141 real roots across four symmetry-broken sensitivity-LP runs in both Python Fraction and C11, where d_top=-1 achieves m_1=18 (beating +11 with m_1=13 despite fewer real roots). Honestly records that single-CPU <3 min runs plateau at 35-37/125 real roots, below the 83/125 sextic target.",
+      "key_invariant": "Harmonic index-lock N_real = 2 m_1 + d_top <= (d-1)^3 forces 123 real roots at d_top=+11 vs 111 at -1 for m_1>=56; 141 roots certified via exact rational Krawczyk",
+      "why_it_matters": "Explains why icosahedral high-degree symmetry squeezes Maxwell charge-equilibrium searches into a 1-conjugate-pair margin and shows how symmetry-broken low-degree bases widen the feasible window; single-CPU solver runs remain an exploratory plateau.",
+      "verification": {
+        "lean_theorems": 288,
+        "lean_pure_init": true,
+        "c11_throughput": "22.1 ms/pass (~37x Python, 141 roots)",
+        "mutants_killed": "47/47",
+        "oracle_type": "Pure-Init Lean 4 + exact rational Krawczyk + C11/ASan"
+      },
+      "tags": [
+        "poincare-hopf",
+        "harmonic-polynomials",
+        "krawczyk",
+        "maxwell-equilibria",
+        "lean4"
+      ]
+    },
+    {
+      "id": "hamming-h34-equitable-partition-impossibility",
+      "date": "2026-12-13",
+      "title": "Unconditional Impossibility of a 21-Block Genetic-Profile Equitable Partition of H(3,4)",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/math0",
+      "pr_or_url": "https://github.com/Foundation-0/math0/pull/103",
+      "status": "Open PR",
+      "domain": "Mathematics",
+      "summary": "Proves unconditionally that the Hamming graph H(3,4) = K_4 box K_4 box K_4 admits no equitable partition with block-size multiset (6^3, 4^5, 3^2, 2^9, 1^2) (21 blocks, 64 vertices). Establishes the universal Two-Singleton 3-Divisibility Theorem: every equitable partition with two singletons satisfies S_{0 mod 3} >= 48 sharply across all three Aut(H(3,4)) pair orbits (d_H=1 exact 60; d_H=2 >= 48; d_H=3 >= 54; 63 canonical partitions total), ruling out the target multiset's 24 < 48 by a deficit of at least 24. Completes the full singleton phase diagram (k=1: >= 36; k=2: >= 48; k=3: impossible across 186/186 triples; k=4: possible with S_{0 mod 3} = 0 via an explicit 21-block control (8^2, 4^7, 2^8, 1^4)) and quantifies standard genetic code defects (11/21 blocks).",
+      "key_invariant": "Every 2-singleton equitable partition of H(3,4) satisfies S_{0 mod 3} >= 48 (orbits 60, >=48, >=54), ruling out (6^3,4^5,3^2,2^9,1^2) (24 < 48); k=3 impossible, k=4 possible",
+      "why_it_matters": "Closes an exact combinatorial obstruction linking graph lumpability and the standard genetic-code degeneracy multiset, proving that equitable partitions cannot exist at that profile regardless of codon assignment; scope is graph-theoretic lumpability on H(3,4).",
+      "verification": {
+        "lean_theorems": 188,
+        "lean_pure_init": true,
+        "c11_throughput": "30,660 bundles/s (41 3-orbit refutes/s)",
+        "mutants_killed": "50/50",
+        "oracle_type": "Pure-Init Lean 4 + exact integer + C11/ASan"
+      },
+      "tags": [
+        "hamming-graph",
+        "equitable-partition",
+        "genetic-code",
+        "impossibility",
+        "lean4"
+      ]
+    },
+    {
+      "id": "nanbeige43-hard-shy-pilot-and-gibbs-falsification",
+      "date": "2026-12-13",
+      "title": "Live L4 Hard-Subspace Sleep Consolidation Pilot, 3-Bit Gain and Gibbs Ringing Falsification",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/siliquant",
+      "pr_or_url": "https://github.com/Moissanite-Labs/siliquant/pull/164",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Live L4 evaluation of hard-cutoff protected-subspace downscaling on Nanbeige4.3-3B verifies a split outcome under locked gates: on 3-bit round-to-nearest quantisation, protected downscaling cuts WikiText-2 KL by -53.2% (3.5907 -> 1.6794, perplexity 467.26 -> 76.45, 6.11x lower, restoring 3/16 exact prompts vs 0/16 base while uniform and random-subspace nulls explode to 11.32 and 13.17 KL) and confirms 16.77% recurrent dream variance spilling into the orthogonal complement (3.35x enriched). Honestly falsifies hard cutoff in BF16 (KL 1.84923 vs <=0.05 cap) and 4-bit RTN (0.4745 -> 0.8960), diagnosing two root causes: heavy calibration tails (mean 95%-energy rank fraction 0.4217) and coordinate-basis Gibbs ringing (global max weight rising 1.4141 -> 2.2969). Unrun late stages remain marked unrun after a 38 min cap.",
+      "key_invariant": "Live Nanbeige4.3-3B L4 hard-cutoff split: 3-bit RTN KL -53.2% (PPL 467 -> 76.45, nulls explode >=11.3), while BF16 (KL 1.849) & 4-bit falsified via heavy-tail shear + Gibbs ringing (1.414 -> 2.297)",
+      "why_it_matters": "Diagnoses precisely why discontinuous spectral projection damages high-precision weights despite helping at 3 bits, directly motivating the smooth Woodbury-Tikhonov filter validated next; board-only NVML telemetry (21.96 Wh), no weights redistributed, and late stages left unrun.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": null,
+        "mutants_killed": "54/54",
+        "oracle_type": "Live L4 empirical receipts + SHA-256 parity audit"
+      },
+      "tags": [
+        "sleep-consolidation",
+        "quantization",
+        "gibbs-ringing",
+        "falsification",
+        "empirical-l4"
+      ]
+    },
+    {
+      "id": "nanbeige43-smooth-woodbury-tikhonov-consolidation",
+      "date": "2026-12-13",
+      "title": "Live L4 Smooth Woodbury-Tikhonov Consolidation Eliminating Gibbs Ringing and Confirming 4^(-b) Scaling",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/siliquant",
+      "pr_or_url": "https://github.com/Moissanite-Labs/siliquant/pull/165",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Live L4 test of smooth Woodbury-Tikhonov filtering W(I - (1-gamma) a (H + aI)^(-1)) on Nanbeige4.3-3B eliminates coordinate-basis Gibbs ringing across 10/10 configurations (global max abs <= 1.4219 vs 2.2969 hard cutoff), obeys the exact AM-GM distortion ceiling (<= 0.8173 <= 1.001), reaches BF16 WikiText-2 KL 0.04752 <= 0.05 (9/16 prompts, beating matched uniform -42.41% and random-SPD -68.93% nulls), reverses the 4-bit RTN failure (0.47453 -> 0.45929, -3.21%, beating all four nulls), cuts 3-bit RTN KL by -34.90% (PPL 467.26 -> 137.77), and confirms the bit-width law a*(b) proportional to 4^(-b) via a 5.0x upward shift from 4-bit to 3-bit. Honestly notes aggressive-dose BF16 uniform inversion (0.694 vs 0.946), 4-bit prompt dip (6/16 -> 5/16), and unrun late stages awaiting a short continuation.",
+      "key_invariant": "Live Nanbeige4.3-3B L4 smooth Woodbury-Tikhonov: Gibbs killed (<=1.422 10/10), AM-GM <=0.817, BF16 KL 0.04752 (-42.4%/-68.9% vs nulls), 4b reversed (-3.21%), 3b -34.9%, a*(b)~4^(-b) (5x shift)",
+      "why_it_matters": "Closes the theory-to-silicon loop from formal Woodbury-Tikhonov theorems to live reversal of hard-projection Gibbs ringing without O(d^3) eigendecomposition, while keeping aggressive-dose caveats and unrun anti-Hebbian/braid stages transparently recorded.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": null,
+        "mutants_killed": "96/96",
+        "oracle_type": "Live L4 empirical receipts + AST/tamper mutation audit"
+      },
+      "tags": [
+        "woodbury-tikhonov",
+        "sleep-consolidation",
+        "quantization",
+        "empirical-l4",
+        "bit-width-scaling"
+      ]
+    },
     {
       "id": "ibn-sahl-anaclastic-optics",
       "date": "2026-12-13",
