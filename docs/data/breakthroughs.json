@@ -1,11 +1,11 @@
 {
   "meta": {
-    "updated_utc": "2026-12-14T05:22:00Z",
+    "updated_utc": "2026-12-14T08:28:00Z",
     "tracker_issue_url": "https://github.com/Foundation-0/f0/issues/82",
     "ground0_archive_url": "https://github.com/Foundation-0/ground0/issues/13",
-    "total_breakthroughs": 97,
-    "total_lean_theorems": 7767,
-    "total_repos": 30,
+    "total_breakthroughs": 105,
+    "total_lean_theorems": 8353,
+    "total_repos": 34,
     "orgs": [
       "Foundation-0",
       "Moissanite-Labs",
@@ -22,8 +22,8 @@
       "pr_or_url": "https://github.com/aska-physical/optifab/pull/38",
       "status": "Open PR",
       "domain": "Materials & Physical",
-      "summary": "Zero-float exact-rational Lagrange diagonalisation, 2x2 hyperbolic lift, Bareiss determinant, and interval-box Sylvester-Gershgorin certification coupled with a source-faithful formalisation of al-Biruni\u2019s Amr al-Zilal two-shadow involution (s*s\u2019 = h^2) as an exact isomorphism to the S^2 stereographic pole flip n_z(1/r) = -n_z(r) and 3D SO(3) chart switching (339/339 zero-axiom Pure-Init Lean 4.36.0 theorems verified by leanchecker --fresh: Arith 208, Biruni 46, Sylvester 85; 12/12 CI; 5-way Python/C11 -O3/ASan/UBSan parity; 28/28 mutants + 10/10 guards). Float64 Jacobi fails on 4/15 raw (7/15 at 1e-12) poses and 16/60 raw (14/60 at 1e-12) random symmetric nulls, collapsing three singular poses to -1.929e-16 where exact-Q separates (5,1,0), (5,0,1), and (6,0,0), and certifies the q_z = 3 + n_z cavity symmetry break.",
-      "key_invariant": "339/339 Pure-Init Lean 4.36.0 theorems []; exact-Q Morse catches 7/15 pose & 14/60 null float64 errors; al-Biruni s*s\u2019=h^2 isomorphic to n_z(1/r)=-n_z(r); 28/28 mutants",
+      "summary": "Zero-float exact-rational Lagrange diagonalisation, 2x2 hyperbolic lift, Bareiss determinant, and interval-box Sylvester-Gershgorin certification coupled with a source-faithful formalisation of al-Biruni’s Amr al-Zilal two-shadow involution (s*s’ = h^2) as an exact isomorphism to the S^2 stereographic pole flip n_z(1/r) = -n_z(r) and 3D SO(3) chart switching (339/339 zero-axiom Pure-Init Lean 4.36.0 theorems verified by leanchecker --fresh: Arith 208, Biruni 46, Sylvester 85; 12/12 CI; 5-way Python/C11 -O3/ASan/UBSan parity; 28/28 mutants + 10/10 guards). Float64 Jacobi fails on 4/15 raw (7/15 at 1e-12) poses and 16/60 raw (14/60 at 1e-12) random symmetric nulls, collapsing three singular poses to -1.929e-16 where exact-Q separates (5,1,0), (5,0,1), and (6,0,0), and certifies the q_z = 3 + n_z cavity symmetry break.",
+      "key_invariant": "339/339 Pure-Init Lean 4.36.0 theorems []; exact-Q Morse catches 7/15 pose & 14/60 null float64 errors; al-Biruni s*s’=h^2 isomorphic to n_z(1/r)=-n_z(r); 28/28 mutants",
       "why_it_matters": "Eliminates floating-point Morse-index misclassifications on near-singular physical stiffness tensors while proving an exact stereographic chart-switch equivalence grounded in primary historical geometry.",
       "verification": {
         "lean_theorems": 339,
@@ -510,7 +510,7 @@
       "domain": "Efficient Computing",
       "summary": "Live H200 study on 35B 256-expert Qwen4-35B-A3B verifies 7 pre-registered gates, logs 3 partial outcomes and falsifies 4 (20/20 mutants, 12/12 CI, SHA-256 zero drift across 10,240 experts). Confirms the third live REM overdose cliff (REM(2.00) jumps 12.6x to 0.5764 KL), uniting 3B dense (11.01x), 26.4B looped MoE (12.49x) and 35B MoE (12.6x), while 4-bit REM(0.15) trims DreamAmp -4.2% and AdvAmp -9.9% (+0.0062 KL). Uncovers the Sparse-MoE Router Amplification Law: exact FP32 fold-back (W Q) Q^T -> bf16 (rel_frob 3e-8) amplifies across 40 layers into 3.83% top-8 router flips and 0.0226 KL; folded FWHT x 4b DRQ still beats unrotated C1e by -10.49% (0.0963, 12/12 OCR), 40/40 USWS cuts coupling 0.8467 -> 0.7218, and Schmitt-MultiBand restores 12/12 OCR (0/12 FPR, -93.75% chatter) while honestly reporting a 1/2 PGD bypass.",
       "key_invariant": "3-for-3 REM overdose cliff (12.6x, 0.5764 KL); Router Amplification Law (3e-8 bf16 fold-back -> 3.83% flips, 0.0226 KL); folded FWHT x 4b DRQ -10.49% (0.0963, 12/12 OCR); Schmitt-MultiBand 0/12 FPR & -93.75% chatter (1/2 PGD bypass falsified)",
-      "why_it_matters": "Demonstrates why weight-folded orthogonal rotations incur a depth-amplified routing tax on sparse MoE architectures \u2014 pointing directly to online activation-side transforms \u2014 while verifying the REM overdose cliff and hysteretic filtering on a live 35B model with all four falsifications recorded; board-only NVML telemetry and zero weights stored in git.",
+      "why_it_matters": "Demonstrates why weight-folded orthogonal rotations incur a depth-amplified routing tax on sparse MoE architectures — pointing directly to online activation-side transforms — while verifying the REM overdose cliff and hysteretic filtering on a live 35B model with all four falsifications recorded; board-only NVML telemetry and zero weights stored in git.",
       "verification": {
         "lean_theorems": 0,
         "lean_pure_init": false,
@@ -886,7 +886,7 @@
       "pr_or_url": "https://github.com/Moissanite-Labs/siliquant/pull/163",
       "status": "Open PR",
       "domain": "Efficient Computing",
-      "summary": "Live H200 evaluation on Gemma-4-26B-A4B-it verifies 9/13 pre-registered gates, falsifies 3, and leaves 1 joint arm unrun. Confirms the cross-architecture MoE router cliff: quantising 0.0422% of parameters (routers alone) causes 1.296954 KL and 11.875% top-8 churn; 4-bit curvature-weighted quantisation beats round-to-nearest by -6.44%, and dynamic-range clipping improves by -1.83% across all 3,840 experts (1.484996 vs 1.512675). Fourth-order Butterworth filtering crushes static Nyquist attacks (KL 6.57812 -> 0.0000, 12/12 OCR vs 10/12 for 2x2 box), yet 60-step adaptive STE+EoT PGD breaks standalone Butterworth (KL=26.625, flipping QX7492 to OX7492) with 99.29% in-band energy (sp<4px = 0.00709) \u2014 empirically confirming the spectral phase obstruction. Static filter+adapter interference drops OCR 12/12 -> 9/12 (erank 59.7-62.5 > 47.835).",
+      "summary": "Live H200 evaluation on Gemma-4-26B-A4B-it verifies 9/13 pre-registered gates, falsifies 3, and leaves 1 joint arm unrun. Confirms the cross-architecture MoE router cliff: quantising 0.0422% of parameters (routers alone) causes 1.296954 KL and 11.875% top-8 churn; 4-bit curvature-weighted quantisation beats round-to-nearest by -6.44%, and dynamic-range clipping improves by -1.83% across all 3,840 experts (1.484996 vs 1.512675). Fourth-order Butterworth filtering crushes static Nyquist attacks (KL 6.57812 -> 0.0000, 12/12 OCR vs 10/12 for 2x2 box), yet 60-step adaptive STE+EoT PGD breaks standalone Butterworth (KL=26.625, flipping QX7492 to OX7492) with 99.29% in-band energy (sp<4px = 0.00709) — empirically confirming the spectral phase obstruction. Static filter+adapter interference drops OCR 12/12 -> 9/12 (erank 59.7-62.5 > 47.835).",
       "key_invariant": "Live Gemma-4-26B H200 (9/13 verified, 3 falsified, 1 unrun): 0.0422% router cliff (1.297 KL, 11.88% churn); 60-step adaptive PGD breaks standalone Butterworth (KL=26.625, 99.29% in-band)",
       "why_it_matters": "Establishes cross-architecture generality of the MoE router cliff while delivering a live empirical confirmation of the formal spectral phase obstruction and documenting static filter-adapter interference that requires joint post-filter calibration; telemetry is board-only NVML (118.97 Wh) and no weights are published.",
       "verification": {
@@ -2596,6 +2596,214 @@
         "research-methodology",
         "concentration-bounds",
         "lean4"
+      ]
+    },
+    {
+      "id": "funi-floors-schur-box-checkerboard-inertia",
+      "date": "2026-12-14",
+      "title": "Exact Rational Schur-Box Checkerboard Inertia Certification for Ribbed Slabs",
+      "org": "aska-physical",
+      "repo": "aska-physical/funi-floors",
+      "pr_or_url": "https://github.com/aska-physical/funi-floors/pull/15",
+      "status": "Open PR",
+      "domain": "Materials & Physical",
+      "summary": "Replaces sampled floating-point eigenvalue sweeps on discrete checkerboard ribbed-slab stiffness models with an exact rational Schur-complement and Bernstein box certifier verified across Python and ISO C11 (including ASan/UBSan). On a four-bay slab across rise 40-120 mm, all 17 uniform 5 mm binary64 grid points report positive-definite stability (minimum eigenvalue +0.5025) while the exact certifier isolates an interior buckling witness at rise 29/400 m (72.5 mm) in 16.2 ms, catches three near-singular binary64 sign-flip traps (160, 155, 153 mm), preserves exact Sylvester congruence inertia 24/24 versus 10/24 (41.7%) for binary64 eigvalsh, and kills 24/24 semantic mutants; scope is strictly discrete elastic model certification, not physical slab sign-off.",
+      "key_invariant": "Catches interior buckling pocket f = 29/400 m missed by 17-point binary64 grid (+0.5025) and three sign-flip traps; 24/24 vs 10/24 Sylvester congruence; 5-way Python/C11 parity",
+      "why_it_matters": "Turns discrete elastic stability screening from hopeful grid sampling into an exact rational certificate that catches interior buckling pockets and near-singular floating-point sign flips.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "76.0 ms full C11 replay",
+        "mutants_killed": "24/24",
+        "oracle_type": "5-way exact-Q Python + ISO C11/ASan"
+      },
+      "tags": [
+        "schur-complement",
+        "structural-mechanics",
+        "exact-rational",
+        "c11"
+      ]
+    },
+    {
+      "id": "cfrp-row-lipschitz-krawczyk-cert",
+      "date": "2026-12-14",
+      "title": "Exact Rational Row-Lipschitz Krawczyk Certifier for CFRP Flexural Equilibrium",
+      "org": "aska-physical",
+      "repo": "aska-physical/cfrp-strengthening",
+      "pr_or_url": "https://github.com/aska-physical/cfrp-strengthening/pull/24",
+      "status": "Open PR",
+      "domain": "Materials & Physical",
+      "summary": "Lifts ACI 440.2R-17 CFRP-strengthened beam flexural equilibrium into a four-variable exact quadratic system with constant Hessians and certifies uniqueness and regime boundaries via exact rational Krawczyk contraction across five-way byte-identical Python and stack-only 5120-bit ISO C11 builds. Certifies 9/12 smooth sections (contraction factor <= 2.01e-13), refuses smooth certification on 3/12 piecewise regime kinks (debond/crush, tension-steel yield, compression-steel yield) while certifying one-sided branch extensions, catches a binary64 precision cliff where floating-point solvers report tension control (phi = 0.90) while exact arithmetic proves transition control (epsilon_s < 0.005 by 2.60e-20), passes 65/65 matched 4D quadratic controls, and kills 27/27 semantic mutants; scope is mathematical equilibrium verification within the codified model.",
+      "key_invariant": "9/12 smooth Krawczyk certs (kappa <= 2.01e-13), 3/12 Clarke kinks caught, binary64 phi = 0.90 precision cliff exposed (2.60e-20 margin), 65/65 matched nulls, 5-way 5120-bit C11 parity",
+      "why_it_matters": "Separates genuinely smooth structural equilibria from piecewise regime kinks and floating-point classification flips at code strength-reduction cliffs.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "5120-bit stack C11",
+        "mutants_killed": "27/27",
+        "oracle_type": "5-way exact-Q Python + ISO C11/ASan"
+      },
+      "tags": [
+        "krawczyk",
+        "cfrp-flexure",
+        "exact-rational",
+        "c11"
+      ]
+    },
+    {
+      "id": "siligoedel-v32-masked-lora-schmitt",
+      "date": "2026-12-14",
+      "title": "SiliGoedel-V3.2: Assistant-Masked Proof Loss and Schmitt Loop Stabilisation",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/siliquant",
+      "pr_or_url": "https://github.com/Moissanite-Labs/siliquant/pull/180",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Resolves the unmasked-prefix syntax contamination diagnosed in the preceding fail-closed study by masking rank-16 LoRA KL and cross-entropy loss strictly to assistant proof tokens (masked token fraction 0.495209, zero prompt leaks) on top of 4-bit PC-WSC+DRQ quantisation and an exact-integer Schmitt tactic-loop stabiliser, publishing ahrazzle/SiliGoedel-V3.2 (7.9215 GiB, cold-reload delta 0.0, 19/19 Hub SHA-256 verified). On the 80-problem Lean 4.36.0 benchmark graded by leanchecker --fresh with zero axiom violations, Pass@1 rises from 8/80 to 19/80 (exact McNemar p = 0.007385, +13/-2), Pass@4 rises from 20/80 to 37/80 (exact p = 7.629e-5, +18/-1), verified proofs climb from 30/320 to 73/320, and Schmitt cuts tactic loops to 4 (-73.3% vs V3.1, 0/73 false positives); cloud GPU board power telemetry is uncontrolled and reported for transparency only.",
+      "key_invariant": "Assistant-only masked loss lifts Lean 4.36.0 Pass@1 8 -> 19/80 (p = 0.00739), Pass@4 20 -> 37/80 (p = 7.63e-5), verified proofs 30 -> 73/320 (0 axiom violations), loops -73.3% vs V3.1",
+      "why_it_matters": "Turns an earlier honest falsification into a controlled causal fix that nearly doubles Pass@4 formal proof rate in a 7.92 GiB quantised theorem prover checked by the Lean kernel.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": null,
+        "mutants_killed": "7/7",
+        "oracle_type": "Live A100 + 320 leanchecker --fresh proofs + 19/19 Hub SHA-256"
+      },
+      "tags": [
+        "quantisation",
+        "theorem-proving",
+        "masked-loss",
+        "schmitt-trigger"
+      ]
+    },
+    {
+      "id": "leech-unconditional-spherical-pi-defect",
+      "date": "2026-12-14",
+      "title": "Unconditional Leech Minimal-Shell Spherical Covering Pi-Defect in Pure-Init Lean 4",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/continuum",
+      "pr_or_url": "https://github.com/Foundation-0/continuum/pull/60",
+      "status": "Open PR",
+      "domain": "Mathematics",
+      "summary": "Constructs the full 196,560-vector minimal shell of the Leech lattice from the extended binary Golay code, proves Co_0 transitivity and the exact spherical 11-design identity (with sharp failure at degree 6), and discharges the design hypothesis unconditionally across 382 public (459 total) Pure-Init Lean 4.36.0 theorems within [propext, Quot.sound] (zero Classical.choice, sorry or compiler trust, leanchecker --fresh RC=0) paired with five-way byte-identical Python/C11 exact arithmetic and 27/27 mutants killed. Proves over constructive reals that the minimal-shell spherical covering radius satisfies 1 < 4 cos^2(theta_cov) <= 3/2 < 2 so theta_cov is not a rational multiple of pi, separating it from the Euclidean deep hole (4 cos^2 = 2, theta = pi/4); does not enumerate the ~1.197e21 facets or formalise the 23-orbit infinite-lattice deep-hole classification.",
+      "key_invariant": "382 public Pure-Init Lean 4.36.0 theorems discharging the 196,560-vector Leech 11-design unconditionally: 1 < 4 cos^2(theta_cov) <= 3/2 < 2, proving theta_cov not in pi*Q",
+      "why_it_matters": "Removes the last conditional design assumption from the Leech minimal-shell spherical covering irrationality proof inside a standalone zero-Mathlib kernel development.",
+      "verification": {
+        "lean_theorems": 382,
+        "lean_pure_init": true,
+        "c11_throughput": "5-way exact Z/Q C11",
+        "mutants_killed": "27/27",
+        "oracle_type": "Pure-Init Lean 4.36.0 + 5-way exact-Z/Q Python/C11"
+      },
+      "tags": [
+        "leech-lattice",
+        "spherical-designs",
+        "pure-init",
+        "lean4"
+      ]
+    },
+    {
+      "id": "strassen-positivstellensatz-converse-lean",
+      "date": "2026-12-14",
+      "title": "Finite-Power Catalytic Strassen Positivstellensatz Converse on Tensor Profiles",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/math0",
+      "pr_or_url": "https://github.com/Foundation-0/math0/pull/106",
+      "status": "Open PR",
+      "domain": "Mathematics",
+      "summary": "Proves a constructive rational finite-profile and finite-move-cone catalytic Strassen Positivstellensatz converse via certified rational Fourier-Motzkin elimination across 204 public (259 total) Pure-Init Lean 4.36.0 theorems (206 audited decls within [propext, Quot.sound], zero Classical.choice or sorry, leanchecker --fresh RC=0) plus five-way byte-identical Python/C11 integer certs and 24/24 mutants killed. Includes kernel-checked 64-entry rank-7 Strassen and rank-8 naive 2x2 matmul certs (7^k < 8^k), a sharp two-move Pareto boundary braiding mm222 with Boolean rectangle derange3 moves (<19,19,0,0> dominated vs <18,18,0,0> separated by w = (0,1,7,12)), and five formal sharpness obstructions; scoped to finite-profile cones rather than the non-constructive real asymptotic spectrum theorem.",
+      "key_invariant": "204 public Pure-Init Lean 4.36.0 theorems proving constructive rational CatalyticConeDom <-> not SpectralConeSeparator, 64-entry rank-7 mm222 cert, and 5 sharpness obstructions",
+      "why_it_matters": "Brings Strassen catalytic tensor domination and dual spectral separation into constructive axiom-light Lean 4 with an explicit machine-checkable boundary against non-constructive asymptotic claims.",
+      "verification": {
+        "lean_theorems": 204,
+        "lean_pure_init": true,
+        "c11_throughput": "5-way overflow-checked C11",
+        "mutants_killed": "24/24",
+        "oracle_type": "Pure-Init Lean 4.36.0 + 5-way exact-Z/Q Python/C11"
+      },
+      "tags": [
+        "strassen",
+        "tensor-rank",
+        "farkas-duality",
+        "lean4"
+      ]
+    },
+    {
+      "id": "venturi-collars-exact-sqrt-enclosure",
+      "date": "2026-12-14",
+      "title": "Exact-Rational Square-Root Enclosure and Interior Cavitation Witness for Venturi Collars",
+      "org": "aska-physical",
+      "repo": "aska-physical/venturi-collars",
+      "pr_or_url": "https://github.com/aska-physical/venturi-collars/pull/10",
+      "status": "Open PR",
+      "domain": "Materials & Physical",
+      "summary": "Constructs a strict rational square-root interval enclosure (resolving exact rational squares at zero width and enforcing strict L^2 < z < U^2 bracketing at 120-bit dyadic precision otherwise) across five-way byte-identical Python and zero-float 1536-bit ISO C11 builds, verifying 94 point and interval cases and killing 28/28 semantic mutants. Exposes five reproducible IEEE-754 binary64 verdict flips across cavitation, Mach 0.30, and discharge thresholds, and proves a constructive unimodal interior-cavitation witness on beta in [0.63, 0.87] where both endpoints stay safe (+7289.2 Pa and +6683.6 Pa) while interior point beta = 6549627/8388608 cavitates at -5325.7 Pa; scope is strictly exact verification of the discrete hydraulic model, not physical wind-tunnel or liquid-loop testing.",
+      "key_invariant": "Exposes 5 binary64 cavitation/Mach/discharge verdict flips and proves interior cavitation at beta = 6549627/8388608 (-5325.7 Pa) between safe endpoints; 5-way C11 parity",
+      "why_it_matters": "Demonstrates that endpoint and floating-point checks can miss interior cavitation regions and flip safety verdicts at exact Mach and discharge ceilings.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "1536-bit zero-float C11",
+        "mutants_killed": "28/28",
+        "oracle_type": "5-way exact-Q Python + ISO C11/ASan"
+      },
+      "tags": [
+        "venturi",
+        "cavitation",
+        "interval-arithmetic",
+        "c11"
+      ]
+    },
+    {
+      "id": "graph-fab-sturm-habicht-spectral-cert",
+      "date": "2026-12-14",
+      "title": "Four-Oracle Exact Rational Sturm-Habicht Spectral Certifier for Graph Fabrication",
+      "org": "aska-physical",
+      "repo": "aska-physical/graph-fab",
+      "pr_or_url": "https://github.com/aska-physical/graph-fab/pull/3",
+      "status": "Open PR",
+      "domain": "Materials & Physical",
+      "summary": "Certifies eigenvalue inertia, spectral gaps and algebraic connectivity for linearised symmetric rational graph models (n <= 16) via four agreeing exact oracles (Faddeev-LeVerrier + Sturm-Habicht + Hankel minors, Sylvester block-LDL^T, shifted Descartes, and Hermite windows) across 83 benchmarks with five-way byte-identical Python and 5120-bit ISO C11 builds and 37/37 mutants killed. On a 4x4 honeycomb torus Stone-Wales defect, certifies exact zero-mode lifting into (17/200, 851/10000] and a -17.7% Fiedler gap drop from (7639/10000, 764/1000] to (6289/10000, 629/1000], while catching 5/5 adversarial floating-point traps where LAPACK dsyevd flips buckling signs, loses zero modes or falsely disconnects high-contrast springs; proves linearised spectral invariants, not physical synthesis yield.",
+      "key_invariant": "4-oracle exact agreement across 83 matrices, catches 5/5 LAPACK dsyevd traps, certifies Stone-Wales Fiedler -17.7% drop and zero-mode lift; 37/37 mutants killed",
+      "why_it_matters": "Eliminates floating-point eigensolver drift when certifying zero modes, buckling signs and spectral gaps on high-contrast defect graphs.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "5120-bit fail-closed C11",
+        "mutants_killed": "37/37",
+        "oracle_type": "4-oracle exact-Q Python + ISO C11/ASan"
+      },
+      "tags": [
+        "sturm-habicht",
+        "spectral-graph-theory",
+        "exact-rational",
+        "c11"
+      ]
+    },
+    {
+      "id": "halo-orthtriad-five-track-writeup-mirror",
+      "date": "2026-12-14",
+      "title": "OrthTriad Five-Track Optimisation and Post-Training Technical Writeup Mirror",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/halo-orthtriad-writeup",
+      "pr_or_url": "https://github.com/Foundation-0/halo-orthtriad-writeup/pull/2",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Mirrors the locked static technical writeup (Space revision 83eb0029d408, 180,232 B, zero third-party CDNs, zero text/SVG overlaps across 28 desktop and tablet light/dark views) consolidating the five public competition tracks locked on ahrazzle/halo before cutoff: opt-hf (2.3537x throughput, 7.18 -> 16.9 samples/s/GPU), opt-meta (1.3494x, 2340.8 -> 3158.7 tok/s/GPU), opt-inkling (1.3095x, 2427.1 -> 3178.3 tok/s/GPU), ft-meta (41/42 = 97.62% clean versus 0/42 base, exact p = 9.095e-13, 0/113 live classifier flags <= 2.616%), and ft-gemma (16.22% -> 0.0% flags across 37 prompts, p = 0.03125), while keeping companion research studies explicitly separated from submitted branches.",
+      "key_invariant": "Five locked public tracks (2.3537x opt-hf, 1.3494x opt-meta, 1.3095x opt-inkling, 97.62% clean ft-meta, 0.0% flags ft-gemma) with zero-overlap static verification mirror",
+      "why_it_matters": "Provides an immutable, self-contained public GitHub mirror of the live static technical writeup and receipt provenance across all five locked competition tracks.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": null,
+        "mutants_killed": null,
+        "oracle_type": "Live H200 3-rep benchmarks + 28-view zero-overlap static mirror"
+      },
+      "tags": [
+        "gpu-optimisation",
+        "post-training",
+        "reproducibility",
+        "technical-writeup"
       ]
     }
   ]
