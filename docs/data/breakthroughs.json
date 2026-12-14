@@ -1,10 +1,10 @@
 {
   "meta": {
-    "updated_utc": "2026-12-14T11:45:00Z",
+    "updated_utc": "2026-12-14T14:55:00Z",
     "tracker_issue_url": "https://github.com/Foundation-0/f0/issues/82",
     "ground0_archive_url": "https://github.com/Foundation-0/ground0/issues/13",
-    "total_breakthroughs": 113,
-    "total_lean_theorems": 8508,
+    "total_breakthroughs": 122,
+    "total_lean_theorems": 8657,
     "total_repos": 34,
     "orgs": [
       "Foundation-0",
@@ -3018,6 +3018,252 @@
         "exact-rational",
         "c11",
         "ast"
+      ]
+    },
+    {
+      "id": "math0-qldpc-qi-couplers-exact-certs",
+      "date": "2026-12-14",
+      "title": "Exact-Certified Quantum LDPC Codes Beyond Gross and Gaussian-Rational 6-Port Coupler Cliffs",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/math0",
+      "pr_or_url": "https://github.com/Foundation-0/math0/pull/107",
+      "status": "Open PR",
+      "domain": "Mathematics",
+      "summary": "Certifies 28 of 29 group-algebra CSS quantum LDPC candidates via symmetry-broken binary SAT and exact rational Farkas duality, compressing orbit search from 3,325 to 223 representatives and proving 3 explicit Farkas impossibilities. Finds 10 girth-6 weight-8 codes exceeding the Gross benchmark ratio kd^2/n = 12 — led by a [[192,18,14]] code at 147/8 = 18.375 and a [[180,14,15]] code at 35/2 = 17.5 — against 0 of 200 degree-matched random CSS nulls. Pairs this with an exact Gaussian-rational 6-port coupler passivity oracle (|S_0,3|^2 = 274,496/147,976,093) exhibiting 2 binary64 divergence witnesses, backed by 34 Lean 4.36.0 core-only theorems and 30/30 killed mutants.",
+      "key_invariant": "10 girth-6 exact-certified qLDPC codes beat kd^2/n = 12 up to 147/8 = 18.375 (0/200 random nulls) alongside exact Gaussian-rational 6-port binary64 cliffs and 34 core-only Lean theorems",
+      "why_it_matters": "Eliminates heuristic distance estimates in quantum LDPC code search and proves exact rational network verification catches floating-point passivity errors in microwave couplers.",
+      "verification": {
+        "lean_theorems": 34,
+        "lean_pure_init": true,
+        "c11_throughput": "Exact SAT + rational Farkas + Q[i] C11/Python",
+        "mutants_killed": "30/30",
+        "oracle_type": "Pure-Init Lean 4.36.0 + exact rational Farkas & Q[i] oracle"
+      },
+      "tags": [
+        "qldpc",
+        "farkas",
+        "lean4",
+        "gaussian-rational",
+        "couplers"
+      ]
+    },
+    {
+      "id": "continuum-binary64-cliff-atlas-adaptive-guard",
+      "date": "2026-12-14",
+      "title": "Adaptive Two-Tier C11 Cliff Guard Across 10,600 Exact Binary64 Stability Cases",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/continuum",
+      "pr_or_url": "https://github.com/Foundation-0/continuum/pull/62",
+      "status": "Open PR",
+      "domain": "Systems & Control",
+      "summary": "Ships an ISO C11 adaptive fast-float to exact zero-heap escalation guard paired with an independent zero-float Python verifier across 10,600 exact binary64 cases (154,374 bit-exact entries). Records 0 of 10,600 silent guard flips and 0 of 2,000 false escalations on well-conditioned controls, escalating on only 2.500% of swept cases at +2.177% median latency over raw C11 Cholesky (22.29x faster than SciPy dsyevd and 3.29x faster than dpotrf) while eliminating every unanimous LAPACK error. Exposes a 15.20% (152 of 1,000) unanimous three-solver LAPACK blindspot, 5.0% unanimous false-safe collapses on IEEE 57-bus power grids, and 50.68% (1,267 of 2,500) 1 Hz orbital conjunction misses, with 36/36 killed mutants.",
+      "key_invariant": "0/10,600 silent sign flips and 0/2,000 control false escalations at +2.177% median overhead, curing a 15.20% unanimous three-solver LAPACK blindspot",
+      "why_it_matters": "Proves that multi-solver floating-point voting shares coherent blindspots near discriminant boundaries while selective exact escalation guarantees sign soundness at ~2% latency cost.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "1,528 ns median (22.29x vs dsyevd, 10,600 cases)",
+        "mutants_killed": "36/36",
+        "oracle_type": "Zero-float C11/Python adaptive cliff guard + 5-way parity"
+      },
+      "tags": [
+        "binary64",
+        "wilkinson-tube",
+        "lapack",
+        "power-grid",
+        "orbital",
+        "c11"
+      ]
+    },
+    {
+      "id": "ground0-frontier-math-d3-to-24-kissing-degroote-es",
+      "date": "2026-12-14",
+      "title": "Complete d = 3..24 Zero-Float Delsarte Kissing Atlas, Mod-4 Tensor Obstructions, and 10^10 Erdos-Straus Scan",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/ground0",
+      "pr_or_url": "https://github.com/Foundation-0/ground0/pull/49",
+      "status": "Open PR",
+      "domain": "Mathematics",
+      "summary": "Completes a 512-limb zero-float C11 and Python Delsarte linear-programming kissing-number atlas across every dimension d = 3 through 24 (22 of 22), sharpening the classical Odlyzko-Sloane dimension-23 bound from 128,096 to 128,095 with exact rational polynomials. Pairs de Groote gauge-fixed integer lifts (6 ternary integer and 9 binary matrix-multiplication schemes totaling 53,960 entries) against 5 orbit-invariant modulo-4 Farkas dual obstructions (43-, 33-, and 237-triple certificates ruling out direct ternary lifts on rank-47 4x4x4 and rank-63 4x4x5 schemes). Adds a sub-12 MiB C11 Erdos-Straus scan clearing all 455,052,511 primes up to 10^10 in 19.915 s with zero failures and 18/18 killed mutants.",
+      "key_invariant": "Complete 22/22 d=3..24 zero-float Delsarte atlas (d=23 <= 128,095), 5 mod-4 Farkas dual tensor-lift obstructions, and 455,052,511 primes up to 10^10 verified in 19.915 s",
+      "why_it_matters": "Combines exact multi-limb sphere-packing certification, exact dual obstructions for integer fast matrix multiplication, and streaming prime verification in one reproducible suite.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "455.05M primes to 10^10 in 19.915 s (<12 MiB)",
+        "mutants_killed": "18/18",
+        "oracle_type": "Zero-float 512-limb C11/Python exact rational + mod-4 Farkas dual"
+      },
+      "tags": [
+        "kissing-number",
+        "delsarte",
+        "matrix-multiplication",
+        "erdos-straus",
+        "farkas",
+        "c11"
+      ]
+    },
+    {
+      "id": "continuum-quantum-bootstrap-exact-hankel-tube",
+      "date": "2026-12-14",
+      "title": "Exact Zero-Float Quantum Mechanics Bootstrap Brackets and Hankel Wilkinson-Tube Audit",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/continuum",
+      "pr_or_url": "https://github.com/Foundation-0/continuum/pull/63",
+      "status": "Open PR",
+      "domain": "Physics & Geometry",
+      "summary": "Constructs an exact zero-float quantum-mechanics bootstrap engine using rational Sturm-Habicht and Bareiss Hankel positivity checks over 7,984 continuum parameter boxes, certifying 6 rigorous eigenvalue brackets including the g = 1 quartic anharmonic ground state E_0 in [1.392203, 1.392374] and the sub-barrier double-well tunneling doublet inside [-899/512, -2441/2048]. Audits floating-point Hankel solvers against exact ground truth, exposing 33.0% sign flips at moment size 18, 51.5% at size 20, and 100% false accepts under 1e-12 relative eigenvalue tolerance versus 0 of 1,000 failures for equilibrated Cholesky/exact checks. Backed by 14 CI-verified core-only Lean 4.36.0 theorems and 18/18 killed mutants.",
+      "key_invariant": "6 certified zero-float quantum bootstrap brackets across 7,984 boxes, exposing 33.0%-51.5% float64 Hankel flips at K=18..20 vs 0/1,000 exact errors, plus 14 core-only Lean theorems",
+      "why_it_matters": "Shows that naive floating-point Hankel positivity checks routinely misclassify quantum bootstrap energy windows once moment matrices reach moderate size, and cures the failure with exact arithmetic.",
+      "verification": {
+        "lean_theorems": 14,
+        "lean_pure_init": true,
+        "c11_throughput": "7,984 continuum boxes + 1,000-case Hankel audit",
+        "mutants_killed": "18/18",
+        "oracle_type": "Pure-Init Lean 4.36.0 + exact rational Bareiss/Sturm-Habicht"
+      },
+      "tags": [
+        "quantum-bootstrap",
+        "hankel",
+        "wilkinson-tube",
+        "lean4",
+        "exact-arithmetic"
+      ]
+    },
+    {
+      "id": "silikernels-sm120-tubeguard-adaptive-mcfwht-ptxas",
+      "date": "2026-12-14",
+      "title": "Blackwell sm_120a Fused Single-Pass TubeGuard Margin, 1-Bit Adaptive MC-FWHT NVFP4, and CUDA 13.2 PTX Fix",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/silikernels",
+      "pr_or_url": "https://github.com/Moissanite-Labs/silikernels/pull/33",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Profiles three Blackwell sm_120a CUDA kernels on live RTX PRO 4500 silicon (CUDA 13.2, zero register spills, board-level NVML caveat noted): a fused single-pass top-2 logit-margin kernel adds only +2.72% latency over plain argmax while running 1.91x faster and using 45.8% less energy than two-pass sorting (7.55 microseconds at batch size 1, 2.61x faster); a 1-bit crest-gated adaptive mean-centred FWHT + NVFP4 kernel (0.0625 bits/weight gate overhead) ranks first or tied-first across all 5 activation regimes, cutting mixed-regime L2 error 16.7% at 93.75% DRAM speed-of-light and +0.32% latency; and a live CUDA 13.2 ptxas .b8 operand fix restores exact 384.000x parity across all tested blocks with 16/16 killed mutants.",
+      "key_invariant": "7.55 us single-pass sm_120a top-2 margin (+2.72% vs argmax, 1.91x faster), 1-bit adaptive MC-FWHT+NVFP4 ranking #1 across 5/5 regimes at 93.75% DRAM SOL, and CUDA 13.2 ptxas .b8 fix",
+      "why_it_matters": "Turns output-margin escalation and adaptive Hadamard micro-block quantisation into near-zero-overhead Blackwell kernels while documenting and fixing a live CUDA 13.2 assembler pitfall.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "7.55 us single-pass margin; 93.75% sm_120a SOL",
+        "mutants_killed": "16/16",
+        "oracle_type": "Live Blackwell sm_120a CUDA/SASS benchmark + exact reference"
+      },
+      "tags": [
+        "blackwell",
+        "tubeguard",
+        "nvfp4",
+        "fwht",
+        "ptxas",
+        "cuda"
+      ]
+    },
+    {
+      "id": "f0-universal-wilkinson-tube-grand-unification",
+      "date": "2026-12-14",
+      "title": "Universal Wilkinson-Tube Grand Unification Across Five Numerical and Quantisation Domains",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/f0",
+      "pr_or_url": "https://github.com/Foundation-0/f0/pull/91",
+      "status": "Open PR",
+      "domain": "Systems & Control",
+      "summary": "Unifies binary64 LAPACK cliffs, GPU compiler FMA determinant breaks, Hankel quantum-bootstrap sign flips, Gaussian-rational coupler cliffs, and low-bit neural quantisation under three explicit discriminant-tube theorems tested across 1,100 exact five-domain instances: 0 of 700 outside-tube flips, total silent sign flips cut from 298 to 0, 150 of 150 Class I gauge-reducible cliffs ejected before solving, and 85 of 220 FMA row-swap symmetry breaks eliminated to 0 of 220 under Dekker arithmetic. Proves two cross-domain transfers: a Walsh equal-multiset impossibility theorem establishing zero regret for a 1-bit sign(L1 - L0) adaptive Hadamard gate, and dyadic equilibration for Bareiss determinants cutting int128 overflows from 18 of 60 to 0 of 60 (peak bits 153 to 103), with 20/20 killed mutants.",
+      "key_invariant": "298 -> 0 silent flips across 1,100 five-domain instances, 0-regret 1-bit Walsh gate theorem, and dyadic Bareiss cutting int128 overflows 18/60 -> 0/60",
+      "why_it_matters": "Establishes one reusable geometric criterion separating floating-point stability, compiler rounding, and low-bit quantisation regimes while delivering two immediately transferable algorithms.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "1,100 five-domain instances + C11 dyadic Bareiss",
+        "mutants_killed": "20/20",
+        "oracle_type": "Exact rational/integer multi-domain unification oracle + 3-mode parity"
+      },
+      "tags": [
+        "wilkinson-tube",
+        "unification",
+        "bareiss",
+        "walsh-hadamard",
+        "dekker"
+      ]
+    },
+    {
+      "id": "math0-qldpc-weight6-frontier-and-12port-qi-cliffs",
+      "date": "2026-12-14",
+      "title": "Weight-6 Girth-6 Quantum LDPC Frontier Beyond Gross and Dual-Direction 12-Port Gaussian-Rational Cliffs",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/math0",
+      "pr_or_url": "https://github.com/Foundation-0/math0/pull/109",
+      "status": "Open PR",
+      "domain": "Mathematics",
+      "summary": "Closes the non-abelian weight-8 [[180,12,15]] code at exact distance d_X = d_Z = 15 (kd^2/n = 15) and certifies 5 lower-weight girth-6 weight-6 quantum LDPC codes surpassing the Gross benchmark ratio of 12 — led by a bivariate bicycle [[288,12,18]] code at 27/2 = 13.5 and a non-abelian [[252,10,18]] code at 90/7 = 12.857 — against only 1 of 1,400 degree-matched random CSS nulls. Extends exact Gaussian-rational scattering verification to 12-port networks, exposing dual-direction binary64 passivity cliffs with 23.14x passive and 282.57x active crosstalk collapse, including an exact negative minor ab - c^2 = -633,318,697,598,976 flipped by binary64 to +1/2. Verified by 20 core-only Lean 4.36.0 theorems and 28/28 killed mutants.",
+      "key_invariant": "5 certified weight-6 girth-6 qLDPC codes beat kd^2/n = 12 up to 27/2 = 13.5 (1/1,400 nulls) and 12-port Q[i] active cliff flips ab - c^2 = -633,318,697,598,976 to +1/2 (+20 Lean)",
+      "why_it_matters": "Pushes exact-certified quantum LDPC performance down to weight-6 check operators while showing larger microwave coupler networks suffer even sharper opposite-sign floating-point cliffs.",
+      "verification": {
+        "lean_theorems": 20,
+        "lean_pure_init": true,
+        "c11_throughput": "Weight-6/8 SAT + 12-port Q[i] Schur/Cayley",
+        "mutants_killed": "28/28",
+        "oracle_type": "Pure-Init Lean 4.36.0 + exact binary SAT & Gaussian-rational oracle"
+      },
+      "tags": [
+        "qldpc",
+        "weight-6",
+        "lean4",
+        "gaussian-rational",
+        "passivity-cliff"
+      ]
+    },
+    {
+      "id": "siliquant-fouroversix-tubeguard-pd-serving-braid",
+      "date": "2026-12-14",
+      "title": "Adaptive 4/6 Block Scaling Composed With 1-Bit Gated MC-FWHT and Three-Pool Margin-Escalated PD Serving",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/siliquant",
+      "pr_or_url": "https://github.com/Moissanite-Labs/siliquant/pull/183",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Composes adaptive 4/6 NVFP4 block scaling with 1-bit crest-gated mean-centred 16-point FWHT and exact 1-bit loss selection, proving super-multiplicative error reduction (interaction ratio below 1) on heavy-tailed blocks: mixed-regime L2 error drops from 0.1024 to 0.0317, Walsh equal-multiset error drops 11.3x, and fp16 mean centering matches fp32 to four decimal places. Models a precision-disaggregated three-pool serving architecture (FP8 prefill, NVFP4 decode, margin-escalated fallback) over shared L2 KV storage, achieving 1.3947x goodput over homogeneous dynamic PD, 2.317x over static serving, and 9.575x 64-token survival over random escalation, while explicitly mapping three obstruction walls (escalation crossovers at 0.205/0.498, burst phase shift 1.0196x, and Amdahl prefill bound 0.9977x) with 22/22 killed mutants.",
+      "key_invariant": "Super-multiplicative 1-bit gated MC-FWHT x 4/6 scaling (0.1024 -> 0.0317 mixed L2, 11.3x Walsh) and 1.3947x three-pool serving goodput with 3 explicit obstruction walls",
+      "why_it_matters": "Shows adaptive block scaling and gated Hadamard transforms stack constructively rather than cancelling, and quantifies the exact operating envelope for precision-disaggregated serving.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "Exact micro-block + 3-pool serving simulator",
+        "mutants_killed": "22/22",
+        "oracle_type": "Exact numerical micro-block verifier + 3-pool throughput model"
+      },
+      "tags": [
+        "nvfp4",
+        "fwht",
+        "fouroversix",
+        "disaggregated-serving",
+        "tubeguard"
+      ]
+    },
+    {
+      "id": "ground0-popper-survivors-and-kissing-d17-23-lean",
+      "date": "2026-12-14",
+      "title": "Core-Only Lean 4.36.0 Closure of d = 17..23 Kissing Bounds and 56 Popper-Survivor Theorems",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/ground0",
+      "pr_or_url": "https://github.com/Foundation-0/ground0/pull/50",
+      "status": "Open PR",
+      "domain": "Mathematics",
+      "summary": "Adds 81 core-only Lean 4.36.0 theorems (8 with empty axiom set and 73 using only propext; verified by leanchecker --fresh) in two modules. First, 25 theorems in KissingD17To23 close dimensions 17 through 23 — completing all 22 dimensions d = 3..24 in Lean including the sharpened dimension-23 bound 128,095. Second, 56 theorems in PopperSurvivors formalize 46 universal results from the Popper falsifier's Pareto frontier — including a general-n 4-bit quantisation master bound 196 * rel_mse <= ((n - 2)/n) * crest^2, Erdos-Turan Sidon bounds, and binary CSS strict Singleton bounds d_X + d_Z <= n — alongside 10 exact refutation theorems ruling out 23 empirical survivors across 13 clusters, with 21/21 killed mutants.",
+      "key_invariant": "81 core-only Lean 4.36.0 theorems (25 closing all 22/22 d=3..24 kissing bounds + 56 universal and refutation theorems for Popper survivors)",
+      "why_it_matters": "Completes the full d=3..24 Delsarte kissing-number table inside Lean's core kernel and closes the loop from automated conjecture falsification to machine-checked theorems.",
+      "verification": {
+        "lean_theorems": 81,
+        "lean_pure_init": true,
+        "c11_throughput": null,
+        "mutants_killed": "21/21",
+        "oracle_type": "Pure-Init Lean 4.36.0 (leanchecker --fresh) + 3-mode Python verifier"
+      },
+      "tags": [
+        "lean4",
+        "kissing-number",
+        "popper",
+        "quantisation",
+        "css-codes"
       ]
     }
   ]
