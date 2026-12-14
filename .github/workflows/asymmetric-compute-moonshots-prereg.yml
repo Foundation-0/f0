@@ -1,0 +1,90 @@
+name: asymmetric-compute-moonshots-prereg
+# Offline deterministic verification for the five-vector asymmetric compute
+# preregistration package under programs/asymmetric-compute-moonshots/.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'programs/asymmetric-compute-moonshots/**'
+      - '.github/workflows/asymmetric-compute-moonshots-prereg.yml'
+  pull_request:
+    paths:
+      - 'programs/asymmetric-compute-moonshots/**'
+      - '.github/workflows/asymmetric-compute-moonshots-prereg.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  verify-preregistration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Enforce zero bare assert statements via AST
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 -I -B - <<'PY'
+          import ast, pathlib, sys
+          root = pathlib.Path("programs/asymmetric-compute-moonshots")
+          for py_file in sorted(root.glob("*.py")):
+              tree = ast.parse(py_file.read_text(encoding="utf-8"), filename=str(py_file))
+              for node in ast.walk(tree):
+                  if isinstance(node, ast.Assert):
+                      sys.stderr.write(f"FAIL: bare assert found in {py_file}:{node.lineno}\n")
+                      raise SystemExit(1)
+          print("PASS: zero bare asserts across preregistration Python files")
+          PY
+
+      - name: Verify cryptographic seal (sha256sum -c SHA256SUMS)
+        run: |
+          (cd programs/asymmetric-compute-moonshots && sha256sum -c SHA256SUMS)
+
+      - name: 3x -I byte-identical parity on verify_preregistration.py --check-sums
+        run: |
+          set -euo pipefail
+          out1=$(mktemp)
+          out2=$(mktemp)
+          out3=$(mktemp)
+          err1=$(mktemp)
+          err2=$(mktemp)
+          err3=$(mktemp)
+          trap 'rm -f "$out1" "$out2" "$out3" "$err1" "$err2" "$err3"' EXIT
+          PYTHONDONTWRITEBYTECODE=1 python3 -I -B programs/asymmetric-compute-moonshots/verify_preregistration.py --check-sums >"$out1" 2>"$err1"
+          PYTHONDONTWRITEBYTECODE=1 python3 -I -O -B programs/asymmetric-compute-moonshots/verify_preregistration.py --check-sums >"$out2" 2>"$err2"
+          PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error programs/asymmetric-compute-moonshots/verify_preregistration.py --check-sums >"$out3" 2>"$err3"
+          test ! -s "$err1"
+          test ! -s "$err2"
+          test ! -s "$err3"
+          cmp -s "$out1" "$out2"
+          cmp -s "$out1" "$out3"
+          cat "$out1"
+
+      - name: 3x -I byte-identical parity on test_preregistration_mutations.py
+        run: |
+          set -euo pipefail
+          out1=$(mktemp)
+          out2=$(mktemp)
+          out3=$(mktemp)
+          err1=$(mktemp)
+          err2=$(mktemp)
+          err3=$(mktemp)
+          trap 'rm -f "$out1" "$out2" "$out3" "$err1" "$err2" "$err3"' EXIT
+          PYTHONDONTWRITEBYTECODE=1 python3 -I -B programs/asymmetric-compute-moonshots/test_preregistration_mutations.py >"$out1" 2>"$err1"
+          PYTHONDONTWRITEBYTECODE=1 python3 -I -O -B programs/asymmetric-compute-moonshots/test_preregistration_mutations.py >"$out2" 2>"$err2"
+          PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error programs/asymmetric-compute-moonshots/test_preregistration_mutations.py >"$out3" 2>"$err3"
+          test ! -s "$err1"
+          test ! -s "$err2"
+          test ! -s "$err3"
+          cmp -s "$out1" "$out2"
+          cmp -s "$out1" "$out3"
+          cat "$out1"
+
+      - name: Verify zero __pycache__ artifacts
+        run: |
+          test -z "$(find programs/asymmetric-compute-moonshots -name '__pycache__' -o -name '*.pyc')"

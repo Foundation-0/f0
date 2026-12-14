@@ -1,0 +1,366 @@
+{
+  "schema_version": "1.0.0",
+  "program_id": "asymmetric-compute-moonshots-2026-12-14",
+  "preregistration_date_utc": "2026-12-14",
+  "claim_status": "CLAIMED",
+  "currency": "USD_CENTS",
+  "unifying_pipeline": [
+    "search_or_heuristic_seed",
+    "dyadic_or_rational_rounding_D_eq_2_pow_k",
+    "exact_defect_repair_farkas_or_sturm_habicht",
+    "zero_float_certificate_with_stateless_microvm_recheck",
+    "finite_checker_pure_init_lean_4_36_0_reflection"
+  ],
+  "compute_pools_cents": {
+    "brev": 1418,
+    "nebius_b300": 2500,
+    "daytona": 29960,
+    "baseten": 9999,
+    "hf_cloud": 4400,
+    "nebius_token_factory": 11796
+  },
+  "total_budget_cents": 60073,
+  "hf_cloud_envelope_cents": {
+    "min_cents": 4033,
+    "selected_cents": 4400,
+    "max_cents": 4678
+  },
+  "phase0_caps_cents": {
+    "universal_null_gate_cap_cents": 2000,
+    "scarce_silicon_cap_cents": 3918,
+    "combined_phase0_cap_cents": 5918
+  },
+  "reserve_policy": {
+    "min_reserve_numerator": 1,
+    "min_reserve_denominator": 5,
+    "hour_48_redeployment_required": true
+  },
+  "spending_exclusions": [
+    "No generic leaderboard fine-tuning or ungrounded synthetic LoRA runs",
+    "No float-only GPU discovery without a downstream rationalisation or hardware-truth oracle",
+    "No unstructured symmetry-free brute-force CPU sweeps",
+    "No stochastic fuzzing on sub-second stateless microVMs",
+    "No analytic Lean formalisation sinkholes before concrete witnesses exist",
+    "No sunk-cost urgency spending; leave reserve unspent if kill gates do not clear"
+  ],
+  "vectors": [
+    {
+      "id": "V1",
+      "title": "Structural Biology & Protein Allosteric Mechanics",
+      "status": "SHELVED",
+      "priority": 0,
+      "claim_status": "OPEN",
+      "allow_cloud_execution": false,
+      "bio_domain": true,
+      "stateless_recheck_required": true,
+      "policy_note": "SHELVED / DEFERRED with zero cloud execution ($0.00 across all six pools) because cloud model providers discourage biological and protein-engineering workloads.",
+      "bare_operators": [
+        "Weighted elastic-network spring Laplacian L in Q^{3N x 3N}",
+        "Exact boundary-interior Kron Schur complement Lambda_eff = L_BB - L_BI L_II^{-1} L_IB",
+        "Exact rational Sturm-Habicht spectral inertia In(Lambda_eff - mu I) = (n_+, n_0, n_-)",
+        "O(N d^2) Faddeev-LeVerrier resolvent pushforward det(I_d + lambda S) u^T (I_d + lambda S)^{-1} u"
+      ],
+      "hypotheses": [
+        "Archived theoretical hypothesis (non-executing): exact rational Schur-complement spectral shifts isolate allosteric boundary coupling without floating-point diagonalisation drift."
+      ],
+      "primary_metrics": [
+        "Archived non-executing: held-out AlloBench allosteric-site ranking separation",
+        "Archived non-executing: held-out ProTherm Delta-Delta-G stability correlation"
+      ],
+      "baselines": [
+        "AlloBench held-out splits (archived, non-executing)",
+        "ProTherm held-out splits (archived, non-executing)"
+      ],
+      "matched_nulls": [
+        "Degree- and distance-matched random spring rewiring null (archived, non-executing)",
+        "Isotropic uniform-stiffness Gaussian network null (archived, non-executing)"
+      ],
+      "kill_gates": [
+        "Hard policy lock: allow_cloud_execution=false and total_allocation_cents=0 across all pools",
+        "Archived non-executing scientific gate: Holm-Bonferroni separation over both matched nulls"
+      ],
+      "allocation_cents": {
+        "brev": 0,
+        "nebius_b300": 0,
+        "daytona": 0,
+        "baseten": 0,
+        "hf_cloud": 0,
+        "nebius_token_factory": 0
+      },
+      "total_allocation_cents": 0
+    },
+    {
+      "id": "V2",
+      "title": "Finite-Length Quantum Error Correction (qLDPC) & Exact Q[i] Coupler-Crosstalk Certifiers",
+      "status": "ACTIVE",
+      "priority": 1,
+      "claim_status": "CLAIMED",
+      "allow_cloud_execution": true,
+      "bio_domain": false,
+      "stateless_recheck_required": true,
+      "policy_note": "Active Priority 1 vector; 100% of distance and Q[i] passivity certificates re-verified on stateless microVMs.",
+      "bare_operators": [
+        "Group-algebra bivariate, generalised-bicycle and lifted-product CSS parity checks H_X H_Z^T = 0 mod 2 over F_2",
+        "Exact F_2 logical dimension k = n - rank(H_X) - rank(H_Z) and exact Tanner-graph girth census",
+        "Symmetry-broken F_2 SAT cube-and-conquer + rational Farkas-pruned exact minimum distance certification d = min(d_X, d_Z)",
+        "Exact Gaussian-rational Q[i] Schur-admittance Y_eff = Y_PP - Y_PI Y_II^{-1} Y_IP and Cayley passivity I - S^dagger S >= 0 via Sturm-Habicht inertia"
+      ],
+      "hypotheses": [
+        "Exact symmetry-broken F_2 SAT + rational Farkas distance certification over group-algebra CSS lifts produces exact-certified [[n, k, d]] codes matching or improving the finite-length w <= 8 frontier with zero uncertified distance claims.",
+        "Exact Q[i] Schur-admittance passivity and Foster residue checks isolate parasitic coupler resonances and floating-point passivity discrepancies invisible to float64 nodal solvers."
+      ],
+      "primary_metrics": [
+        "Exact certified [[n, k, d]] parameters, check weight w <= 8, Tanner girth g, and efficiency k d^2 / n",
+        "Count of 100% microVM-replayed exact SAT/UNSAT distance certificates and Q[i] passivity discrepancy witnesses"
+      ],
+      "baselines": [
+        "Gross [[144, 12, 12]] bivariate-bicycle code (w=6, k d^2 / n = 12)",
+        "Error Correction Zoo finite-length qLDPC Pareto frontier across n in [36, 200], w <= 8",
+        "Standard float64 SciPy/SPICE superconducting coupler nodal admittance solves"
+      ],
+      "matched_nulls": [
+        "Hour-12 exact small-code distance null (Steane [[7, 1, 3]] & small bivariate/toric codes) and analytical 2-port Q[i] reciprocal passivity null",
+        "Degree-matched random regular / quasi-cyclic CSS lifts of identical (n, w) certified under the exact same distance oracle"
+      ],
+      "kill_gates": [
+        "Zero uncertified distance claims permitted; every reported d requires an exact lower-bound proof matching its logical witness",
+        "Halt any code family failing by Hour 48 to beat degree-matched random CSS nulls or match/improve Error Correction Zoo frontier at n in [36, 200], w <= 8",
+        "Halt Q[i] discrepancy branch honestly if realistic parasitic parameter boxes show zero float64 passivity or resonance misclassifications",
+        "Immediate halt on any stateless microVM replay parity below 100%"
+      ],
+      "allocation_cents": {
+        "brev": 0,
+        "nebius_b300": 0,
+        "daytona": 6000,
+        "baseten": 1500,
+        "hf_cloud": 400,
+        "nebius_token_factory": 1500
+      },
+      "total_allocation_cents": 9400
+    },
+    {
+      "id": "V3",
+      "title": "Autonomous Frontier-Math Counterexample & Formal-Conjecture Certification Engine",
+      "status": "ACTIVE",
+      "priority": 1,
+      "claim_status": "CLAIMED",
+      "allow_cloud_execution": true,
+      "bio_domain": false,
+      "stateless_recheck_required": true,
+      "policy_note": "Active Priority 1 vector following guaranteed-floor plus unbounded-ceiling rule and finite-checker Lean reflection only.",
+      "bare_operators": [
+        "Exact rational Fourier-Motzkin / Farkas infeasibility subtree pruner (z^T A + w^T C = 0, z^T b + w^T d < 0)",
+        "Exact bilinear tensor-rank search over F_2 and Z: Strassen phi(mm_222) <= 7 null, <3,3,3> flip-graph, symmetry-broken (GL_4(F_2))^3 rtimes S_3 SAT for <4,4,4> <= 47, certified <2,2,3>/<2,3,3> floor",
+        "Rationalised Delsarte / Bachoc-Vallentin SDP + Markov-Lukacs / Sturm-Habicht SOS + algebraic Krawczyk kissing-number brackets d = 5..16",
+        "Pure-Init Lean 4.36.0 finite-checker reflection verified with leanchecker --fresh [] plus SiliGoedel-V3.2/V3.3 Pass@64-128 synthesis"
+      ],
+      "hypotheses": [
+        "Pairing exact rational Farkas pruning, symmetry-broken F_2 SAT, SDP dyadic rationalisation, and finite-checker Lean reflection yields machine-checked kissing-number brackets (d = 5..16), certified bilinear bounds, and verified Erdős / formal-conjectures proofs or counterexamples."
+      ],
+      "primary_metrics": [
+        "Number of exact rational/Lean-certified kissing brackets across d = 5..16 and certified bilinear rank bounds",
+        "Exact Farkas branch-and-bound node-reduction factor with strictly zero false prunes",
+        "Count of leanchecker --fresh [] verified proofs or exact counterexamples on Erdős and formal-conjectures targets"
+      ],
+      "baselines": [
+        "Published classical kissing-number upper/lower bounds (d = 5..16; exact tau_8 <= 240 anchor)",
+        "Strassen phi(mm_222) <= 7 and published <3,3,3>, <4,4,4>, <2,2,3>, <2,3,3> bilinear rank records",
+        "Erdős open problems database and formal-conjectures corpus",
+        "Unpruned exact branch-and-bound baseline"
+      ],
+      "matched_nulls": [
+        "Hour-12 exact Strassen phi(mm_222) <= 7 Lean certification over Z and F_2",
+        "Hour-12 exact zero-float rational Delsarte kissing bound tau_8 <= 240",
+        "Hour-12 1,000 known-feasible LP audit confirming strictly zero false prunes"
+      ],
+      "kill_gates": [
+        "Absolute zero-false-prune lock: any single false prune on a known-feasible LP halts the Farkas pruner immediately; require >= 5x node reduction to continue",
+        "Hour-48 guaranteed-floor pivot: if <4,4,4> <= 47 SAT cube-and-conquer shows no closure trajectory, pivot CPU strictly to completing <2,2,3>/<2,3,3> certified lower bounds and d = 5..16 kissing brackets",
+        "Reject any formalisation target whose finite reflection checker exceeds 500 lines of pure-Init Lean or fails leanchecker --fresh []"
+      ],
+      "allocation_cents": {
+        "brev": 0,
+        "nebius_b300": 0,
+        "daytona": 9000,
+        "baseten": 2000,
+        "hf_cloud": 1400,
+        "nebius_token_factory": 3500
+      },
+      "total_allocation_cents": 15900
+    },
+    {
+      "id": "V4",
+      "title": "The Silent Binary64 Cliff Atlas Across Production Open-Source Scientific Simulators",
+      "status": "ACTIVE",
+      "priority": 1,
+      "claim_status": "CLAIMED",
+      "allow_cloud_execution": true,
+      "bio_domain": false,
+      "stateless_recheck_required": true,
+      "policy_note": "Active Priority 1 vector; strict Category A (zero-warning false-SAFE/STABLE) vs Category B separation and 100% stateless microVM witness replay.",
+      "bare_operators": [
+        "Exact rational/dyadic Krawczyk interval-Newton operator K(X) strictly inside int(X) over parameter boxes p in [p^-, p^+]",
+        "Sparse rational Kron Schur reduction S(p) = A_11 - A_12 A_22^{-1} A_21 paired with exact Sturm-Habicht / Sylvester inertia In(M) = (n_+, n_0, n_-)",
+        "Zero-float standalone ISO C11 and Python fractions.Fraction verification oracles"
+      ],
+      "hypotheses": [
+        "Across near-boundary parameter boxes in production open-source scientific simulators (SciPy/LAPACK dsyevd, IEEE 14/30/57/118/300-bus nonlinear AC power-flow voltage-collapse Jacobians and Kuramoto swing Hessians, orbital conjunction ellipsoids, structural FEM buckling, and stiff inorganic ignition ODEs), exact rational Krawczyk + Sturm-Habicht oracles uncover reproducible zero-warning binary64 sign-flip witnesses."
+      ],
+      "primary_metrics": [
+        "Count of Category A zero-warning false-SAFE / false-STABLE witnesses with 100% stateless microVM exact replay per domain",
+        "Recovery rate on analytically planted near-boundary cliffs delta in {1e-12, 1e-14, 1e-16} and false-positive rate on well-conditioned delta >= 1e-4 controls"
+      ],
+      "baselines": [
+        "SciPy / LAPACK dsyevd, dsyevr, scipy.linalg and scipy.optimize.root float64 outputs",
+        "IEEE 14-, 30-, 57-, 118-, and 300-bus nonlinear AC voltage-collapse Jacobians and Kuramoto swing Hessians (explicitly excluding linear DC M-matrices)",
+        "Standard float64 orbital conjunction ellipsoid, structural FEM tangent-stiffness K_0 + lambda K_G, and stiff non-biological ignition solvers"
+      ],
+      "matched_nulls": [
+        "Hour-12 planted-cliff benchmark at delta in {1e-12, 1e-14, 1e-16} requiring >= 5% silent flip go-gate and >= 95% exact oracle recovery",
+        "Well-conditioned random perturbation control at delta >= 1e-4 requiring strictly 0% false positives"
+      ],
+      "kill_gates": [
+        "Close any simulator domain honestly if >= 10,000 near-boundary parameter boxes yield 0 Category A zero-warning witnesses (publish verified robustness; never weaken Category A)",
+        "Discard any witness failing 100% exact replay on fresh stateless Baseten microVMs",
+        "Halt oracle immediately on any single false positive in the well-conditioned delta >= 1e-4 null"
+      ],
+      "allocation_cents": {
+        "brev": 0,
+        "nebius_b300": 0,
+        "daytona": 9000,
+        "baseten": 3000,
+        "hf_cloud": 600,
+        "nebius_token_factory": 1000
+      },
+      "total_allocation_cents": 13600
+    },
+    {
+      "id": "V5",
+      "title": "Cross-Organism Sleep-Phase Spectral Consolidation, Anti-Catastrophic Continual Learning & Blackwell Hardware Ground Truth",
+      "status": "ACTIVE",
+      "priority": 1,
+      "claim_status": "CLAIMED",
+      "allow_cloud_execution": true,
+      "bio_domain": false,
+      "stateless_recheck_required": true,
+      "policy_note": "Active Priority 1 vector; scarce Brev sm_120 and Nebius B300 sm_100 silicon executed FIRST in calendar time before expiry.",
+      "bare_operators": [
+        "Smooth spectral damping consolidation WT-NREM on weight/LoRA singular spectra vs REM replay and unihemispheric split-weight consolidation USWS (attention/routing vs dense MLP hemispheres)",
+        "Mean-Centered Fast Walsh-Hadamard Transform MC-FWHT DC-centring + damped Hessian lattice re-snapping PC-WSC+DRQ (H_a = H + a I, a > 0, never naively double-stacked behind pre-quant WT-NREM)",
+        "Strict assistant-token loss masking (labels = -100 on prompt prefixes)",
+        "Exact Blackwell sm_100/sm_120 roofline operator T_achieved vs max(FLOPs/Pi_peak, bytes/BW_mem), root ncu stall attribution, and SASS numerical parity"
+      ],
+      "hypotheses": [
+        "Unihemispheric split-weight and spectral sleep-phase consolidation stacked onto existing specialist checkpoints (SiliGoedel-V3.2 -> V3.3, SiliQwen4, SiliInkling) beats Frobenius-norm-matched shrinkage and EWC on sequential exact-verifier continual retention without violating ancestry floors.",
+        "Direct root ncu/SASS measurement on sm_120 (Brev) and sm_100 (Nebius B300) against H200/A100 controls establishes exact MC-FWHT transform tax and achievable FP4/FP8 speedup relative to the analytical hardware roofline."
+      ],
+      "primary_metrics": [
+        "Exact Lean ancestry floor preservation on SiliGoedel-V3.3 (>= 37/80 Pass@4 and >= 73/320 verified proofs)",
+        "Backward-transfer exact-verifier retention across >= 3 sequential tasks vs Frobenius-matched null, EWC, and replay, plus post-PC-WSC+DRQ delta",
+        "Measured achieved/roofline ratio, MC-FWHT transform-tax microseconds, ncu stall variance, and FP4/FP8 differential parity across sm_120, sm_100, and H200"
+      ],
+      "baselines": [
+        "SiliGoedel-V3.2 exact Lean floor (37/80 Pass@4, 73/320 verified proofs), SiliQwen4, and SiliInkling checkpoints",
+        "Elastic Weight Consolidation (EWC) and fixed-budget experience replay at matched compute",
+        "Analytical hardware roofline and H200/A100 reference kernels"
+      ],
+      "matched_nulls": [
+        "Isotropic Frobenius-norm-matched weight decay / random-orthogonal-rotation null of identical ||Delta W||_F budget",
+        "Repeated identical kernel runs measuring ncu stall-attribution variance (must stay <= 10%)"
+      ],
+      "kill_gates": [
+        "Reject any SiliGoedel-V3.3 candidate dropping below the 37/80 Pass@4 or 73/320 Lean ancestry floor",
+        "Halt sleep-phase consolidation claims if neither WT-NREM nor USWS beats both the Frobenius-norm-matched null and EWC across >= 3 sequential tasks, or if PC-WSC+DRQ drops exact-verifier pass rate by >= 1.0 percentage point",
+        "Close kernel-optimisation branch cleanly if measured sm_100/sm_120 throughput sits within 5% of analytical roofline, ncu stall variance exceeds 10%, or MC-FWHT overhead exceeds FP4 matmul speedup"
+      ],
+      "allocation_cents": {
+        "brev": 1418,
+        "nebius_b300": 2500,
+        "daytona": 1500,
+        "baseten": 1000,
+        "hf_cloud": 1600,
+        "nebius_token_factory": 800
+      },
+      "total_allocation_cents": 8818
+    }
+  ],
+  "reserve_pool": {
+    "status": "GATED_RESERVE",
+    "unlock_condition": "Held back until Hour-48 kill gates; redeploy strictly to highest verified-verdicts-per-dollar active vector or one non-biological wild-card vector (V6-V8) after its own <= $5.00 12-hour matched null passes.",
+    "allocation_cents": {
+      "brev": 0,
+      "nebius_b300": 0,
+      "daytona": 4460,
+      "baseten": 2499,
+      "hf_cloud": 400,
+      "nebius_token_factory": 4996
+    },
+    "total_allocation_cents": 12355
+  },
+  "wild_card_addendum": [
+    {
+      "id": "V6",
+      "title": "Rigorous Quantum & Conformal Bootstrap Engine",
+      "status": "RESERVE_GATED",
+      "bio_domain": false,
+      "allow_cloud_execution_before_reserve_unlock": false,
+      "bare_operators": [
+        "Exact rational PSD Gram matrix Q in Q^{n x n} certifying H - lambda = sum q_i^dagger q_i via exact LDL^T and Sturm-Habicht inertia (n_+, 0, 0)",
+        "Farkas-guided defect repair + Schwartz-Zippel polynomial-identity falsification on stateless microVMs + finite Lean reflection"
+      ],
+      "matched_null": "Hours 0-12 exact zero-float certification of harmonic oscillator E_0 = 1 for H = p^2 + x^2 ([x, p] = i)",
+      "kill_gate": "Abort any coupling where exact gap-closure rho = (E_cert - E_triv) / (E_float - E_triv) < 0.5 or certificate size exceeds 10^7 bits"
+    },
+    {
+      "id": "V7",
+      "title": "Verified GPU Compiler SASS Equivalence & Miscompilation Hunter",
+      "status": "RESERVE_GATED",
+      "bio_domain": false,
+      "allow_cloud_execution_before_reserve_unlock": false,
+      "bare_operators": [
+        "Privileged sm_120 pre-/post-optimisation SASS extraction + finite Lean 4 algebraic equivalence on safe subset",
+        "10,000 deterministic stateless microVM differential fuzz tests targeting NVCC -use_fast_math and Triton tiling/FMA reassociation"
+      ],
+      "matched_null": "Zero false divergences on exact algebraic identities and 100% recall on planted reassociation divergences",
+      "kill_gate": "Close cleanly if 10,000 deterministic differential tests find zero out-of-bound divergence AND Lean certifies algebraic equivalence across the safe subset"
+    },
+    {
+      "id": "V8",
+      "title": "The Popper Machine: Automated Falsification Court for Machine-Generated Mathematics",
+      "status": "RESERVE_GATED",
+      "bio_domain": false,
+      "allow_cloud_execution_before_reserve_unlock": false,
+      "bare_operators": [
+        "High-volume claim synthesis (>= 20,000 claims) across four exact-decidable classes (rational polynomial inequalities, Krawczyk roots, rational Farkas feasibility, finite Lean lemmas)",
+        "Zero-float exact falsifiers + leanchecker --fresh [] re-verified independently on stateless Baseten microVMs, measured in verified falsehoods killed per dollar"
+      ],
+      "matched_null": "Generator majority-vote self-consistency on frozen held-out claim slice",
+      "kill_gate": "Halt if exact falsifiers refute < 2% of high-confidence claims, OR < 90% reproduce identically on fresh stateless microVMs, OR generator self-consistency matches exact adjudication accuracy, OR throughput < 1,000 candidates/hour"
+    }
+  ],
+  "deferred_bio_adjacent_candidates": [
+    {
+      "id": "BIO-DEFERRED-1",
+      "title": "RNA/Protein Folding Energy-Landscape Certification",
+      "status": "SHELVED",
+      "bio_domain": true,
+      "budget_cents": 0,
+      "reason": "Zero-cloud-bio policy boundary matching Vector 1."
+    },
+    {
+      "id": "BIO-DEFERRED-2",
+      "title": "Biochemical Reaction-Network Persistence (MAPK / Synthetic-Biology Framing)",
+      "status": "SHELVED",
+      "bio_domain": true,
+      "budget_cents": 0,
+      "reason": "Zero-cloud-bio policy boundary matching Vector 1."
+    }
+  ],
+  "sealed_files": [
+    "PREREGISTRATION.md",
+    "README.md",
+    "preregistration_manifest.json",
+    "test_preregistration_mutations.py",
+    "verify_preregistration.py"
+  ]
+}
