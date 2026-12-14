@@ -1,0 +1,65 @@
+name: cross-domain-operator-synthesis
+# Run the exact rational/integer oracle and 20-mutant suite under
+# deep-fields/scouting/cross-domain-operator-synthesis in isolated modes
+# (-I -B, -I -O -B, -I -B -W error) with byte-identical output and SHA-256 check.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'deep-fields/scouting/cross-domain-operator-synthesis/**'
+      - '.github/workflows/cross-domain-operator-synthesis.yml'
+  pull_request:
+    paths:
+      - 'deep-fields/scouting/cross-domain-operator-synthesis/**'
+      - '.github/workflows/cross-domain-operator-synthesis.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify zero bare assert statements in package scripts
+        run: |
+          if grep -En '^[[:space:]]*assert\b' \
+            deep-fields/scouting/cross-domain-operator-synthesis/verify_operators.py \
+            deep-fields/scouting/cross-domain-operator-synthesis/test_mutations.py; then
+            echo "Bare assert statement found" >&2
+            exit 1
+          fi
+
+      - name: Run 3x -I parity checks (oracle and 20-mutant suite) and receipt match
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          D="deep-fields/scouting/cross-domain-operator-synthesis"
+          T="$(mktemp -d)"
+          trap 'rm -rf "$T"' EXIT
+          for script in verify_operators.py test_mutations.py; do
+            python3 -I -B "$D/$script" > "$T/${script}.1.out" 2> "$T/${script}.1.err"
+            python3 -I -O -B "$D/$script" > "$T/${script}.2.out" 2> "$T/${script}.2.err"
+            python3 -I -B -W error "$D/$script" > "$T/${script}.3.out" 2> "$T/${script}.3.err"
+            cmp -s "$T/${script}.1.out" "$T/${script}.2.out"
+            cmp -s "$T/${script}.1.out" "$T/${script}.3.out"
+            for k in 1 2 3; do
+              test ! -s "$T/${script}.${k}.err"
+            done
+          done
+          python3 -I -B - "$D/verification_receipt.json" "$T/verify_operators.py.1.out" "$T/test_mutations.py.1.out" << 'PY'
+          import hashlib, json, pathlib, sys
+          receipt = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          for key, out_path in [("verify_operators.py", sys.argv[2]), ("test_mutations.py", sys.argv[3])]:
+              actual = hashlib.sha256(pathlib.Path(out_path).read_bytes()).hexdigest()
+              expected = receipt["three_mode_parity"][key]["stdout_sha256"]
+              if actual != expected:
+                  raise SystemExit(f"Receipt hash mismatch for {key}: {actual} != {expected}")
+          PY
+
+      - name: Verify SHA256SUMS manifest
+        run: (cd deep-fields/scouting/cross-domain-operator-synthesis && sha256sum -c SHA256SUMS)

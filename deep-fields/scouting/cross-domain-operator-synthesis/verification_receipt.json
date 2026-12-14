@@ -1,0 +1,47 @@
+{
+  "date_utc": "2026-12-14",
+  "mutation_summary": {
+    "mutants_killed": 20,
+    "mutants_total": 20,
+    "status": "ALL_MUTANTS_KILLED"
+  },
+  "oracle_summary": {
+    "anchors": [
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "G5",
+      "G6",
+      "G7",
+      "G8"
+    ],
+    "anchors_passed": 8,
+    "anchors_total": 8,
+    "inertia_tuple_order": "(n_pos, n_neg, n_zero)"
+  },
+  "package": "deep-fields/scouting/cross-domain-operator-synthesis",
+  "status": "VERIFIED",
+  "three_mode_parity": {
+    "test_mutations.py": {
+      "byte_identical": true,
+      "modes": {
+        "isolated_no_bytecode": "8d9ff6941fbf7c65da6e80fe3faa10152d6da8e880fa3502fce45e81ac3f999b",
+        "isolated_optimized": "8d9ff6941fbf7c65da6e80fe3faa10152d6da8e880fa3502fce45e81ac3f999b",
+        "isolated_warnings_error": "8d9ff6941fbf7c65da6e80fe3faa10152d6da8e880fa3502fce45e81ac3f999b"
+      },
+      "stderr_bytes": 0,
+      "stdout_sha256": "8d9ff6941fbf7c65da6e80fe3faa10152d6da8e880fa3502fce45e81ac3f999b"
+    },
+    "verify_operators.py": {
+      "byte_identical": true,
+      "modes": {
+        "isolated_no_bytecode": "f525490052f645a1169bd38956e3522dbb4b7f35afd1d5fb5b985b30ec9e725d",
+        "isolated_optimized": "f525490052f645a1169bd38956e3522dbb4b7f35afd1d5fb5b985b30ec9e725d",
+        "isolated_warnings_error": "f525490052f645a1169bd38956e3522dbb4b7f35afd1d5fb5b985b30ec9e725d"
+      },
+      "stderr_bytes": 0,
+      "stdout_sha256": "f525490052f645a1169bd38956e3522dbb4b7f35afd1d5fb5b985b30ec9e725d"
+    }
+  }
+}
