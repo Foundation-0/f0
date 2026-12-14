@@ -1150,12 +1150,13 @@ def build_domain5_fma_det2x2(rng: DetRng) -> tuple[list[SignDecisionRecord], dic
         abs_bc = abs(fb * fc)
         rho = u * abs_ad + (u * 2 + u * u) * abs_bc
 
+        phi_dek = dekker_det2x2(fa, fb, fc, fd, p_bits)
+        phi_dek_swap = dekker_det2x2(fc, fd, fa, fb, p_bits)
+        if phi_dek + phi_dek_swap != 0:
+            antisym_dekker_violations += 1
+
         phi_ex_ej = phi_ap_ej = rho_ej = None
         if try_dekker:
-            phi_dek = dekker_det2x2(fa, fb, fc, fd, p_bits)
-            phi_dek_swap = dekker_det2x2(fc, fd, fa, fb, p_bits)
-            if phi_dek + phi_dek_swap != 0:
-                antisym_dekker_violations += 1
             phi_ex_ej = phi_exact
             phi_ap_ej = phi_dek
             rho_ej = u * u * 4 * (abs_ad + abs_bc) + u * abs(phi_dek) * 2
@@ -1338,6 +1339,7 @@ def run_transfer1_walsh_impossibility() -> dict[str, Any]:
     fy_l0, fy_l1 = fixed_pair(y)
     fw_l0, fw_l1 = fixed_pair(w)
     ax_l0, ax_l1 = amax_pair(x)
+    ay_l0, ay_l1 = amax_pair(y)
     az_l0, az_l1 = amax_pair(z)
     aw_l0, aw_l1 = amax_pair(w)
 
@@ -1400,7 +1402,7 @@ def run_transfer1_walsh_impossibility() -> dict[str, Any]:
 
     # 1-Sparse Hyperoctahedral Invariance Check (Type II obstruction proof):
     # Across all 16 positions and 256 deterministic sign gauges s in {-1,+1}^16,
-    # |W_16 (S e_k)|_j == 4 identically for all j (0 reduction possible!)
+    # |W_16 (4 S e_k)|_j == 4 identically for all j (0 reduction possible!)
     sparse_checked = 0
     sparse_all_flat = 0
     sg_rng = DetRng(0x00C0FFEE55AA3311)
@@ -1420,6 +1422,7 @@ def run_transfer1_walsh_impossibility() -> dict[str, Any]:
         "fixed_y": [fy_l0, fy_l1],
         "fixed_w": [fw_l0, fw_l1],
         "amax_x": [frac_str(ax_l0), frac_str(ax_l1)],
+        "amax_y": [frac_str(ay_l0), frac_str(ay_l1)],
         "amax_z": [frac_str(az_l0), frac_str(az_l1)],
         "amax_w": [frac_str(aw_l0), frac_str(aw_l1)],
         "perms_total": n_perms,
@@ -1585,7 +1588,7 @@ def build_full_suite() -> tuple[list[SignDecisionRecord], dict[str, Any]]:
     r5, fma_stats = build_domain5_fma_det2x2(rng)
     all_records = r1 + r2 + r3 + r4 + r5
 
-    # Matched-rate random escalation null on the 500 natural instances + 250 cliff instances:
+    # Matched-rate random escalation null on the 500 natural instances:
     # For each domain, escalate the EXACT same count of instances uniformly at random
     # instead of by the Wilkinson tube |Phi_hat| <= rho, and count surviving silent flips!
     null_rng = DetRng(0x4E554C4C52414E44)  # "NULLRAND"
@@ -1649,7 +1652,7 @@ def build_full_suite() -> tuple[list[SignDecisionRecord], dict[str, Any]]:
         nat_ung = sum(1 for r in nat_recs if r.silent_flip_unguarded)
         nat_grd = sum(1 for r in nat_recs if r.silent_flip_guarded)
 
-        # Matched-rate random escalation null on natural slice (5 trials averaged -> exact sum)
+        # Matched-rate random escalation null on natural slice (1 trial per domain)
         # Pick exact nat_e indices uniformly at random without replacement
         perm_idx = list(range(len(nat_recs)))
         for k in range(len(perm_idx) - 1, 0, -1):
@@ -1803,7 +1806,12 @@ def check_invariants(summary: dict[str, Any]) -> list[str]:
         errors.append("Transfer 1 multiset identity failed")
     if t1["fixed_x"] != [64, 0] or t1["fixed_y"] != [64, 128] or t1["fixed_w"] != [64, 96]:
         errors.append("Transfer 1 fixed-scale witnesses failed")
-    if t1["amax_x"] != ["2/3", "0/1"] or t1["amax_z"] != ["2/3", "79/36"] or t1["amax_w"] != ["2/3", "16/9"]:
+    if (
+        t1["amax_x"] != ["2/3", "0/1"]
+        or t1["amax_y"] != ["2/3", "0/1"]
+        or t1["amax_z"] != ["2/3", "79/36"]
+        or t1["amax_w"] != ["2/3", "16/9"]
+    ):
         errors.append("Transfer 1 adaptive-scale witnesses failed")
     if t1["fixed_regret_loss_diff_gate_q16"] != 0 or t1["amax_regret_loss_diff_gate"] != "0/1":
         errors.append("Transfer 1 optimal 1-bit loss-difference gate had nonzero regret")
@@ -1874,6 +1882,7 @@ def format_canonical_report(summary: dict[str, Any]) -> str:
         f"fy={t1['fixed_y'][0]}:{t1['fixed_y'][1]} "
         f"fw={t1['fixed_w'][0]}:{t1['fixed_w'][1]} "
         f"ax={t1['amax_x'][0]}:{t1['amax_x'][1]} "
+        f"ay={t1['amax_y'][0]}:{t1['amax_y'][1]} "
         f"az={t1['amax_z'][0]}:{t1['amax_z'][1]} "
         f"aw={t1['amax_w'][0]}:{t1['amax_w'][1]}"
     )

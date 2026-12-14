@@ -4,7 +4,7 @@ Five seemingly unrelated numerical failures — passive multiport $\mathbb{Q}[i]
 
 In every one of these settings, a downstream discrete verdict depends on the sign of a real scalar functional $\Phi(x)$ evaluated through a finite-precision or quantised surrogate $\widehat{\Phi}(o)$. Whenever the observable magnitude $|\widehat{\Phi}(o)|$ falls inside the certified worst-case perturbation radius $\rho_\varepsilon(o)$, the low-precision surrogate no longer determines $\operatorname{sgn}(\Phi(x))$ and silent sign flips occur. Outside that tube, no silent sign flip is algebraically possible.
 
-This study strips away domain vocabulary to state the coordinate-free sign-stability, gauge-ejection, and optimal two-tier escalation laws, and verifies them through a single zero-float abstract operator (`CertifiedSignDecision`) instantiated across all five domains in dual independent implementations (isolated Python over $\mathbb{Q}$ and standalone ISO C11 with zero floating-point types, zero `<math.h>`, and zero heap allocation).
+This study strips away domain vocabulary to state the coordinate-free sign-stability, gauge-ejection, and optimal two-tier escalation laws, and verifies them through a single zero-float abstract operator (`CertifiedSignDecision`) instantiated across all five domains in dual independent implementations (isolated Python over $\mathbb{Q}$ and standalone ISO C11 with zero floating-point types, zero `<math.h>`, and zero explicit dynamic allocation in study code).
 
 ---
 
@@ -42,7 +42,7 @@ which strictly beats always-exact evaluation whenever $\Pr(|\widehat{\Phi}(o)| \
 
 ## 2. Five-Domain Unification Results (Exact Zero-Float Suite)
 
-A single abstract decision routine — `CertifiedSignDecision.evaluate` in [python/universal_tube_oracle.py](python/universal_tube_oracle.py) and `certified_sign_decision` in [c/universal_tube_check.c](c/universal_tube_check.c) — evaluates all `1,100` cross-domain instances (`220` per domain: `50` cliff, `30` Class I gauge-ejectable, `40` interior & matched-null controls, `100` natural-distribution calibration with `5%` near-cliff rate). Every IEEE-754 binary32/binary64 rounding, FMA contraction, Dekker `TwoProd`, Knuth `TwoSum`, E2M1 block quantisation, and Bareiss determinant is emulated in exact rational integer arithmetic with zero floating-point operations.
+A single abstract decision routine — `CertifiedSignDecision.evaluate` in [python/universal_tube_oracle.py](python/universal_tube_oracle.py) and `certified_sign_decision` in [c/universal_tube_check.c](c/universal_tube_check.c) — evaluates all `1,100` cross-domain instances (`220` per domain: `50` cliff, `30` Class I gauge-ejectable, `40` interior & matched-null controls, `100` natural-distribution calibration with `5%` near-cliff rate). Every normal-range IEEE-754 binary32/binary64 rounding, FMA contraction, Dekker `TwoProd`, Knuth `TwoSum`, E2M1 block quantisation, and Bareiss determinant is emulated in exact rational integer arithmetic with zero floating-point operations.
 
 | Domain | Exact Functional $\Phi$ | Class I Gauge $G$ | Cliff Flips (`ung -> grd`) | Class I Ejected | Controls (`flip/esc/n`) | Natural Esc (`%`) | Natural Flips (`ung -> grd`) | Matched Random Null Flips | Outside-Tube Flips |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -54,10 +54,10 @@ A single abstract decision routine — `CertifiedSignDecision.evaluate` in [pyth
 | **All 5 Domains Unified** | **Single `CertifiedSignDecision`** | **Domain-specific $G$** | **`162/250 -> 0`** (`64.8% -> 0%`) | **`150/150`** (`100%`) | **`0/0/200`** | **`25/500`** (`5.00%`) | **`21 -> 0`** | **`19`** (`90.5%` survive) | **`0 / 700`** |
 
 Key exact invariants confirmed across all `1,100` instances:
-- **Zero outside-tube flips:** `0 / 700` (`100.0%` exactness outside $|\widehat{\Phi}| \le \rho_\varepsilon$).
+- **Zero outside-tube flips:** `0 / 700` (`100.0%` exactness outside $|\widehat{\Phi}| \le \rho_\varepsilon$): `135` outside-tube instances in each of D1, D3, D4, and D5, plus `160` in D2 because the `25` `D2_cliff_schur` cases lie in the well-conditioned outside-tube control tail (`0` flips).
 - **Total silent sign-flip elimination:** `298 -> 0` across the full `1,100`-instance suite (`0` envelope violations, `0` Factor-of-2 violations, `0` unsound gauge ejections).
 - **Matched-rate random escalation null:** Escalating the exact same `25 / 500` (`5.00%`) budget uniformly at random leaves `19 / 21` (`90.5%`) natural silent flips unmitigated, whereas the Wilkinson tube eliminates all `21 / 21` (`100.0%`).
-- **Bit-exact hardware FMA antisymmetry witnesses:** Across `220` D5 instances, fused `FMUL+FFMA` / `DMUL+DFMA` breaks $\det(c, d; a, b) = -\det(a, b; c, d)$ on `85 / 220` pairs — including the exact FP32 witness `(16391, 16390, 16394, 16393)` (`exact = +3`, `FMA = -1`, `swapped FMA = -4`, antisymmetry defect `-5`) and exact FP64 witness `(268435463, 268435464, 268435465, 268435466)` (`exact = -2`, `FMA = +6`, `swapped FMA = +8`, defect `+14`). Symmetrised Dekker `TwoProd` + `TwoSum` restores `0` antisymmetry violations across every tested gauge and boundary instance.
+- **Bit-exact hardware FMA antisymmetry witnesses:** Across `220` D5 instances, fused `FMUL+FFMA` / `DMUL+DFMA` breaks $\det(c, d; a, b) = -\det(a, b; c, d)$ on `85 / 220` pairs — including the exact FP32 witness `(16391, 16390, 16394, 16393)` (`exact = +3`, `FMA = -1`, `swapped FMA = -4`, antisymmetry defect `-5`) and exact FP64 witness `(268435463, 268435464, 268435465, 268435466)` (`exact = -2`, `FMA = +6`, `swapped FMA = +8`, defect `+14`). Symmetrised Dekker `TwoProd` + `TwoSum` restores `0 / 220` antisymmetry violations across every D5 instance.
 - **Factor-of-2 boundary sharpness:** At $\rho = 2^{-40}$ and $\Phi = 2\rho$, $\widehat{\Phi} = \rho$ lands strictly in the tube (`in_tube = 1`); increasing $\Phi$ by $2^{-90}$ (`1` exact ULP above $2\rho$) forces $|\widehat{\Phi}| > \rho$ (`in_tube = 0`) for every admissible perturbation.
 
 ---
@@ -85,13 +85,13 @@ Across `200` deterministic permutations of this exact multiset:
 - The division-free crest gate produces `0/200` bypasses (because every permutation has identical `(mu, amax, ss)`).
 - Under fixed scale, `166` permutations prefer transform, `9` prefer bypass, and `25` tie; always-transform incurs `224` (`1/16` units) regret and always-bypass incurs `7072`.
 - Under adaptive `amax/6` scaling, `21` prefer transform and `179` prefer bypass; always-transform incurs exact regret `22915/144` (`~159.13`), always-bypass incurs `14`, a 50/50 random null incurs `1535/18` (`~85.28`), while the **1-bit exact signed loss-difference gate** (`sign(L1 - L0)`, same `0.0625 bpw` metadata overhead) achieves **`0` regret**.
-- **Class II Complement (1-Sparse Hyperoctahedral Invariance):** Across `256/256` coordinate and diagonal sign-gauge instances $S e_k$, every transformed entry satisfies $|W_{16}(S e_k)_j| = 4$ identically, confirming that 1-sparse spikes cannot be softened by any diagonal sign gauge before FWHT and genuinely require bypass.
+- **Class II Complement (1-Sparse Hyperoctahedral Invariance):** Across `256/256` coordinate and diagonal sign-gauge trials on scaled 1-sparse spikes $4 S e_k$ (covering all `32` distinct signed spikes $\pm 4 e_k$), every unnormalised Walsh entry satisfies $|W_{16}(4 S e_k)_j| = 4$ identically (equivalently $|H_{16}(S e_k)_j| = 1/4$ under the orthonormal transform), confirming that 1-sparse spikes cannot be softened by any diagonal sign gauge before FWHT and genuinely require bypass.
 
 ### Transfer 2 — Dyadic Congruence + Fraction-Free Integer Bareiss Certified Middle Tier
 
-Rounding-free dyadic congruence $M \mapsto D M D$ ($D_{ii} = 2^{e_i}$, $e_i = -\lfloor \lfloor \log_2 |M_{ii}| \rfloor / 2 \rfloor$) preserves Sylvester inertia identically while collapsing the dynamic range of intermediate Bareiss pivots before full arbitrary-precision rational arithmetic is ever needed. Across `60` severely scale-imbalanced $3\times 3$ Schur and $4\times 4$ quantum bootstrap Hankel matrices:
+Rounding-free dyadic congruence $M \mapsto D M D$ ($D_{ii} = 2^{e_i}$, $e_i = -\lfloor \lfloor \log_2 |M_{ii}| \rfloor / 2 \rfloor$) preserves Sylvester inertia identically while collapsing the dynamic range of intermediate Bareiss pivots before full arbitrary-precision rational arithmetic is ever needed. Across `60` severely scale-imbalanced $3\times 3$ Schur and $4\times 4$ quantum bootstrap Hankel matrices (`35` unique matrices: `30` distinct $3\times 3$ Schur matrices plus `5` distinct $4\times 4$ Hankel matrices repeated `6` times each across `s0 = idx mod 5`):
 - Exact sign parity matches `60 / 60` (`raw_bareiss == eq_bareiss == exact_Q`).
-- Raw un-equilibrated integer Bareiss overflows signed `int128` on `18 / 60` matrices (peak pivot width `153` bits).
+- Raw un-equilibrated integer Bareiss overflows signed `int128` on `18 / 60` matrices (`3` unique overflowing Hankel matrices × `6`; peak pivot width `153` bits).
 - After dyadic congruence $D M D$, peak pivot width drops to `103` bits with **`0 / 60`** matrices exceeding `int128`, enabling a fast fixed-width integer middle tier between IEEE-754 hardware and arbitrary-precision escalation.
 
 ---
@@ -120,7 +120,7 @@ bash studies/wilkinson-tube-grand-unification/check.sh
 
 `check.sh` enforces seven fail-closed gates:
 1. Strict ISO C11 compilation under both `-std=c11 -O2 -Wall -Wextra -Werror -pedantic-errors` and `-fsanitize=address,undefined` (zero `-lm`).
-2. Static C11 purity check (`0` `float`/`double`, `0` `<math.h>`, `0` dynamic allocation) and Python AST purity check (`0` bare `assert`s, `0` float literals/calls, `0` float-library imports).
+2. Static C11 purity check (`0` `float`/`double`, `0` `<math.h>`, `0` explicit dynamic allocation in study code) and Python AST purity check (`0` bare `assert`s, `0` float literals/calls, `0` float-library imports).
 3. **5-way byte-identical parity** across `python3 -I -B`, `python3 -I -O -B`, `python3 -I -B -W error`, C11 `-O2`, and C11 ASan/UBSan, matching [results/unification_summary.json](results/unification_summary.json) and canonical stream digest `VERDICT_STREAM_SHA256=a8f220a4205e31dc39753fd88b28178e2396ebe850040b4b00bf301f4daea9f3`.
 4. Independent raw rational decision-stream re-verification (`--verify-stream`) in both Python and C11.
 5. **20/20 adversarial mutation kills** ([tests/test_universal_tube_mutations.py](tests/test_universal_tube_mutations.py)) verified across all three Python isolation modes and both compiled C11 binaries.

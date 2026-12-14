@@ -5,7 +5,7 @@
  *   1. A SINGLE shared abstract operator `certified_sign_decision` across 5 domains:
  *        D1 (qi_coupler), D2 (ac_schur_orbit), D3 (quant_logit_margin),
  *        D4 (quantum_hankel), D5 (fma_det2x2)
- *   2. Exact zero-float IEEE-754 binary32/binary64 round-to-nearest-even & FMA emulation
+ *   2. Exact zero-float normal-range IEEE-754 binary32/binary64 round-to-nearest-even & FMA emulation
  *   3. Exact Factor-of-2 boundary sharpness witness, Group-Action Class I/II dichotomy,
  *      and matched-rate random escalation null control
  *   4. Cross-Pillar Transfer 1 (permutation-invariant NVFP4 gate impossibility,
@@ -13,7 +13,7 @@
  *   5. Cross-Pillar Transfer 2 (dyadic congruence D*M*D + fraction-free integer Bareiss)
  *   6. Standalone FIPS 180-4 SHA-256 verdict stream digest & `--verify-stream` mode
  *
- * Strictly zero floating-point types/operations, zero <math.h>, zero dynamic allocation.
+ * Strictly zero floating-point types/operations, zero <math.h>, zero explicit dynamic allocation in study code.
  */
 
 #include <inttypes.h>
@@ -791,7 +791,7 @@ static bool br_parse(const char *s, size_t len, BigRat *out) {
 }
 
 /* =========================================================================
- * Exact Integer-Emulated IEEE-754 Round-to-Nearest-Even (binary32 & binary64)
+ * Exact Integer-Emulated Normal-Range IEEE-754 Round-to-Nearest-Even (binary32 & binary64)
  * ========================================================================= */
 
 static void rn_ieee_rat(const BigRat *val, int p_bits, BigRat *out) {
@@ -1980,14 +1980,15 @@ static void d5_eval_det2(int64_t a, int64_t b, int64_t c, int64_t d, int p_bits,
     br_mul(&coeff_bc, &abs_bc, &t2);
     br_add(&t1, &t2, &rho);
 
+    BigRat phi_dek, phi_dek_swap, dasym;
+    dekker_det2x2(&fa, &fb, &fc, &fd, p_bits, &phi_dek);
+    dekker_det2x2(&fc, &fd, &fa, &fb, p_bits, &phi_dek_swap);
+    br_add(&phi_dek, &phi_dek_swap, &dasym);
+    if (dasym.num.sign != 0) st->dekker_viol++;
+
     BigRat phi_ap_ej, rho_ej;
     br_zero(&phi_ap_ej); br_zero(&rho_ej);
     if (try_dekker) {
-        BigRat phi_dek, phi_dek_swap, dasym;
-        dekker_det2x2(&fa, &fb, &fc, &fd, p_bits, &phi_dek);
-        dekker_det2x2(&fc, &fd, &fa, &fb, p_bits, &phi_dek_swap);
-        br_add(&phi_dek, &phi_dek_swap, &dasym);
-        if (dasym.num.sign != 0) st->dekker_viol++;
         phi_ap_ej = phi_dek;
 
         BigRat sum_m, c4, e1, abs_dek, e2;
@@ -2146,7 +2147,7 @@ static void sort16(int64_t a[16]) {
 typedef struct {
     int multiset_ok;
     int64_t fx0, fx1, fy0, fy1, fw0, fw1;
-    BigRat ax0, ax1, az0, az1, aw0, aw1;
+    BigRat ax0, ax1, ay0, ay1, az0, az1, aw0, aw1;
     int n_perms, crest_byp;
     int f_opt_t, f_opt_b, f_opt_tie;
     int a_opt_t, a_opt_b, a_opt_tie;
@@ -2181,6 +2182,7 @@ static void run_transfer1(Transfer1Stats *st) {
     t1_fixed_pair(y, &st->fy0, &st->fy1);
     t1_fixed_pair(w, &st->fw0, &st->fw1);
     t1_amax_pair(x, &st->ax0, &st->ax1);
+    t1_amax_pair(y, &st->ay0, &st->ay1);
     t1_amax_pair(z, &st->az0, &st->az1);
     t1_amax_pair(w, &st->aw0, &st->aw1);
 
@@ -2670,9 +2672,10 @@ int main(int argc, char **argv) {
         return 1;
     }
 
-    char ax0[64], ax1[64], az0[64], az1[64], aw0[64], aw1[64];
+    char ax0[64], ax1[64], ay0[64], ay1[64], az0[64], az1[64], aw0[64], aw1[64];
     char art[128], arb[128], arr[128], arl[128];
     br_to_str(&t1.ax0, ax0, sizeof(ax0)); br_to_str(&t1.ax1, ax1, sizeof(ax1));
+    br_to_str(&t1.ay0, ay0, sizeof(ay0)); br_to_str(&t1.ay1, ay1, sizeof(ay1));
     br_to_str(&t1.az0, az0, sizeof(az0)); br_to_str(&t1.az1, az1, sizeof(az1));
     br_to_str(&t1.aw0, aw0, sizeof(aw0)); br_to_str(&t1.aw1, aw1, sizeof(aw1));
     br_to_str(&t1.a_reg_t, art, sizeof(art));
@@ -2705,9 +2708,9 @@ int main(int argc, char **argv) {
            f2_bnd.in_tube, f2_abv.in_tube,
            (f2_bnd.envelope_sound && f2_abv.envelope_sound) ? 1 : 0);
     printf("TRANSFER1 multiset=%d fx=%" PRId64 ":%" PRId64 " fy=%" PRId64 ":%" PRId64
-           " fw=%" PRId64 ":%" PRId64 " ax=%s:%s az=%s:%s aw=%s:%s\n",
+           " fw=%" PRId64 ":%" PRId64 " ax=%s:%s ay=%s:%s az=%s:%s aw=%s:%s\n",
            t1.multiset_ok, t1.fx0, t1.fx1, t1.fy0, t1.fy1, t1.fw0, t1.fw1,
-           ax0, ax1, az0, az1, aw0, aw1);
+           ax0, ax1, ay0, ay1, az0, az1, aw0, aw1);
     printf("TRANSFER1_PERMS n=%d crest_byp=%d f_opt=%d/%d/%d a_opt=%d/%d/%d "
            "f_reg=%" PRId64 ",%" PRId64 ",%" PRId64 " a_reg=%s,%s,%s,%s sparse=%d/%d\n",
            t1.n_perms, t1.crest_byp,

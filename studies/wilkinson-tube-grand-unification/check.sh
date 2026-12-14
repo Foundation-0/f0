@@ -15,7 +15,7 @@ gcc -std=c11 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer \
     -Wall -Wextra -Werror -pedantic-errors \
     -o "$TMP_WORK/tube_san" "$STUDY_DIR/c/universal_tube_check.c"
 
-echo "[2/7] Auditing C11 source for zero floats, zero <math.h>, and zero heap allocation..."
+echo "[2/7] Auditing C11 source for zero floats, zero <math.h>, and zero explicit dynamic allocation..."
 python3 -I -B - "$STUDY_DIR/c/universal_tube_check.c" << 'PY'
 import re, sys
 with open(sys.argv[1], "r", encoding="utf-8") as fh:
@@ -37,7 +37,7 @@ for pat, label in banned:
 if errs:
     sys.stderr.write("\n".join(errs) + "\n")
     sys.exit(1)
-print("C11_PURITY: PASS (0 floats, 0 math.h, 0 dynamic allocation)")
+print("C11_PURITY: PASS (0 floats, 0 math.h, 0 explicit dynamic allocation)")
 PY
 
 echo "[3/7] Running 5-way byte-identical parity (3 Python modes + C11 -O2 + C11 ASan/UBSan)..."
