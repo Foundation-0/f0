@@ -1,11 +1,11 @@
 {
   "meta": {
-    "updated_utc": "2026-12-14T14:55:00Z",
+    "updated_utc": "2026-12-14T17:42:00Z",
     "tracker_issue_url": "https://github.com/Foundation-0/f0/issues/82",
     "ground0_archive_url": "https://github.com/Foundation-0/ground0/issues/13",
-    "total_breakthroughs": 122,
-    "total_lean_theorems": 8657,
-    "total_repos": 34,
+    "total_breakthroughs": 133,
+    "total_lean_theorems": 8865,
+    "total_repos": 36,
     "orgs": [
       "Foundation-0",
       "Moissanite-Labs",
@@ -238,8 +238,8 @@
       "pr_or_url": "https://github.com/Moissanite-Labs/transverse-interp/pull/14",
       "status": "Open PR",
       "domain": "Efficient Computing",
-      "summary": "Reproducible 26-page manuscript package (10/10 CI checks passing, PDF artifact 16706834464, 0.0 pt maximum overfull hbox across 9 tabularx tables, 71/71 BibTeX citations, zero undefined references) unifying five live GPU model studies (3B to 35B dense and sparse MoE) with 744 zero-axiom Pure-Init Lean 4.36.0 theorems and 468 killed mutants already tallied across companion repositories. Establishes a single algebraic resolvent framework linking orthogonal subspace projection, Tikhonov-Schur weighting, blockwise online Hadamard rotations, and hysteretic Schmitt control while explicitly bounding every falsified arm, deferred white-box adversarial probe, and surrogate-oracle dissociation.",
-      "key_invariant": "26-page CI-built PDF (0.0 pt overfull, 71/71 citations, 0 .blg warnings) unifying 5 live architectures and 744 companion zero-axiom Lean theorems with 3-mode SHA-256 parity",
+      "summary": "Compiles a 32-page reproducible PDF manuscript (0.0 pt overfull, 82/82 citations resolved, zero BibTeX warnings) unifying sleep-consolidation resolvents, unihemispheric spectral adapters, macroscopic Wilkinson-tube decoding escalation, Blackwell sm_120a native NVFP4/dual-projection GEMV rooflines, 24-byte causal budget control, and sparse-MoE rank-deficiency boundaries across live architectures and companion core-only Lean 4 theorems, verified by 3-mode Python parity and 10/10 CI checks.",
+      "key_invariant": "32-page CI-built PDF (0.0 pt overfull, 82/82 citations) unifying sleep resolvents, live Lean 4 TubeGuard, sm_120a 2.84x GEMV, HoneX24, and sparse-MoE boundaries",
       "why_it_matters": "Consolidates the full theoretical, formal, and live-GPU evidence chain into one deterministic, self-verifying preprint artifact ready for open dissemination without hiding negative controls or falsified arms.",
       "verification": {
         "lean_theorems": 0,
@@ -3264,6 +3264,308 @@
         "popper",
         "quantisation",
         "css-codes"
+      ]
+    },
+    {
+      "id": "incentre-lattices-qsqrt7-18-square-packing-krzyz",
+      "date": "2026-12-14",
+      "title": "Exact Q(sqrt(7)) Verification of 18-Square Packing, Krzyz Weighted Abel Bound, and Strict-Stabbing Transfer",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/incentre-lattices",
+      "pr_or_url": "https://github.com/Foundation-0/incentre-lattices/pull/123",
+      "status": "Open PR",
+      "domain": "Mathematics",
+      "summary": "Independently verifies both 6-tilt and 8-tilt optimal packings of 18 unit squares at side length s(18) = (7 + sqrt(7))/2 in exact Q(sqrt(7)) arithmetic across Python, ISO C11, and 27 empty-axiom Lean 4.36.0 core theorems. Shows the 21-mark rack is a strict stabbing set (48 of 210 pairs at distance below 1), verifies all 1,330 configurations collapsing to 187 D4 orbits and all 6 surviving branches, and reproduces the exact Krzyz weighted Abel integral margin (minimum residual 7,859,829,047,010 at index 41,677) with zero floats. Transfers the strict-stabbing rack to s(2) = s(3) = 2, s(5) = 2 + 1/sqrt(2), and s(10) = 3 + 1/sqrt(2), showing binary64 zero-tolerance falsely rejects all 5 quadratic-field packings while 1e-12 tolerance falsely accepts a 5e-13-contracted invalid packing, with 5-way parity and 20/20 killed mutants.",
+      "key_invariant": "27 empty-axiom Lean 4 theorems + 5-way exact Q(sqrt(7)) verification of s(18) = (7+sqrt(7))/2, Krzyz Abel residual 7,859,829,047,010, and quadratic-field binary64 failure",
+      "why_it_matters": "Provides zero-shared-code exact algebraic confirmation of optimal unit-square packings and exposes floating-point false rejections and false accepts in geometric packing proofs.",
+      "verification": {
+        "lean_theorems": 27,
+        "lean_pure_init": true,
+        "c11_throughput": "5-way Python/C11 exact Q(sqrt(7)) parity (<37 MiB RAM)",
+        "mutants_killed": "20/20",
+        "oracle_type": "Pure-Init Lean 4.36.0 + zero-float Q(sqrt(7))/C11 oracle"
+      },
+      "tags": [
+        "square-packing",
+        "quadratic-fields",
+        "lean4",
+        "krzyz",
+        "exact-geometry"
+      ]
+    },
+    {
+      "id": "silikernels-sm120-joint1b-46-and-dekker-det2x2",
+      "date": "2026-12-14",
+      "title": "Blackwell sm_120a Joint 1-Bit Gated MC-FWHT x 4/6 NVFP4 and Equivariant Two-Tier Dekker 2x2 Determinant",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/silikernels",
+      "pr_or_url": "https://github.com/Moissanite-Labs/silikernels/pull/34",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Profiles two Blackwell sm_120a kernel families on live RTX PRO 4500 silicon (CUDA 13.2, zero register spills, board-level NVML caveat noted). First, the fused 1-bit gated mean-centred FWHT x adaptive 4/6 NVFP4 kernel (5.5625 bits/weight) wins or ties all 9 of 9 activation regimes across 65,536 blocks — cutting mixed-regime error 62.32% and canonical Walsh-trap error 8.27x — at 610.98 GB/s, 90.64% DRAM speed-of-light, and 5.195 microjoules/token with 0 of 65,536 format mismatches. Second, two-tier equivariant Dekker 2x2 determinant kernels achieve 0 of 1,000,000 sign flips and 0 of 1,000,000 antisymmetry violations in both FP32 (+0.01% latency, 750.49 GB/s) and FP64 (+0.02%, 750.82 GB/s), versus 9.17%/9.15% antisymmetry breaks in Kahan FMA and 67.15%/62.90% in default FMA, with 24/24 killed mutants.",
+      "key_invariant": "Blackwell sm_120a Joint 1-bit x 4/6 wins 9/9 regimes (90.64% SOL, 0/0 spills) and equivariant Dekker achieves 0/1M flips & antisymmetry breaks at +0.01%/+0.02% overhead",
+      "why_it_matters": "Proves combined gated Hadamard + 4/6 micro-block quantisation stays bandwidth-bound on Blackwell silicon and shows exact antisymmetric 2x2 determinants cost essentially zero throughput.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "610.98 GB/s Joint1b x 4/6; 750.82 GB/s Dekker f64",
+        "mutants_killed": "24/24",
+        "oracle_type": "Live Blackwell sm_120a CUDA/ncu + __int128/Python oracle"
+      },
+      "tags": [
+        "blackwell",
+        "nvfp4",
+        "fouroversix",
+        "dekker",
+        "antisymmetry",
+        "cuda"
+      ]
+    },
+    {
+      "id": "siliquant-tubeguard-e2e-lean4-and-sleep-margin",
+      "date": "2026-12-14",
+      "title": "Live End-to-End Lean 4 TubeGuard Decoding Recovery and Direct Sleep-Consolidation Margin Shift Test",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/siliquant",
+      "pr_or_url": "https://github.com/Moissanite-Labs/siliquant/pull/184",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Evaluates strictly causal output-margin escalation end to end on 80 held-out Lean 4.36.0 proof tasks (live kernel verification, zero BF16 peeking, zero future leakage, board-level NVML caveat noted). Quantised decoding drops Pass@1 from 26/80 (BF16) to 3/80; escalating 9.74% of tokens via causal logit-margin gating recovers 14 of 23 lost proofs to 17/80 (60.87% recovery, 35.01% flip precision = 20.2x random, Holm p = 0.00919 vs quantised and p = 0.04139 vs 10% random), while escalating 4.87% reaches 14/80 — matching 10% entropy escalation at half the budget. Direct testing of unihemispheric sleep-consolidation adapters confirms positive normalised-margin widening (+0.000030, Wilcoxon p = 0.01736 theorem-level, p = 1.35e-6 token-level), concentrated on hard unsolved theorems (p = 0.000529) versus already-mastered tasks (p = 0.827), with 12/12 killed mutants.",
+      "key_invariant": "Causal logit-margin escalation recovers 60.87% of quantisation-lost Lean 4 proofs (3 -> 17/80 at 9.74% escalation, 20.2x precision) and sleep adapters widen hard-task margins (p = 0.000529)",
+      "why_it_matters": "Validates discriminant-tube escalation on real multi-step formal proof generation rather than next-token proxies and directly links spectral consolidation to margin widening.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "Live A100 Lean 4.36.0 kernel replay + exact Fraction check",
+        "mutants_killed": "12/12",
+        "oracle_type": "Live A100 Lean 4.36.0 replay + exact rational verifier"
+      },
+      "tags": [
+        "tubeguard",
+        "lean4",
+        "decoding",
+        "sleep-consolidation",
+        "quantisation"
+      ]
+    },
+    {
+      "id": "aska-works-cad-truss-equivariant-dekker-guard",
+      "date": "2026-12-14",
+      "title": "FMA-Equivariant Three-Tier Dekker C11 Guard for CAD Geometry and Truss Buckling Stability",
+      "org": "aska-physical",
+      "repo": "aska-physical/works",
+      "pr_or_url": "https://github.com/aska-physical/works/pull/42",
+      "status": "Open PR",
+      "domain": "Materials & Physical",
+      "summary": "Ships a zero-heap three-tier ISO C11 guard combining fail-closed bounding-box filtering, canonical-order FMA-equivariant Dekker double-double arithmetic, and stack-allocated exact integer Bareiss congruence across 4,000 geometric and structural buckling instances. Eliminates every silent sign flip, permutation asymmetry, and downstream defect (0 of 4,000 errors, 0% control escalation): raw FMA fails 204 of 1,200 2D orientations with 332 asymmetries (Holm p = 1.26e-99), 93 of 1,200 3D STL/CNC gouge checks (5 false negatives), and 66 of 800 tangent-stiffness truss buckling matrices including 28 silent false-safe verdicts (Holm p = 4.07e-20). Adds only +1.48% FMA latency on 100,000 indexed 3D CAD triangles, backed by 5-way Python/C11 parity, 15/15 killed C11 mutants, and 35 core-only Lean 4.36.0 theorems.",
+      "key_invariant": "0/4,000 CAD orientation and truss-buckling sign errors across strict and FMA builds (+1.48% 3D latency, curing 28 silent false-safe collapses) with 35 core-only Lean 4 theorems",
+      "why_it_matters": "Brings FMA-safe exact geometric and structural stability certification to physical engineering pipelines at ~1.5% 3D overhead without dynamic memory allocation.",
+      "verification": {
+        "lean_theorems": 35,
+        "lean_pure_init": true,
+        "c11_throughput": "4.798 ns 3D (+1.48% FMA) / 2.636 ns 2D on 100k CAD",
+        "mutants_killed": "15/15",
+        "oracle_type": "Pure-Init Lean 4.36.0 + 5-way zero-float C11/Python oracle"
+      },
+      "tags": [
+        "cad",
+        "truss-buckling",
+        "dekker",
+        "fma",
+        "lean4",
+        "c11"
+      ]
+    },
+    {
+      "id": "ground0-lattice-kissing-10d-harmonic-lp-lean",
+      "date": "2026-12-14",
+      "title": "Core-Only Lean 4.36.0 Formalisation of 10D Lattice Kissing Bound 336 and d = 3..24 Farkas Wall Atlas",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/ground0",
+      "pr_or_url": "https://github.com/Foundation-0/ground0/pull/51",
+      "status": "Open PR",
+      "domain": "Mathematics",
+      "summary": "Provides a zero-shared-code exact rational and core-only Lean 4.36.0 formalisation (33 theorems, zero Classical.choice, verified by leanchecker --fresh) of the 10-dimensional lattice kissing bound kappa*(B^10) = 336 via the degree-4 L/2L harmonic linear-programming dual P(t) = (56 t^4 - 24 t^2 + 1)/33, G_6(4) = 239/13,750, and exact integer inequality 547,800 < 551,397 < 555,275 forcing s <= 166 (2s <= 332 < 336), alongside determinant 786,432 = 3 * 2^18 for the extremal lattice and Lemma 6.10 sum 648/11. Maps the cross-dimension frontier d = 3..24 in exact rational arithmetic, pinpointing the degree-4 Farkas wall at d >= 10, the degree-6 even antipodal Farkas wall at d >= 18 via d^2 - 18d + 8, and L/2L coset occupancy decay from 8/17 (d = 8) to 24/4,097 (d = 24), with 16/16 killed mutants.",
+      "key_invariant": "33 core-only Lean 4 theorems (0 Classical.choice) certifying 10D lattice kissing <= 336 plus exact-Q d=3..24 Farkas walls at d>=10 (deg 4) and d>=18 (deg 6)",
+      "why_it_matters": "Machine-checks the finite rational backbone of the 10D lattice kissing proof inside Lean's core kernel and maps exactly where low-degree lattice LP relaxations stall across higher dimensions.",
+      "verification": {
+        "lean_theorems": 33,
+        "lean_pure_init": true,
+        "c11_throughput": null,
+        "mutants_killed": "16/16",
+        "oracle_type": "Pure-Init Lean 4.36.0 (leanchecker --fresh) + Fraction oracle"
+      },
+      "tags": [
+        "kissing-number",
+        "lattice-lp",
+        "farkas",
+        "lean4",
+        "exact-arithmetic"
+      ]
+    },
+    {
+      "id": "math0-qldpc-integral-torsion-falsification-and-margin-bridge",
+      "date": "2026-12-14",
+      "title": "Exact Integral Homology Torsion Falsification on 2BGA qLDPC Ensembles and Margin-Screening Rational Bridge",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/math0",
+      "pr_or_url": "https://github.com/Foundation-0/math0/pull/110",
+      "status": "Open PR",
+      "domain": "Mathematics",
+      "summary": "Audits integral Smith normal form torsion across 33 certified two-block group-algebra qLDPC codes, 3 dihedral witnesses, 165 degree-matched girth-6 nulls, and the 231x210 lifted pairing complex (206 units, torsion [23, 23], free rank 2) using independent modular and rational-RREF oracles. Shows that while raw 2-torsion correlates with frontier codes (Holm p = 3.62e-4), controlling for F2 code dimension cleanly falsifies 2-torsion as a matched-null pre-filter (Holm p = 1 on both weight-6 k >= 8 and weight-8 ensembles via the Augmentation-Torsion theorem forcing 4 | s_max when rational homology vanishes), and establishes abelian Tor(H_0) = Tor(H_1) versus non-abelian separation witnesses. Pairs this with exact rational witnesses linking fixed-code safe screening and two-limb margin retention to discriminant-tube clearance, with 20/20 killed mutants.",
+      "key_invariant": "Matched-null integral SNF audit falsifies 2-torsion as a 2BGA qLDPC pre-filter once k is controlled (Holm p = 1) alongside exact rational screening-margin witnesses",
+      "why_it_matters": "Prevents wasted search compute on confounded homology heuristics by separating real algebraic structure from dimension-confounded correlations using exact arithmetic.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "Zero-shared-code F_p / Z/p^eZ / Q-RREF exact verifier",
+        "mutants_killed": "20/20",
+        "oracle_type": "Exact integral SNF / modular / Fraction oracle + 3-mode parity"
+      },
+      "tags": [
+        "qldpc",
+        "homology-torsion",
+        "falsification",
+        "exact-arithmetic",
+        "wilkinson-tube"
+      ]
+    },
+    {
+      "id": "hone-24-byte-zero-float-causal-budget-controller",
+      "date": "2026-12-14",
+      "title": "HoneX24: 24-Byte Zero-Float O(1) Causal Escalation Budget Controller With 40 Core-Only Lean Theorems",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/hone",
+      "pr_or_url": "https://github.com/Moissanite-Labs/hone/pull/22",
+      "status": "Open PR",
+      "domain": "Systems & Control",
+      "summary": "Replaces 8,192-byte rolling quantile windows in causal token escalation with a 24-byte (3 x int64 fixed-point Q32.32, zero float, zero heap, O(1)) Robbins-Monro plus asymmetric debt-feedback anti-windup controller. Runs at 6.39-6.79 nanoseconds/token (147-157M tokens/s) — 341.33x smaller and 24.9-25.2x faster than a sorted 2,048-token window (988-1,005x faster than quickselect). Across 2,059,970 token evaluations spanning 6 regimes and 5 seeds, beats 2,048-window tracking error on 6 of 6 regimes at 10% target (0.02-0.66 pp error vs 20.66-47.61% static), leads bursty phase-shift regimes (+2.23 pp recall / +1.83 pp precision), and discloses exact step-jump lag and heavy-tail trade-offs. Verified by 5-way C11/Python parity, 22/22 killed mutants, and 40 core-only Lean 4.36.0 theorems proving exact adversarial budget ceilings.",
+      "key_invariant": "24-byte zero-float O(1) controller (341.33x smaller, 25x faster at 6.39-6.79 ns/tok) beats W=2048 tracking across 6/6 regimes with 40 core-only Lean 4 ceiling certificates",
+      "why_it_matters": "Eliminates per-request window buffers and sorting latency from causal decoding escalation while formally bounding worst-case adversarial budget overshoot.",
+      "verification": {
+        "lean_theorems": 40,
+        "lean_pure_init": true,
+        "c11_throughput": "6.39-6.79 ns/tok (147-157M tok/s; 25x vs sorted W=2048)",
+        "mutants_killed": "22/22",
+        "oracle_type": "Pure-Init Lean 4.36.0 + 5-way zero-float C11/Python parity"
+      },
+      "tags": [
+        "causal-control",
+        "fixed-point",
+        "lean4",
+        "c11",
+        "tubeguard"
+      ]
+    },
+    {
+      "id": "historia-dead-branch-cliff-suite-1021-1427",
+      "date": "2026-12-14",
+      "title": "Exact Four-Family Historical Numerical Cliff Suite (1021-1427 CE) With 29 Core-Only Lean Theorems",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/hist0ria",
+      "pr_or_url": "https://github.com/Foundation-0/hist0ria/pull/9",
+      "status": "Open PR",
+      "domain": "Historical Science & Method",
+      "summary": "Constructs a zero-dependency exact integer Python and 1,024-bit stack-only ISO C11 benchmark paired with 29 core-only Lean 4.36.0 theorems across 4,000 near-cliff instances and 1,000 controls rooted in four classical mathematical treatises (1021-1427 CE), keeping historical analysis strictly separated from modern numerical evaluation. Achieves 0 of 4,000 exact failures (and 0 of 1,000 control failures) against heavy binary64 breakdown: al-Tusi cubic discriminant (Cardano 427/1,000, 3x3 QR 486/1,000), Ibn al-Haytham caustic quartic (4x4 QR 436/1,000, invariants 374/1,000), al-Kashi base-60 cubic contraction for sin(1 deg) to 60^-12 (binary64 iteration 553/1,000, libm trig 607/1,000), and al-Biruni nonagon/small-angle chords (naive half-angle 732/1,000 with 70 exact zero collapses vs 0/1,000 rationalised control), with 5-way parity and 22/22 killed mutants.",
+      "key_invariant": "0/4,000 exact failures across four 1021-1427 classical numerical families vs 374-732/1,000 binary64 failures, backed by 5-way 1,024-bit C11/Python parity and 29 Lean 4 theorems",
+      "why_it_matters": "Demonstrates with exact machine-checked proofs and 1,024-bit C11 arithmetic that classical rationalised and discriminant-gated constructions remain immune to modern floating-point cancellation cliffs.",
+      "verification": {
+        "lean_theorems": 29,
+        "lean_pure_init": true,
+        "c11_throughput": "1,024-bit stack C11 + Python 5-way parity (5,000 cases)",
+        "mutants_killed": "22/22",
+        "oracle_type": "Pure-Init Lean 4.36.0 + 1,024-bit C11/Python exact oracle"
+      },
+      "tags": [
+        "history-of-mathematics",
+        "binary64-cliffs",
+        "lean4",
+        "c11",
+        "exact-arithmetic"
+      ]
+    },
+    {
+      "id": "siliquant-qwen4-35b-joint1b46-moe-boundary",
+      "date": "2026-12-14",
+      "title": "Six-Arm 35B Hybrid MoE Validation of Joint 1-Bit x 4/6 + TubeGuard and Sparse-MoE Rank-Deficiency Law",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/siliquant",
+      "pr_or_url": "https://github.com/Moissanite-Labs/siliquant/pull/185",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Executes a live H200 six-arm ablation across 32.21B quantised expert weights in Qwen4-35B-A3B (40 layers, 256 experts/layer, 32,768 WikiText-2 tokens + 128 held-out prompts over 64-token greedy rollouts, board-level NVML caveat noted). Joint 1-bit gated MC-FWHT x adaptive 4/6 (5.5625 bits/weight) leads SQNR (22.263 dB), perplexity (9.3132), top-1 accuracy (88.75%), and router flips on all 39/39 non-zero layers (47.50% vs 51.05% plain NVFP4); paired margin escalation hits AUROC 0.9423 and lifts 64-token match 4.69% -> 40.62% (+34.22 pp vs random Holm p = 2.35e-11; +18.75 pp vs entropy p = 1.82e-4). Simultaneously establishes an honest sparse-MoE boundary: 71.59% (7,331/10,240) of routed experts are rank-deficient, so spectral adapters degrade top-1 and OOD match (-21.88 pp) and fail a Haar null, with 24/24 killed mutants.",
+      "key_invariant": "Joint 1-bit x 4/6 wins 39/39 35B-MoE router layers (22.263 dB SQNR, AUROC 0.9423, +34.22 pp 64-tok match) while 71.59% expert rank-deficiency falsifies MoE spectral adapters",
+      "why_it_matters": "Validates the production quantisation-plus-escalation stack on a 35B sparse MoE while rigorously delineating where dense-model spectral consolidation breaks down under sparse routing.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "Live H200 35B MoE 6-arm + exact Fraction/Holm replay",
+        "mutants_killed": "24/24",
+        "oracle_type": "Live H200 benchmark + exact rational/statistical verifier"
+      },
+      "tags": [
+        "moe",
+        "nvfp4",
+        "fouroversix",
+        "tubeguard",
+        "falsification",
+        "quantisation"
+      ]
+    },
+    {
+      "id": "math0-qldpc-bposd-5m-benchmark-and-llr-cliff",
+      "date": "2026-12-14",
+      "title": "5.22M-Shot Exact C11 qLDPC BP+OSD Benchmark Beyond Gross and Q6/Q4 LLR Wilkinson-Tube Cliff",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/math0",
+      "pr_or_url": "https://github.com/Foundation-0/math0/pull/111",
+      "status": "Open PR",
+      "domain": "Mathematics",
+      "summary": "Benchmarks 7 verified girth-6 quantum LDPC codes under strict ISO C11 normalised min-sum BP+OSD across 3,220,000 code-capacity dual-channel shots plus 2,000,000 paired five-arithmetic LLR shots (ideal syndromes, code-capacity scope explicit). Weight-6 d = 18 codes cut independent-XZ logical error 42.1x (BB [[288,12,18]]) and 33.7x (non-abelian [[252,10,18]], 36 fewer qubits, ~20% faster) at p = 0.04 versus Gross [[144,12,12]] (Holm p <= 9.86e-85), and 40.6x/20.3x under depolarising noise at p = 0.06, while documenting a weight-8 BP crossover at p >= 0.05. Exposes a sharp fixed-point LLR cliff: FP32/FP16 show zero net error loss, Q6 triggers cliff onset on low-noise d = 18 (Holm p = 1.68e-4), and Q4 degrades 13/20 settings (+17.0%/+19.9%), cured to 0 discordances by guarded OSD, with 24 core-only Lean 4.36.0 theorems and 24/24 killed mutants.",
+      "key_invariant": "Weight-6 d=18 qLDPC codes beat Gross 42.1x/40.6x over 5.22M shots while Q6/Q4 LLR quantisation triggers a sharp decoder cliff cured to 0 discordances (+24 Lean theorems)",
+      "why_it_matters": "Connects exact-certified quantum LDPC code construction directly to decoder threshold performance and identifies the exact fixed-point bit-width boundary for hardware qLDPC decoders.",
+      "verification": {
+        "lean_theorems": 24,
+        "lean_pure_init": true,
+        "c11_throughput": "5.22M-shot strict C11 BP+OSD + 5-way exact parity",
+        "mutants_killed": "24/24",
+        "oracle_type": "Pure-Init Lean 4.36.0 + strict ISO C11/Python exact oracle"
+      },
+      "tags": [
+        "qldpc",
+        "bposd",
+        "wilkinson-tube",
+        "fixed-point",
+        "lean4",
+        "c11"
+      ]
+    },
+    {
+      "id": "silikernels-sm120-dual-projection-joint1b46-gemv",
+      "date": "2026-12-14",
+      "title": "Blackwell sm_120a Zero-Inner-Loop-FWHT Dual-Projection Joint 1-Bit x 4/6 Decode GEMV (2.84x vs BF16)",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/silikernels",
+      "pr_or_url": "https://github.com/Moissanite-Labs/silikernels/pull/35",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Uses the exact adjoint identity (mu*1 + H_16*z)^T x = mu*(1^T x) + z^T (H_16 x) to hoist all FWHT butterflies out of the weight inner loop onto a 3-microsecond input pre-transform, profiled live on Blackwell sm_120a (RTX PRO 4500, CUDA 13.2, 0/0 spills across 22 kernels, board-level NVML caveat noted). At batch size 1 across five LLM shapes (4096x4096 to 151936x4096 LM-head), dual-projection Joint 1-bit x 4/6 GEMV runs 2.42x-2.8418x faster at 0.3525x-0.4868x energy/token versus cuBLAS BF16 (762.85 GB/s = 95.42% DRAM SOL on LM-head). Fusing top-2 margin into the LM-head epilogue adds +2.389% latency (2.7755x vs BF16, 0.3609x energy), closing hybrid TubeGuard-9.74% decode at 2.2303x speed and 0.4642x energy while documenting the B <= 2 SIMT vs B >= 4 MMA crossover, backed by 20 core-only Lean 4.36.0 theorems and 18/18 killed mutants.",
+      "key_invariant": "Zero-inner-loop-FWHT sm_120a GEMV hits 2.8418x speed / 0.3525x J/tok vs cuBLAS BF16 (95.42% SOL, 0/0 spills), closing hybrid TubeGuard-9.74% at 2.2303x (+20 Lean theorems)",
+      "why_it_matters": "Proves combined gated Hadamard + 4/6 micro-block quantisation and fused margin escalation translate directly into real end-to-end single-stream decode speedups and energy savings on Blackwell hardware.",
+      "verification": {
+        "lean_theorems": 20,
+        "lean_pure_init": true,
+        "c11_throughput": "762.85 GB/s (95.42% sm_120a SOL; 2.8418x vs BF16)",
+        "mutants_killed": "18/18",
+        "oracle_type": "Live Blackwell sm_120a CUDA/ncu + Pure-Init Lean 4.36.0"
+      },
+      "tags": [
+        "blackwell",
+        "gemv",
+        "nvfp4",
+        "fouroversix",
+        "tubeguard",
+        "lean4"
       ]
     }
   ]
