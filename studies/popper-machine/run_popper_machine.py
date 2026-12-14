@@ -104,7 +104,7 @@ def _lean_domain_binders(domain: str) -> str:
         "nat_ge_2": "(n : Nat) (hn : 2 ≤ n)",
         "nat_pair_coprime": "(a b : Nat) (h1 : 1 ≤ a) (hab : a < b) (hcop : Nat.Coprime a b)",
         "sidon_set": "(A : List Nat) (hsidon : IsSidonSet A)",
-        "f2_linear_code": "(C : F2LinearCode) (hvalid : C.k ≥ 1 ∧ C.k < C.n)",
+        "f2_linear_code": "(C : F2LinearCode) (hvalid : C.k ≥ 1 ∧ C.k ≤ C.n)",
         "f2_css_code": "(Q : F2CssCode) (hcomm : CommutesCSS Q.hx Q.hz ∧ Q.k ≥ 1)",
     }
     return binders.get(domain, "(x : DomainObj)")

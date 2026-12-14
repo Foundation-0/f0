@@ -44,10 +44,10 @@ echo "== [4/6] Direct C11 -O2 -Wall -Wextra -Werror + ASan/UBSan witness replay 
 TMP_BUILD="$(mktemp -d)"
 trap 'rm -rf "$TMP_BUILD"' EXIT
 
-gcc -std=c11 -O2 -Wall -Wextra -Werror -o "${TMP_BUILD}/popper_o2" src/popper_falsifier.c -lm
+gcc -std=c11 -O2 -Wall -Wextra -Werror -o "${TMP_BUILD}/popper_o2" src/popper_falsifier.c
 "${TMP_BUILD}/popper_o2" --verify-witnesses results/falsification_witnesses.jsonl
 
-gcc -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -o "${TMP_BUILD}/popper_asan" src/popper_falsifier.c -lm
+gcc -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -o "${TMP_BUILD}/popper_asan" src/popper_falsifier.c
 "${TMP_BUILD}/popper_asan" --verify-witnesses results/falsification_witnesses.jsonl
 
 echo "== [5/6] Corpus reproducibility check (in isolated tempdir) =="

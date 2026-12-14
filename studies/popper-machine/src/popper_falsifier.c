@@ -1155,33 +1155,48 @@ static int build_env_kuramoto(Rat w12, Rat w23, Rat w31, int req_pos, Env *env) 
     return 1;
 }
 
-static Rat q4_rel_mse_c(const i128 *v, int n, i128 l2sq, i128 linf) {
+static int q4_rel_mse_c(const i128 *v, int n, i128 l2sq, i128 linf, Rat *out) {
+    if (l2sq <= 0 || linf <= 0) return 0;
     i128 err_num = 0;
+    i128 two_linf = 0;
+    if (!i128_mul_chk(2, linf, &two_linf)) return 0;
+    const i128 i128_min = (-(i128)U128_I128_MAX) - 1;
     for (int i = 0; i < n; ++i) {
+        if (v[i] == i128_min) return 0;
         i128 av = v[i] < 0 ? -v[i] : v[i];
-        i128 mag = (14 * av + linf) / (2 * linf);
+        i128 t14 = 0, num_q = 0, seven_v = 0, q_linf = 0, diff = 0, dsq = 0;
+        if (!i128_mul_chk(14, av, &t14)) return 0;
+        if (!i128_add_chk(t14, linf, &num_q)) return 0;
+        i128 mag = num_q / two_linf;
         i128 q = v[i] >= 0 ? mag : -mag;
-        i128 diff = 7 * v[i] - q * linf;
-        err_num += diff * diff;
+        if (!i128_mul_chk(7, v[i], &seven_v)) return 0;
+        if (!i128_mul_chk(q, linf, &q_linf)) return 0;
+        if (!i128_sub_chk(seven_v, q_linf, &diff)) return 0;
+        if (!i128_mul_chk(diff, diff, &dsq)) return 0;
+        if (!i128_add_chk(err_num, dsq, &err_num)) return 0;
     }
-    Rat out;
-    rat_make(err_num, 49 * l2sq, &out);
-    return out;
+    i128 denom = 0;
+    if (!i128_mul_chk(49, l2sq, &denom)) return 0;
+    return rat_make(err_num, denom, out) == EVAL_OK;
 }
 
 static int build_env_fwht(const i128 *x, int n, int req_mc, Env *env) {
+    const i128 i128_min = (-(i128)U128_I128_MAX) - 1;
     i128 y[16];
     i128 x_l1 = 0, x_l2sq = 0, x_linf = 0, x_l4 = 0, x_sum = 0;
     int x_nnz = 0;
     for (int i = 0; i < n; ++i) {
+        if (x[i] == i128_min) return 0;
         y[i] = x[i];
         i128 av = x[i] < 0 ? -x[i] : x[i];
-        x_l1 += av;
-        i128 sq = x[i] * x[i];
-        x_l2sq += sq;
+        i128 sq = 0, sq4 = 0;
+        if (!i128_add_chk(x_l1, av, &x_l1)) return 0;
+        if (!i128_mul_chk(x[i], x[i], &sq)) return 0;
+        if (!i128_add_chk(x_l2sq, sq, &x_l2sq)) return 0;
         if (av > x_linf) x_linf = av;
-        x_l4 += sq * sq;
-        x_sum += x[i];
+        if (!i128_mul_chk(sq, sq, &sq4)) return 0;
+        if (!i128_add_chk(x_l4, sq4, &x_l4)) return 0;
+        if (!i128_add_chk(x_sum, x[i], &x_sum)) return 0;
         if (x[i] != 0) x_nnz++;
     }
     if (x_l2sq <= 0) return 0;
@@ -1191,40 +1206,63 @@ static int build_env_fwht(const i128 *x, int n, int req_mc, Env *env) {
             for (int j = 0; j < step; ++j) {
                 i128 a = y[i + j];
                 i128 b = y[i + j + step];
-                y[i + j] = a + b;
-                y[i + j + step] = a - b;
+                i128 s = 0, d = 0;
+                if (!i128_add_chk(a, b, &s)) return 0;
+                if (!i128_sub_chk(a, b, &d)) return 0;
+                y[i + j] = s;
+                y[i + j + step] = d;
             }
         }
     }
     i128 y_l1 = 0, y_l2sq = 0, y_linf = 0, y_l4 = 0, y_ac_linfsq = 0, y_ac_l2sq = 0;
     int y_nnz = 0;
     for (int i = 0; i < n; ++i) {
+        if (y[i] == i128_min) return 0;
         i128 av = y[i] < 0 ? -y[i] : y[i];
-        y_l1 += av;
-        i128 sq = y[i] * y[i];
-        y_l2sq += sq;
+        i128 sq = 0, sq4 = 0;
+        if (!i128_add_chk(y_l1, av, &y_l1)) return 0;
+        if (!i128_mul_chk(y[i], y[i], &sq)) return 0;
+        if (!i128_add_chk(y_l2sq, sq, &y_l2sq)) return 0;
         if (av > y_linf) y_linf = av;
-        y_l4 += sq * sq;
+        if (!i128_mul_chk(sq, sq, &sq4)) return 0;
+        if (!i128_add_chk(y_l4, sq4, &y_l4)) return 0;
         if (y[i] != 0) y_nnz++;
         if (i >= 1) {
             if (sq > y_ac_linfsq) y_ac_linfsq = sq;
-            y_ac_l2sq += sq;
+            if (!i128_add_chk(y_ac_l2sq, sq, &y_ac_l2sq)) return 0;
         }
     }
-    if (y_l2sq != (i128)n * x_l2sq) return 0;
-    i128 x_linfsq = x_linf * x_linf;
-    i128 y_linfsq = y_linf * y_linf;
+    i128 n_x_l2sq = 0;
+    if (!i128_mul_chk((i128)n, x_l2sq, &n_x_l2sq) || y_l2sq != n_x_l2sq) return 0;
+    i128 x_linfsq = 0, y_linfsq = 0, x_dcsq = 0;
+    if (!i128_mul_chk(x_linf, x_linf, &x_linfsq)) return 0;
+    if (!i128_mul_chk(y_linf, y_linf, &y_linfsq)) return 0;
+    if (x_sum == i128_min) return 0;
     i128 x_dc = x_sum < 0 ? -x_sum : x_sum;
-    i128 x_dcsq = x_sum * x_sum;
-    Rat crest_x, crest_y, kurt_x, kurt_y, l1_pr, dc_f, ac_f;
-    rat_make((i128)n * x_linfsq, x_l2sq, &crest_x);
-    rat_make(y_linfsq, x_l2sq, &crest_y);
-    rat_make((i128)n * x_l4, x_l2sq * x_l2sq, &kurt_x);
-    rat_make((i128)n * y_l4, y_l2sq * y_l2sq, &kurt_y);
-    i128 l1p = x_l1 * y_l1;
-    rat_make(l1p * l1p, x_l2sq * y_l2sq, &l1_pr);
-    rat_make(x_dcsq, (i128)n * x_l2sq, &dc_f);
-    rat_sub(rat_int(1), dc_f, &ac_f);
+    if (!i128_mul_chk(x_sum, x_sum, &x_dcsq)) return 0;
+
+    i128 n_x_linfsq = 0, n_x_l4 = 0, x_l2sq_sq = 0, n_y_l4 = 0, y_l2sq_sq = 0;
+    i128 l1p = 0, l1p_sq = 0, xy_l2sq = 0;
+    if (!i128_mul_chk((i128)n, x_linfsq, &n_x_linfsq)) return 0;
+    if (!i128_mul_chk((i128)n, x_l4, &n_x_l4)) return 0;
+    if (!i128_mul_chk(x_l2sq, x_l2sq, &x_l2sq_sq)) return 0;
+    if (!i128_mul_chk((i128)n, y_l4, &n_y_l4)) return 0;
+    if (!i128_mul_chk(y_l2sq, y_l2sq, &y_l2sq_sq)) return 0;
+    if (!i128_mul_chk(x_l1, y_l1, &l1p)) return 0;
+    if (!i128_mul_chk(l1p, l1p, &l1p_sq)) return 0;
+    if (!i128_mul_chk(x_l2sq, y_l2sq, &xy_l2sq)) return 0;
+
+    Rat crest_x, crest_y, kurt_x, kurt_y, l1_pr, dc_f, ac_f, q4_x, q4_y;
+    if (rat_make(n_x_linfsq, x_l2sq, &crest_x) != EVAL_OK) return 0;
+    if (rat_make(y_linfsq, x_l2sq, &crest_y) != EVAL_OK) return 0;
+    if (rat_make(n_x_l4, x_l2sq_sq, &kurt_x) != EVAL_OK) return 0;
+    if (rat_make(n_y_l4, y_l2sq_sq, &kurt_y) != EVAL_OK) return 0;
+    if (rat_make(l1p_sq, xy_l2sq, &l1_pr) != EVAL_OK) return 0;
+    if (rat_make(x_dcsq, n_x_l2sq, &dc_f) != EVAL_OK) return 0;
+    if (rat_sub(rat_int(1), dc_f, &ac_f) != EVAL_OK) return 0;
+    if (!q4_rel_mse_c(x, n, x_l2sq, x_linf, &q4_x)) return 0;
+    if (!q4_rel_mse_c(y, n, y_l2sq, y_linf, &q4_y)) return 0;
+
     env->vals[0] = rat_int(n);
     env->vals[1] = rat_int(x_l1);
     env->vals[2] = rat_int(x_l2sq);
@@ -1250,8 +1288,8 @@ static int build_env_fwht(const i128 *x, int n, int req_mc, Env *env) {
     env->vals[22] = l1_pr;
     env->vals[23] = dc_f;
     env->vals[24] = ac_f;
-    env->vals[25] = q4_rel_mse_c(x, n, x_l2sq, x_linf);
-    env->vals[26] = q4_rel_mse_c(y, n, y_l2sq, y_linf);
+    env->vals[25] = q4_x;
+    env->vals[26] = q4_y;
     return 1;
 }
 
@@ -1303,26 +1341,29 @@ static int build_env_sidon(const int64_t *elems, int k, Env *env) {
     for (int i = 0; i < k - 1; ++i) {
         if (elems[i] >= elems[i + 1]) return 0;
     }
-    int64_t sums[2100];
+    i128 sums[2100];
     int ns = 0;
     for (int i = 0; i < k; ++i) {
         for (int j = i; j < k; ++j) {
-            int64_t s = elems[i] + elems[j];
+            i128 s = (i128)elems[i] + (i128)elems[j];
             for (int t = 0; t < ns; ++t) {
                 if (sums[t] == s) return 0;
             }
             sums[ns++] = s;
         }
     }
-    int64_t sum_el = 0, gmax = 0, gmin = elems[1] - elems[0];
-    for (int i = 0; i < k; ++i) sum_el += elems[i];
+    i128 sum_el = 0;
+    i128 gmax = 0, gmin = (i128)elems[1] - (i128)elems[0];
+    for (int i = 0; i < k; ++i) {
+        if (!i128_add_chk(sum_el, (i128)elems[i], &sum_el)) return 0;
+    }
     for (int i = 0; i < k - 1; ++i) {
-        int64_t g = elems[i + 1] - elems[i];
+        i128 g = (i128)elems[i + 1] - (i128)elems[i];
         if (g > gmax) gmax = g;
         if (g < gmin) gmin = g;
     }
     env->vals[0] = rat_int(k);
-    env->vals[1] = rat_int(elems[k - 1] - elems[0]);
+    env->vals[1] = rat_int((i128)elems[k - 1] - (i128)elems[0]);
     env->vals[2] = rat_int((i128)k * (k + 1) / 2);
     env->vals[3] = rat_int((i128)k * (k - 1) + 1);
     env->vals[4] = rat_int(sum_el);
@@ -1767,9 +1808,18 @@ static JVal *jp_parse_val(JParser *p) {
     if (c == '-' || isdigit((unsigned char)c)) {
         int neg = 0;
         if (c == '-') { neg = 1; p->pos++; }
-        int64_t iv = 0;
+        if (!isdigit((unsigned char)p->s[p->pos])) { p->err = 1; return NULL; }
+        uint64_t uv = 0;
+        int ovf = 0;
         while (isdigit((unsigned char)p->s[p->pos])) {
-            iv = iv * 10 + (p->s[p->pos] - '0');
+            uint64_t d = (uint64_t)(p->s[p->pos] - '0');
+            if (!ovf) {
+                if (uv > (UINT64_MAX - d) / 10ULL) {
+                    ovf = 1;
+                } else {
+                    uv = uv * 10ULL + d;
+                }
+            }
             p->pos++;
         }
         /* Allow skipping non-math float metadata like generator confidence */
@@ -1781,8 +1831,14 @@ static JVal *jp_parse_val(JParser *p) {
             }
             return j_new(J_NULL);
         }
+        uint64_t limit = neg ? ((uint64_t)INT64_MAX + 1ULL) : (uint64_t)INT64_MAX;
+        if (ovf || uv > limit) { p->err = 1; return NULL; }
         JVal *v = j_new(J_INT);
-        v->ival = neg ? -iv : iv;
+        if (neg) {
+            v->ival = (uv == (uint64_t)INT64_MAX + 1ULL) ? INT64_MIN : -(int64_t)uv;
+        } else {
+            v->ival = (int64_t)uv;
+        }
         return v;
     }
     if (strncmp(p->s + p->pos, "true", 4) == 0) {
@@ -2130,7 +2186,10 @@ static int cmd_scan_full(const char *corpus_path, const char *bank_path, const c
         int dom = (jdom && jdom->type == J_STR) ? domain_from_name(jdom->sval) : -1;
         CmpOp op;
         AstExpr lhs_ast, rhs_ast;
-        if (!jid || dom < 0 || !jop || !jlhs || !jrhs ||
+        if (!jid || jid->type != J_STR || dom < 0 ||
+            !jop || jop->type != J_STR ||
+            !jlhs || jlhs->type != J_STR ||
+            !jrhs || jrhs->type != J_STR ||
             !parse_cmp_op(jop->sval, &op) ||
             !compile_expr(jlhs->sval, dom, &lhs_ast) ||
             !compile_expr(jrhs->sval, dom, &rhs_ast)) {

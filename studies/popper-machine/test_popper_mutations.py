@@ -306,6 +306,8 @@ def run_all_mutations() -> int:
         def m18() -> None:
             rdir = td / "res_m18"
             shutil.copytree(_HERE / "results", rdir)
+            for p_item in [rdir, *rdir.rglob("*")]:
+                p_item.chmod(p_item.stat().st_mode | 0o200)
             rp = rdir / "popper_report.json"
             rep = json.loads(rp.read_text(encoding="utf-8"))
             rep["totals"]["falsified"] = int(rep["totals"]["falsified"]) - 1
@@ -322,6 +324,8 @@ def run_all_mutations() -> int:
         def m19() -> None:
             rdir = td / "res_m19"
             shutil.copytree(_HERE / "results", rdir)
+            for p_item in [rdir, *rdir.rglob("*")]:
+                p_item.chmod(p_item.stat().st_mode | 0o200)
             wp = rdir / "falsification_witnesses.jsonl"
             lines = wp.read_text(encoding="utf-8").splitlines()
             first = json.loads(lines[0])

@@ -24,6 +24,7 @@ import re
 import sys
 import threading
 import urllib.error
+import urllib.parse
 import urllib.request
 from typing import Dict, List, Optional, Tuple
 
@@ -163,12 +164,20 @@ class NebiusBatchClient:
         timeout_sec: int = 60,
     ) -> None:
         _require(
-            1 <= max_budget_cents <= HARD_MAX_BUDGET_CENTS,
+            isinstance(max_budget_cents, int)
+            and not isinstance(max_budget_cents, bool)
+            and 1 <= max_budget_cents <= HARD_MAX_BUDGET_CENTS,
             "BUDGET_CAP_EXCEEDED",
             f"max_budget_cents={max_budget_cents} exceeds hard cap {HARD_MAX_BUDGET_CENTS}",
             NebiusBudgetError,
         )
         self.api_base = (api_base or os.environ.get("NEBIUS_API_BASE") or DEFAULT_API_BASE).rstrip("/")
+        parsed_base = urllib.parse.urlparse(self.api_base)
+        _require(
+            parsed_base.scheme in ("http", "https") and bool(parsed_base.netloc),
+            "INVALID_API_BASE",
+            f"NEBIUS_API_BASE must use http:// or https:// with a host, got {self.api_base!r}",
+        )
         self.api_key = api_key if api_key is not None else os.environ.get("NEBIUS_API_KEY", "").strip()
         self.model = model
         self.max_budget_microusd = max_budget_cents * MICROUSD_PER_CENT
@@ -382,12 +391,27 @@ def main(argv: Optional[List[str]] = None) -> int:
         _selftest()
         return 0
     if args.dry_run:
+        _require(
+            isinstance(args.max_budget_cents, int)
+            and not isinstance(args.max_budget_cents, bool)
+            and 1 <= args.max_budget_cents <= HARD_MAX_BUDGET_CENTS,
+            "BUDGET_CAP_EXCEEDED",
+            f"max_budget_cents={args.max_budget_cents} exceeds hard cap {HARD_MAX_BUDGET_CENTS}",
+            NebiusBudgetError,
+        )
+        api_base = (os.environ.get("NEBIUS_API_BASE") or DEFAULT_API_BASE).rstrip("/")
+        parsed_base = urllib.parse.urlparse(api_base)
+        _require(
+            parsed_base.scheme in ("http", "https") and bool(parsed_base.netloc),
+            "INVALID_API_BASE",
+            f"NEBIUS_API_BASE must use http:// or https:// with a host, got {api_base!r}",
+        )
         prompt = build_generation_prompt(args.family, args.count, "dryrun")
-        est_cost = estimate_cost_microusd(max(256, len(prompt) // 3), 4096)
+        est_cost = estimate_cost_microusd(max(256, len(prompt) // 3 + 128), 4096)
         has_key = bool(os.environ.get("NEBIUS_API_KEY", "").strip())
         print(json.dumps({
             "mode": "dry_run",
-            "api_base": os.environ.get("NEBIUS_API_BASE", DEFAULT_API_BASE),
+            "api_base": api_base,
             "api_key_present_in_env": has_key,
             "family": args.family,
             "count": args.count,
