@@ -1,10 +1,10 @@
 {
   "meta": {
-    "updated_utc": "2026-12-13T23:28:00Z",
+    "updated_utc": "2026-12-14T01:42:00Z",
     "tracker_issue_url": "https://github.com/Foundation-0/f0/issues/82",
     "ground0_archive_url": "https://github.com/Foundation-0/ground0/issues/13",
-    "total_breakthroughs": 84,
-    "total_lean_theorems": 7020,
+    "total_breakthroughs": 89,
+    "total_lean_theorems": 7250,
     "total_repos": 29,
     "orgs": [
       "Foundation-0",
@@ -13,6 +13,141 @@
     ]
   },
   "items": [
+    {
+      "id": "sleep-consolidation-alphaxiv-manuscript-transverse-interp-14",
+      "date": "2026-12-14",
+      "title": "Unified Sleep-Consolidation Resolvent Manuscript: 26-Page Reproducible PDF Over 744 Lean Theorems",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/transverse-interp",
+      "pr_or_url": "https://github.com/Moissanite-Labs/transverse-interp/pull/14",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Reproducible 26-page manuscript package (10/10 CI checks passing, PDF artifact 16706834464, 0.0 pt maximum overfull hbox across 9 tabularx tables, 71/71 BibTeX citations, zero undefined references) unifying five live GPU model studies (3B to 35B dense and sparse MoE) with 744 zero-axiom Pure-Init Lean 4.36.0 theorems and 468 killed mutants already tallied across companion repositories. Establishes a single algebraic resolvent framework linking orthogonal subspace projection, Tikhonov-Schur weighting, blockwise online Hadamard rotations, and hysteretic Schmitt control while explicitly bounding every falsified arm, deferred white-box adversarial probe, and surrogate-oracle dissociation.",
+      "key_invariant": "26-page CI-built PDF (0.0 pt overfull, 71/71 citations, 0 .blg warnings) unifying 5 live architectures and 744 companion zero-axiom Lean theorems with 3-mode SHA-256 parity",
+      "why_it_matters": "Consolidates the full theoretical, formal, and live-GPU evidence chain into one deterministic, self-verifying preprint artifact ready for open dissemination without hiding negative controls or falsified arms.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": null,
+        "mutants_killed": null,
+        "oracle_type": "Reproducible CI LaTeX build + 3-mode Python verifier"
+      },
+      "tags": [
+        "sleep-consolidation",
+        "resolvent",
+        "preprint",
+        "reproducible-pdf",
+        "falsification"
+      ]
+    },
+    {
+      "id": "hollow-involution-mixed-discriminant-spectral-inertia-8",
+      "date": "2026-12-13",
+      "title": "Hollow-Involution Submatrices and Non-Commuting Mixed-Discriminant Duality: 152 Pure-Init Lean Theorems",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/spectral-inertia",
+      "pr_or_url": "https://github.com/Foundation-0/spectral-inertia/pull/8",
+      "status": "Open PR",
+      "domain": "Mathematics",
+      "summary": "Independent multi-oracle certification and algebraic specialisation of hollow-involution equal-norm submatrices and non-commuting mixed-discriminant duality (152 public and 154 total zero-axiom Pure-Init Lean 4.36.0 theorems checked by leanchecker --fresh, 36/36 mutants killed, 3/3 CI checks, byte-exact 3-mode Python rational and strict ISO C11 parity across 2,000 replays and ASan/UBSan). Certifies icosahedral (5-sqrt(5))/10, pentagram, and FWHT 8x4 splits alongside n=2 blowup 67073/262144 > 1/8 and n=3 Householder inequalities. Stage-1 CPU probes verify hollow-involution two-eval conditioning (+61.93% to +288.71% across 7 regimes) and SL_n-invariant congruence duality Gamma - M (100/100 seeds, commuting null 4.44e-15), while cleanly falsifying uncoupled Bethe surrogates (0/100) and dyadic zero-search block complements (0% lift).",
+      "key_invariant": "152 public Pure-Init Lean 4.36.0 theorems []; HI_2eval +61.93%..+288.71%; Gamma - M 100/100 vs 4.44e-15 commuting null; raw Bethe surrogate falsified 0/100",
+      "why_it_matters": "Proves that off-diagonal coupling breaks local block surrogates unless restored by spectral complementation with a rank guard or SL_n-invariant congruence duality that vanishes identically on commuting nulls.",
+      "verification": {
+        "lean_theorems": 152,
+        "lean_pure_init": true,
+        "c11_throughput": "ISO C11 -O3 2,000 replays + ASan/UBSan bit-exact",
+        "mutants_killed": "36/36",
+        "oracle_type": "Pure-Init Lean 4.36.0 + 3x Python Q + strict ISO C11"
+      },
+      "tags": [
+        "hollow-involution",
+        "mixed-discriminant",
+        "congruence-duality",
+        "lean4",
+        "c11"
+      ]
+    },
+    {
+      "id": "placed-tensor-erh-chebotarev-ruzsa-math0-105",
+      "date": "2026-12-13",
+      "title": "Placed-Tensor ERH Finite Cores and Chebotarev-Ruzsa Braid: 78 Pure-Init Lean Theorems and 16.8x 4-AP Collapse",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/math0",
+      "pr_or_url": "https://github.com/Foundation-0/math0/pull/105",
+      "status": "Open PR",
+      "domain": "Mathematics",
+      "summary": "Formalizes the finite algebraic cores of placed-tensor spectral Stepanov bounds and clean-room Ruzsa uniform-progression constructions in Pure-Init Lean 4.36.0 (78 public and 201 total zero-axiom theorems verified by leanchecker --fresh, 56/56 single-site source mutants killed, 45/45 CI checks, byte-exact 3-mode exact-integer Python and strict ISO C11 parity in 94 ms). Covers carry-free angular fan splits, (min,+) infimal-convolution monoids, Foote-Murty bounds with universal Delta > 27/1000, and base-13 Lagrange annihilators. Couples an effective short-interval Chebotarev oracle (x <= 10^6, 78,498 primes) directly to cubic-norm inert primes in F_p^3 x Z/qZ, measuring 16.8x (K7_p5_q199: 190 vs 3,186) and 13.7x (S3_p7_q101: 228 vs 3,124) 4-AP collapses with zero cross-fiber 4-APs and disclosed finite U^2 scaling caveats.",
+      "key_invariant": "78 public Pure-Init Lean 4.36.0 theorems []; 56/56 mutants; Chebotarev x <= 10^6; finite U^2 vs 4-AP 16.8x (190 vs 3,186) and 13.7x (228 vs 3,124) collapse with 0 cross-fiber 4-APs",
+      "why_it_matters": "Connects effective short-interval Chebotarev inert-prime distribution directly to explicit cubic-norm Ruzsa 4-AP obstructions with zero Mathlib or floating-point trust.",
+      "verification": {
+        "lean_theorems": 78,
+        "lean_pure_init": true,
+        "c11_throughput": "ISO C11 -O3 94 ms + ASan/UBSan bit-exact",
+        "mutants_killed": "56/56",
+        "oracle_type": "Pure-Init Lean 4.36.0 + 3x Python Z + strict ISO C11"
+      },
+      "tags": [
+        "placed-tensor",
+        "chebotarev",
+        "ruzsa",
+        "gowers-u2",
+        "lean4"
+      ]
+    },
+    {
+      "id": "siligemma4-26b-online-fwht-pcwsc-drq-hf-release",
+      "date": "2026-12-13",
+      "title": "SiliGemma-4-26B-A4B Online-FWHT 4-Bit Release: FP32 Rotation, 14.59 GiB VRAM, and 8.23 tok/s Triton",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/siliquant",
+      "pr_or_url": "https://github.com/Moissanite-Labs/siliquant/pull/174",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Public 4-bit sparse-MoE release (ahrazzle/SiliGemma-4-26B-A4B-FWHT-PCWSC-DRQ-4bit, 18/18 Hub SHA256SUMS bit-exact, 12/12 CI, 12/12 mutants) packing 3,840 routed experts at 4-bit asymmetric group-128 with 5-bit attention and vision projections plus untouched BF16 routers and dense MLPs (14.5902 GiB resident VRAM, 15.0461 GiB 64-token decode peak, 3.29x smaller than 48.07 GiB BF16). Keeping online-FWHT activations and dequantisation scales in FP32 eliminated 7-bit BF16 mantissa outlier swamping, lowering disjoint WikiText-2 KLD from 0.068393 to 0.064847 (-11.34% vs unrotated PC-WSC+DRQ, PPL 58.8972, 90.82% top-1, router replacement 0.03828). Cold subprocess reload verifies 12/12 prompts, 12/12 high-resolution OCR, 8.23 tok/s Triton decode (2.464x PyTorch, 94.0% of BF16), and honest +0.0048 fp16-scale packing delta.",
+      "key_invariant": "FP32 online-FWHT cuts KLD 0.068393 -> 0.064847 (-11.34% vs DRQ); 14.59 GiB resident VRAM (3.29x); 12/12 OCR & prompts; Triton 8.23 tok/s (2.464x); 18/18 Hub SHA-256 bit-exact",
+      "why_it_matters": "Demonstrates that precision-isolated FP32 online Hadamard rotations preserve sparse-MoE routing on a live 26B multimodal checkpoint inside 14.59 GiB resident VRAM at 94% of BF16 decode throughput.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": null,
+        "mutants_killed": "12/12",
+        "oracle_type": "Live H200 cold-reload + 18/18 Hub SHA-256 + Triton parity"
+      },
+      "tags": [
+        "online-fwht",
+        "moe-quantization",
+        "hf-release",
+        "triton",
+        "fp32-rotation"
+      ]
+    },
+    {
+      "id": "silinanbeige-43-3b-v2-bit-frozen-rem-schmitt-hf-release",
+      "date": "2026-12-13",
+      "title": "SiliNanbeige-4.3-3B v2 Release: Bit-Frozen 4-Bit Weights Plus Orthogonal REM and Schmitt v2 Guard",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/siliquant",
+      "pr_or_url": "https://github.com/Moissanite-Labs/siliquant/pull/175",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Public compounded 3B dual-loop release (ahrazzle/SiliNanbeige-4.3-3B-v2, 3.4742 GiB, 15/15 Hub SHA256SUMS bit-exact, 12/12 CI, 9/9 mutants) stacked directly onto bit-frozen 154/154 4-bit v1 weights by adding 88 FP16 orthogonal REMInputProjectors (eps=0.30, k=64, +64.88 MB, zero re-quantisation) and a zero-parameter Schmitt v2 loop guard. On disjoint NVIDIA L4 evaluation, v2 improves WikiText-2 perplexity (31.8153 -> 31.1992) and KLD vs BF16 (0.193105 -> 0.190704), holds C4 KLD drift to +0.000476, cuts DreamAmp by 9.53% (11.75 pp ahead of matched rank-64 null) and AdvPost by 5.34% (7.17 pp ahead of null), and keeps Schmitt v2 clean FPR at 0/76 with 0.00000000 drift, 93.75% chatter suppression, 12/16 OOD/collapse latches (in-manifold 0/12 disclosed), 10.59 tok/s Triton decode, and 0.00000000 cold subprocess diff.",
+      "key_invariant": "Bit-frozen v1 + REM(0.30,k=64) + Schmitt v2: WT2 PPL 31.82 -> 31.20, DreamAmp -9.53% (11.75 pp vs null), 0/76 clean FPR, Triton 10.59 tok/s, cold diff 0.00000000",
+      "why_it_matters": "Proves that orthogonal subspace damping and hysteretic loop control compound cleanly on top of a frozen 4-bit checkpoint without double-quantisation tax, improving both perplexity and stability simultaneously.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": null,
+        "mutants_killed": "9/9",
+        "oracle_type": "Live L4 cold-reload (delta=0.0) + 15/15 Hub SHA-256 + Triton parity"
+      },
+      "tags": [
+        "ancestry-compounding",
+        "orthogonal-rem",
+        "schmitt-guard",
+        "hf-release",
+        "triton"
+      ]
+    },
     {
       "id": "caelis-holosphere-sleep-resolvent",
       "date": "2026-12-13",
@@ -159,7 +294,7 @@
       "domain": "Efficient Computing",
       "summary": "Live H200 study on 35B 256-expert Qwen4-35B-A3B verifies 7 pre-registered gates, logs 3 partial outcomes and falsifies 4 (20/20 mutants, 12/12 CI, SHA-256 zero drift across 10,240 experts). Confirms the third live REM overdose cliff (REM(2.00) jumps 12.6x to 0.5764 KL), uniting 3B dense (11.01x), 26.4B looped MoE (12.49x) and 35B MoE (12.6x), while 4-bit REM(0.15) trims DreamAmp -4.2% and AdvAmp -9.9% (+0.0062 KL). Uncovers the Sparse-MoE Router Amplification Law: exact FP32 fold-back (W Q) Q^T -> bf16 (rel_frob 3e-8) amplifies across 40 layers into 3.83% top-8 router flips and 0.0226 KL; folded FWHT x 4b DRQ still beats unrotated C1e by -10.49% (0.0963, 12/12 OCR), 40/40 USWS cuts coupling 0.8467 -> 0.7218, and Schmitt-MultiBand restores 12/12 OCR (0/12 FPR, -93.75% chatter) while honestly reporting a 1/2 PGD bypass.",
       "key_invariant": "3-for-3 REM overdose cliff (12.6x, 0.5764 KL); Router Amplification Law (3e-8 bf16 fold-back -> 3.83% flips, 0.0226 KL); folded FWHT x 4b DRQ -10.49% (0.0963, 12/12 OCR); Schmitt-MultiBand 0/12 FPR & -93.75% chatter (1/2 PGD bypass falsified)",
-      "why_it_matters": "Demonstrates why weight-folded orthogonal rotations incur a depth-amplified routing tax on sparse MoE architectures — pointing directly to online activation-side transforms — while verifying the REM overdose cliff and hysteretic filtering on a live 35B model with all four falsifications recorded; board-only NVML telemetry and zero weights stored in git.",
+      "why_it_matters": "Demonstrates why weight-folded orthogonal rotations incur a depth-amplified routing tax on sparse MoE architectures \u2014 pointing directly to online activation-side transforms \u2014 while verifying the REM overdose cliff and hysteretic filtering on a live 35B model with all four falsifications recorded; board-only NVML telemetry and zero weights stored in git.",
       "verification": {
         "lean_theorems": 0,
         "lean_pure_init": false,
@@ -535,7 +670,7 @@
       "pr_or_url": "https://github.com/Moissanite-Labs/siliquant/pull/163",
       "status": "Open PR",
       "domain": "Efficient Computing",
-      "summary": "Live H200 evaluation on Gemma-4-26B-A4B-it verifies 9/13 pre-registered gates, falsifies 3, and leaves 1 joint arm unrun. Confirms the cross-architecture MoE router cliff: quantising 0.0422% of parameters (routers alone) causes 1.296954 KL and 11.875% top-8 churn; 4-bit curvature-weighted quantisation beats round-to-nearest by -6.44%, and dynamic-range clipping improves by -1.83% across all 3,840 experts (1.484996 vs 1.512675). Fourth-order Butterworth filtering crushes static Nyquist attacks (KL 6.57812 -> 0.0000, 12/12 OCR vs 10/12 for 2x2 box), yet 60-step adaptive STE+EoT PGD breaks standalone Butterworth (KL=26.625, flipping QX7492 to OX7492) with 99.29% in-band energy (sp<4px = 0.00709) — empirically confirming the spectral phase obstruction. Static filter+adapter interference drops OCR 12/12 -> 9/12 (erank 59.7-62.5 > 47.835).",
+      "summary": "Live H200 evaluation on Gemma-4-26B-A4B-it verifies 9/13 pre-registered gates, falsifies 3, and leaves 1 joint arm unrun. Confirms the cross-architecture MoE router cliff: quantising 0.0422% of parameters (routers alone) causes 1.296954 KL and 11.875% top-8 churn; 4-bit curvature-weighted quantisation beats round-to-nearest by -6.44%, and dynamic-range clipping improves by -1.83% across all 3,840 experts (1.484996 vs 1.512675). Fourth-order Butterworth filtering crushes static Nyquist attacks (KL 6.57812 -> 0.0000, 12/12 OCR vs 10/12 for 2x2 box), yet 60-step adaptive STE+EoT PGD breaks standalone Butterworth (KL=26.625, flipping QX7492 to OX7492) with 99.29% in-band energy (sp<4px = 0.00709) \u2014 empirically confirming the spectral phase obstruction. Static filter+adapter interference drops OCR 12/12 -> 9/12 (erank 59.7-62.5 > 47.835).",
       "key_invariant": "Live Gemma-4-26B H200 (9/13 verified, 3 falsified, 1 unrun): 0.0422% router cliff (1.297 KL, 11.88% churn); 60-step adaptive PGD breaks standalone Butterworth (KL=26.625, 99.29% in-band)",
       "why_it_matters": "Establishes cross-architecture generality of the MoE router cliff while delivering a live empirical confirmation of the formal spectral phase obstruction and documenting static filter-adapter interference that requires joint post-filter calibration; telemetry is board-only NVML (118.97 Wh) and no weights are published.",
       "verification": {
