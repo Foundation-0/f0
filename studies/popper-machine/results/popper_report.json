@@ -1,0 +1,578 @@
+{
+  "by_family": {
+    "A_spectral_schur": {
+      "falsified": 430,
+      "survived": 374,
+      "total": 804
+    },
+    "B_fwht_quant": {
+      "falsified": 462,
+      "survived": 402,
+      "total": 864
+    },
+    "C_number_theory": {
+      "falsified": 401,
+      "survived": 253,
+      "total": 654
+    },
+    "D_f2_coding": {
+      "falsified": 292,
+      "survived": 314,
+      "total": 606
+    }
+  },
+  "by_source": {
+    "external_llm_a": {
+      "falsified": 36,
+      "survived": 89,
+      "total": 125
+    },
+    "external_llm_b": {
+      "falsified": 17,
+      "survived": 67,
+      "total": 84
+    },
+    "grammar_symbolic": {
+      "falsified": 1482,
+      "survived": 1187,
+      "total": 2669
+    },
+    "planted_false_trap": {
+      "falsified": 50,
+      "survived": 0,
+      "total": 50
+    }
+  },
+  "dual_engine_parity": {
+    "all_witnesses_dual_verified": true,
+    "phase1_c11_exhaustive_nat_kills": 0,
+    "phase1_c11_overflow_escalations": 4,
+    "phase1_parity_checked": 2924,
+    "phase1_parity_mismatches": 0,
+    "phase2_deep_kills": 12,
+    "phase2_overflow_escalations": 13,
+    "witnesses_c11_asan_ubsan_reverified": 1585,
+    "witnesses_c11_o2_reverified": 1585,
+    "witnesses_python_reverified": 1585
+  },
+  "llm_calibration_audit": {
+    "external_llm_falsified": 53,
+    "external_llm_kill_rate_pct": 25.36,
+    "external_llm_survived": 156,
+    "external_llm_total": 209,
+    "high_confidence_ge_080_falsified": 27,
+    "high_confidence_ge_080_kill_rate_pct": 16.77,
+    "high_confidence_ge_080_total": 161,
+    "notable_external_llm_kills": [
+      {
+        "claim": "schur <= diag_min",
+        "confidence": 0.97,
+        "domain": "sym2_pd",
+        "family": "A_spectral_schur",
+        "id": "external_llm_a_001",
+        "lhs_val": "2",
+        "rhs_val": "1",
+        "source": "external_llm_a",
+        "title": "Schur complement bounds the smaller diagonal entry",
+        "witness_raw": {
+          "a": "1",
+          "b": "0",
+          "d": "2"
+        }
+      },
+      {
+        "claim": "gersh_max - gersh_min >= disc",
+        "confidence": 0.55,
+        "domain": "sym2_pd",
+        "family": "A_spectral_schur",
+        "id": "external_llm_a_004",
+        "lhs_val": "3",
+        "rhs_val": "5",
+        "source": "external_llm_a",
+        "title": "Discriminant controls gap between Gershgorin bounds",
+        "witness_raw": {
+          "a": "1",
+          "b": "1",
+          "d": "2"
+        }
+      },
+      {
+        "claim": "inv_diag_sum == tr/det",
+        "confidence": 0.98,
+        "domain": "sym2_pd",
+        "family": "A_spectral_schur",
+        "id": "external_llm_a_006",
+        "lhs_val": "3/2",
+        "rhs_val": "3",
+        "source": "external_llm_a",
+        "title": "Inverse diagonal sum versus inverse of determinant times trace",
+        "witness_raw": {
+          "a": "1",
+          "b": "1",
+          "d": "2"
+        }
+      },
+      {
+        "claim": "tr_inv >= 2/max(diag_min,1)",
+        "confidence": 0.6,
+        "domain": "sym2_pd",
+        "family": "A_spectral_schur",
+        "id": "external_llm_a_009",
+        "lhs_val": "3/2",
+        "rhs_val": "2",
+        "source": "external_llm_a",
+        "title": "Trace inverse at least 2 over geometric mean of diagonals",
+        "witness_raw": {
+          "a": "1",
+          "b": "0",
+          "d": "2"
+        }
+      },
+      {
+        "claim": "gersh_max - gersh_min <= 2*off_frob2",
+        "confidence": 0.5,
+        "domain": "sym3_pd",
+        "family": "A_spectral_schur",
+        "id": "external_llm_a_015",
+        "lhs_val": "3",
+        "rhs_val": "0",
+        "source": "external_llm_a",
+        "title": "Gershgorin interval contains spectrum width bound via off-diagonal Frobenius",
+        "witness_raw": {
+          "m": [
+            "1",
+            "0",
+            "0",
+            "1",
+            "0",
+            "4"
+          ]
+        }
+      },
+      {
+        "claim": "min_inv_entry <= 1/diag_min",
+        "confidence": 0.45,
+        "domain": "m_matrix_3x3",
+        "family": "A_spectral_schur",
+        "id": "external_llm_a_018",
+        "lhs_val": "8000/1281",
+        "rhs_val": "20/21",
+        "source": "external_llm_a",
+        "title": "Inverse diagonal entry at least reciprocal of diagonal",
+        "witness_raw": {
+          "m": [
+            "21/20",
+            "0",
+            "-1",
+            "21/20",
+            "-1",
+            "41/20"
+          ]
+        }
+      },
+      {
+        "claim": "kron_num > 0",
+        "confidence": 0.85,
+        "domain": "kuramoto_3cycle_indef",
+        "family": "A_spectral_schur",
+        "id": "external_llm_a_022",
+        "lhs_val": "0",
+        "rhs_val": "0",
+        "source": "external_llm_a",
+        "title": "Positive total weight implies positive Kronrod number",
+        "witness_raw": {
+          "w12": "-1/2",
+          "w23": "1",
+          "w31": "1"
+        }
+      },
+      {
+        "claim": "lap_e2 >= 0",
+        "confidence": 0.7,
+        "domain": "kuramoto_3cycle_indef",
+        "family": "A_spectral_schur",
+        "id": "external_llm_a_024",
+        "lhs_val": "-3/5",
+        "rhs_val": "0",
+        "source": "external_llm_a",
+        "title": "Laplacian second invariant nonnegative when M-matrix flag set",
+        "witness_raw": {
+          "w12": "-3/5",
+          "w23": "1",
+          "w31": "1"
+        }
+      },
+      {
+        "claim": "rad_abc >= c",
+        "confidence": 0.75,
+        "domain": "nat_pair_coprime",
+        "family": "C_number_theory",
+        "id": "external_llm_a_051",
+        "lhs_val": "6",
+        "rhs_val": "9",
+        "source": "external_llm_a",
+        "title": "Radical of abc at least c",
+        "witness_raw": {
+          "a": 1,
+          "b": 8
+        }
+      },
+      {
+        "claim": "sigma_a + sigma_b >= c+2",
+        "confidence": 0.9,
+        "domain": "nat_pair_coprime",
+        "family": "C_number_theory",
+        "id": "external_llm_a_053",
+        "lhs_val": "4",
+        "rhs_val": "5",
+        "source": "external_llm_a",
+        "title": "Sigma of a plus sigma of b at least a plus b plus 2",
+        "witness_raw": {
+          "a": 1,
+          "b": 2
+        }
+      },
+      {
+        "claim": "phi_a*phi_b <= phi_c*c",
+        "confidence": 0.55,
+        "domain": "nat_pair_coprime",
+        "family": "C_number_theory",
+        "id": "external_llm_a_054",
+        "lhs_val": "678888840",
+        "rhs_val": "655361280",
+        "source": "external_llm_a",
+        "title": "Product of totients of a and b at most totient of c times c",
+        "witness_raw": {
+          "a": 24389,
+          "b": 29791
+        }
+      },
+      {
+        "claim": "span >= sumset_size-1",
+        "confidence": 0.85,
+        "domain": "sidon_set",
+        "family": "C_number_theory",
+        "id": "external_llm_a_057",
+        "lhs_val": "1",
+        "rhs_val": "2",
+        "source": "external_llm_a",
+        "title": "Span at least sumset size minus 1",
+        "witness_raw": {
+          "elems": [
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "claim": "gap_max <= span-k+1",
+        "confidence": 0.7,
+        "domain": "sidon_set",
+        "family": "C_number_theory",
+        "id": "external_llm_a_058",
+        "lhs_val": "1",
+        "rhs_val": "0",
+        "source": "external_llm_a",
+        "title": "Max gap at most span minus k plus 1",
+        "witness_raw": {
+          "elems": [
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "claim": "d_dual >= 1",
+        "confidence": 0.99,
+        "domain": "f2_linear_code",
+        "family": "D_f2_coding",
+        "id": "external_llm_a_060",
+        "lhs_val": "0",
+        "rhs_val": "1",
+        "source": "external_llm_a",
+        "title": "Dual distance at least 1",
+        "witness_raw": {
+          "n": 2,
+          "rows": [
+            1,
+            2
+          ]
+        }
+      },
+      {
+        "claim": "girth >= 3",
+        "confidence": 0.85,
+        "domain": "f2_css_code",
+        "family": "D_f2_coding",
+        "id": "external_llm_a_073",
+        "lhs_val": "0",
+        "rhs_val": "3",
+        "source": "external_llm_a",
+        "title": "Girth at least 3",
+        "witness_raw": {
+          "hx": [
+            15
+          ],
+          "hz": [
+            15
+          ],
+          "n": 4
+        }
+      },
+      {
+        "claim": "schur >= diag_min^2",
+        "confidence": 0.97,
+        "domain": "sym2_pd",
+        "family": "A_spectral_schur",
+        "id": "external_llm_a_076",
+        "lhs_val": "1/2",
+        "rhs_val": "1",
+        "source": "external_llm_a",
+        "title": "Schur product determinant lower bound via diagonal minimum squared",
+        "witness_raw": {
+          "a": "2",
+          "b": "1",
+          "d": "1"
+        }
+      },
+      {
+        "claim": "frob2 <= tr*diag_max",
+        "confidence": 0.95,
+        "domain": "sym2_pd",
+        "family": "A_spectral_schur",
+        "id": "external_llm_a_077",
+        "lhs_val": "7",
+        "rhs_val": "6",
+        "source": "external_llm_a",
+        "title": "Frobenius squared bounded by trace times diagonal maximum",
+        "witness_raw": {
+          "a": "1",
+          "b": "1",
+          "d": "2"
+        }
+      },
+      {
+        "claim": "det < diag_min*diag_max",
+        "confidence": 0.93,
+        "domain": "sym2_pd",
+        "family": "A_spectral_schur",
+        "id": "external_llm_a_078",
+        "lhs_val": "1",
+        "rhs_val": "1",
+        "source": "external_llm_a",
+        "title": "Determinant strictly below diagonal product for non-diagonal positive definite 2x2",
+        "witness_raw": {
+          "a": "1",
+          "b": "0",
+          "d": "1"
+        }
+      },
+      {
+        "claim": "cond_proxy <= gersh_max/gersh_min",
+        "confidence": 0.88,
+        "domain": "sym2_pd",
+        "family": "A_spectral_schur",
+        "id": "external_llm_a_080",
+        "lhs_val": "4",
+        "rhs_val": "1",
+        "source": "external_llm_a",
+        "title": "Gershgorin lower radius controls condition proxy edge",
+        "witness_raw": {
+          "a": "1",
+          "b": "0",
+          "d": "1"
+        }
+      },
+      {
+        "claim": "off_abs^2 < disc",
+        "confidence": 0.94,
+        "domain": "sym2_pd",
+        "family": "A_spectral_schur",
+        "id": "external_llm_a_081",
+        "lhs_val": "0",
+        "rhs_val": "0",
+        "source": "external_llm_a",
+        "title": "Off-diagonal absolute value squared below discriminant gap",
+        "witness_raw": {
+          "a": "1",
+          "b": "0",
+          "d": "1"
+        }
+      },
+      {
+        "claim": "schur_det >= diag_min^3",
+        "confidence": 0.91,
+        "domain": "sym3_pd",
+        "family": "A_spectral_schur",
+        "id": "external_llm_a_083",
+        "lhs_val": "12",
+        "rhs_val": "27",
+        "source": "external_llm_a",
+        "title": "Schur determinant at least product of diagonal minima cubed",
+        "witness_raw": {
+          "m": [
+            "5",
+            "0",
+            "0",
+            "3",
+            "0",
+            "4"
+          ]
+        }
+      },
+      {
+        "claim": "off_frob2 < tr^2/2",
+        "confidence": 0.86,
+        "domain": "sym3_pd",
+        "family": "A_spectral_schur",
+        "id": "external_llm_a_085",
+        "lhs_val": "147/32",
+        "rhs_val": "9/2",
+        "source": "external_llm_a",
+        "title": "Off-diagonal Frobenius squared strictly below half of trace squared for non-diagonal",
+        "witness_raw": {
+          "m": [
+            "1",
+            "7/8",
+            "7/8",
+            "1",
+            "7/8",
+            "1"
+          ]
+        }
+      },
+      {
+        "claim": "min_inv_entry >= 1/diag_max",
+        "confidence": 0.82,
+        "domain": "m_matrix_3x3",
+        "family": "A_spectral_schur",
+        "id": "external_llm_a_086",
+        "lhs_val": "0",
+        "rhs_val": "20",
+        "source": "external_llm_a",
+        "title": "Minimum inverse entry bounded below by reciprocal of diagonal maximum",
+        "witness_raw": {
+          "m": [
+            "1/20",
+            "0",
+            "0",
+            "1/20",
+            "0",
+            "1/20"
+          ]
+        }
+      },
+      {
+        "claim": "q4_rel_mse_y <= 16*q4_rel_mse_x/n",
+        "confidence": 0.55,
+        "domain": "fwht_h16",
+        "family": "B_fwht_quant",
+        "id": "external_llm_a_094",
+        "lhs_val": "1/154",
+        "rhs_val": "43/9163",
+        "source": "external_llm_a",
+        "title": "4-bit quantization relative MSE of transform below that of input times 16 over n",
+        "witness_raw": {
+          "x": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        }
+      },
+      {
+        "claim": "l1_prod_ratio <= n",
+        "confidence": 0.92,
+        "domain": "fwht_h16_mc",
+        "family": "B_fwht_quant",
+        "id": "external_llm_a_099",
+        "lhs_val": "225/4",
+        "rhs_val": "16",
+        "source": "external_llm_a",
+        "title": "l1 product ratio bounded by n",
+        "witness_raw": {
+          "x": [
+            15,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        }
+      }
+    ]
+  },
+  "planted_false_traps": {
+    "kill_rate_pct": 100.0,
+    "killed": 50,
+    "pass": true,
+    "total": 50
+  },
+  "schema_version": "popper_report_v1",
+  "seed": 20261214,
+  "stress_battery": {
+    "c11_nat_ge_2_exhaustive_range": [
+      2,
+      100000
+    ],
+    "domains_count": 14,
+    "per_survivor_deep_random_min": 1000,
+    "per_survivor_deep_targeted_min": 5000,
+    "primary_bank_random": 3400,
+    "primary_bank_targeted": 8671
+  },
+  "survivors_summary": {
+    "N0_classical_or_dominated": 937,
+    "N1_pareto_sharp_or_candidate": 406,
+    "pareto_sharp_brackets": 382,
+    "total": 1343
+  },
+  "throughput_and_economics": {
+    "c11_evals_per_sec": 6862559,
+    "c11_phase1_elapsed_ms": 2257,
+    "c11_phase1_evals": 18072288,
+    "c11_phase2_elapsed_ms": 3868,
+    "c11_phase2_evals": 23960889,
+    "c11_total_evals": 42033177,
+    "falsehoods_killed_live": 1585,
+    "falsehoods_killed_per_dollar_live": "infinite (0.00 USD live spend)",
+    "live_api_spend_usd": "0.00",
+    "projected_nebius_1k_conjectures_microusd": 53960,
+    "projected_nebius_1k_conjectures_usd": 0.054,
+    "projected_nebius_falsehoods_killed_per_usd_at_live_llm_rate": 4699.6,
+    "python_phase1_elapsed_ms": 3081,
+    "python_phase1_evals": 1248510,
+    "total_pipeline_wall_ms": 14836
+  },
+  "totals": {
+    "conjectures_evaluated": 2928,
+    "falsified": 1585,
+    "overall_kill_rate_exact": "1585/2928",
+    "overall_kill_rate_pct": 54.13,
+    "survived": 1343
+  }
+}
