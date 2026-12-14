@@ -1,10 +1,10 @@
 {
   "meta": {
-    "updated_utc": "2026-12-14T08:28:00Z",
+    "updated_utc": "2026-12-14T11:45:00Z",
     "tracker_issue_url": "https://github.com/Foundation-0/f0/issues/82",
     "ground0_archive_url": "https://github.com/Foundation-0/ground0/issues/13",
-    "total_breakthroughs": 105,
-    "total_lean_theorems": 8353,
+    "total_breakthroughs": 113,
+    "total_lean_theorems": 8508,
     "total_repos": 34,
     "orgs": [
       "Foundation-0",
@@ -2804,6 +2804,220 @@
         "post-training",
         "reproducibility",
         "technical-writeup"
+      ]
+    },
+    {
+      "id": "f0-five-vector-asymmetric-compute-prereg",
+      "date": "2026-12-14",
+      "title": "Five-Vector Asymmetric Compute Preregistration Charter with Cryptographic Pre-Execution Seals",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/f0",
+      "pr_or_url": "https://github.com/Foundation-0/f0/pull/89",
+      "status": "Open PR",
+      "domain": "Systems & Control",
+      "summary": "Seals a pre-execution charter across five asymmetric compute vectors (quantum LDPC and Q[i] couplers, frontier mathematics certificates, silent binary64 cliffs, sleep-phase continual learning with Blackwell hardware ground truth, and a machine-locked zero-budget deferral for structural biology) plus three reserve-gated frontier queues (conformal bootstrap, verified GPU SASS equivalence, and automated exact falsification). Locks exact cent-level pool budgets, matched null baselines, and fail-closed kill gates under SHA-256 manifests verified byte-identically across three isolated Python modes with 14/14 mutation kills; scope is preregistration governance rather than post-hoc empirical results.",
+      "key_invariant": "Cryptographically sealed five-vector charter with exact cent-level budgets, machine-locked zero-spend bio deferral, and 14/14 manifest mutation kills",
+      "why_it_matters": "Prevents post-hoc hypothesis drift by pinning budgets, falsification thresholds, and matched null controls before cloud compute runs begin.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": null,
+        "mutants_killed": "14/14",
+        "oracle_type": "3-mode isolated Python SHA-256 manifest + mutation verifier"
+      },
+      "tags": [
+        "preregistration",
+        "governance",
+        "reproducibility",
+        "falsification"
+      ]
+    },
+    {
+      "id": "continuum-binary64-cliff-atlas",
+      "date": "2026-12-14",
+      "title": "Silent Binary64 Cliff Atlas: Zero-Float Exact Certification Across Power Grids, Orbits, and LAPACK",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/continuum",
+      "pr_or_url": "https://github.com/Foundation-0/continuum/pull/61",
+      "status": "Open PR",
+      "domain": "Mathematics",
+      "summary": "Constructs a 154-case binary64-exact differential atlas (zero input rounding across every instance) showing that backward-stable float64 routines flip signs silently when condition numbers reach 10^6 to 10^16: 7/7 power-grid saddle-node and Kuramoto cliffs, 6/6 orbital conjunction cliffs, 10/10 LAPACK spectral/KKT/dgesv cliffs, and 57/90 (63.3%) balanced planted cliffs flip, whereas pure DC M-matrices never flip (0/3) and 0/30 well-conditioned controls flip. Pairs four exact zero-float Python oracles with a 5120-bit static ISO C11 verifier (5-way byte-identical parity, 34/34 mutants killed) and 25 Pure-Init Lean 4.36.0 theorems; scope covers exact discrete matrix and polynomial models rather than live grid telemetry.",
+      "key_invariant": "57/90 (63.3%) planted binary64 cliffs and 23/23 domain cliffs flip silently in LAPACK/SciPy versus 0/154 exact C11/Python errors and 25 Pure-Init Lean theorems",
+      "why_it_matters": "Establishes that multi-solver float64 agreement still produces silent opposite-sign stability verdicts inside the Wilkinson discriminant tube, motivating exact escalation.",
+      "verification": {
+        "lean_theorems": 25,
+        "lean_pure_init": true,
+        "c11_throughput": "5120-bit static ISO C11",
+        "mutants_killed": "34/34",
+        "oracle_type": "5-way exact-Q Python + ISO C11/ASan + Pure-Init Lean 4.36.0"
+      },
+      "tags": [
+        "wilkinson-tube",
+        "binary64",
+        "sturm-habicht",
+        "lean4",
+        "c11"
+      ]
+    },
+    {
+      "id": "ground0-frontier-math-certificates-w1",
+      "date": "2026-12-14",
+      "title": "Exact Frontier Certificate Atlas: Delsarte Kissing Bounds, Rank-47 F2 MatMul, Farkas Pruner, and Erdos-Straus",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/ground0",
+      "pr_or_url": "https://github.com/Foundation-0/ground0/pull/48",
+      "status": "Open PR",
+      "domain": "Mathematics",
+      "summary": "Ships four zero-float certificate families backed by 130 public Pure-Init Lean 4.36.0 theorems (56 kissing, 29 bilinear, 20 Farkas, 25 Erdos-Straus), 5-way Python/ISO C11 parity, and 14/14 mutation kills: exact rational Delsarte-Gegenbauer kissing bounds across all 15 dimensions d=3..16 and 24 (sharp 240 in E8 and 196,560 in the Leech lattice); a C11 bitwise F2 flip-graph search (~2.26M flips/s) discovering <4,4,4> <= 47 in 36.38 s across 9,513 verified scheme entries; an exact rational Farkas subtree pruner cutting packing B&B trees 239.3x (22,014 -> 92 nodes, 0/1,000 false prunes, 11.31M certs/s); and a universal mod-840 Erdos-Straus reduction (834/840 classes) with a 0.305 s C11 prime scan to 10^8.",
+      "key_invariant": "130 Pure-Init Lean theorems: 15/15 exact Delsarte kissing bounds, <4,4,4> <= 47 over F2 in 36.38 s, 239.3x Farkas pruning at 11.31M certs/s, and Erdos-Straus scan to 10^8",
+      "why_it_matters": "Combines high-throughput C11 combinatorial search with zero-float rational and Lean kernel verification across four classical discrete mathematics frontiers.",
+      "verification": {
+        "lean_theorems": 130,
+        "lean_pure_init": true,
+        "c11_throughput": "11.31M Farkas certs/s & 2.26M F2 flips/s",
+        "mutants_killed": "14/14",
+        "oracle_type": "5-way exact-Q Python + ISO C11 + Pure-Init Lean 4.36.0"
+      },
+      "tags": [
+        "kissing-number",
+        "matrix-multiplication",
+        "farkas",
+        "erdos-straus",
+        "lean4"
+      ]
+    },
+    {
+      "id": "siliquant-siligoedel-v33-sleep-fwht",
+      "date": "2026-12-14",
+      "title": "Unihemispheric USWS-MLP Spectral Consolidation Lifts Formal Proof Pass@4 to 41/80 Without Gradient Steps",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/siliquant",
+      "pr_or_url": "https://github.com/Moissanite-Labs/siliquant/pull/181",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Evaluates calibration-only unihemispheric spectral consolidation (WT-NREM + USWS-MLP applied to 64 down_proj adapters in 25.3 s with zero gradient updates) against K=2 supervised FWHT/REM replay and matched-compute LoRA on SiliGoedel-V3.2 under live Lean 4.36.0 checking. Calibration-only USWS-MLP lifts Pass@4 from 37/80 to 41/80 (73 -> 75/320 verified proofs, zero forgetting) with exact causal ordering USWS-MLP < Bilateral < V3.2 < RandSpecNull < USWS-Attn (2.5x centred covariance gain, 187.4x drift separation), while both K=2 replay arms sharpen Pass@1 (26-27/80) yet collapse strictly inside Arm 1 on Pass@4 (33/80, +8/-0, exact McNemar p = 0.0078125). Keeps V3.2 as flagship honestly after Arm 1 misses a strict ceiling gate.",
+      "key_invariant": "Zero-training USWS-MLP lifts Pass@4 37 -> 41/80 with 187.4x drift separation over matched Frobenius null, and strictly contains K=2 replay arms (+8/-0, p = 0.0078125)",
+      "why_it_matters": "Separates breadth-preserving spectral smoothing from diversity-narrowing supervised replay on formal theorem proving, informing on-policy consolidation design.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": null,
+        "mutants_killed": "12/12",
+        "oracle_type": "Live A100 + Lean 4.36.0 kernel grading + 3-mode offline verifier"
+      },
+      "tags": [
+        "sleep-consolidation",
+        "usws",
+        "formal-proving",
+        "quantisation"
+      ]
+    },
+    {
+      "id": "siliquant-wilkinson-tubeguard-unification",
+      "date": "2026-12-14",
+      "title": "Macroscopic Wilkinson Tube Unification: TubeGuard Output Margin Escalation and 35B MoE MC-FWHT",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/siliquant",
+      "pr_or_url": "https://github.com/Moissanite-Labs/siliquant/pull/182",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Tests the macroscopic Wilkinson discriminant-tube hypothesis across live 2.125-bpw SiliGoedel-V3.2 (A100) and 40-layer 256-expert Qwen4-35B-A3B (H200, 327,680 routing events). Inference-observable output-margin TubeGuard reaches AUROC 0.9214 (58.11% capture at 10% escalation, +48.03 pp over random, Holm p = 1.21e-65; 19.9x 64-token proof survival; 0.902-0.946 across dense NVFP4 and 35B MoE arms), while mean-centred nvfp4_mcfwht removes 92.0% of BF16-to-NVFP4 perplexity loss on 35B MoE (2.9224 -> 2.8842 vs 2.8809). Honestly falsifies global isotropic PC-WSC damping (while rescuing Layer 0 kappa = 8.12e20 Cholesky crashes) and shows 75.7%-80.7% upstream hidden-state drift structurally caps local MoE router recomputation.",
+      "key_invariant": "TubeGuard output-margin AUROC 0.9214 (19.9x 64-token survival), 35B MoE nvfp4_mcfwht -92.0% PPL loss, and honest upstream-drift bound on local router escalation",
+      "why_it_matters": "Shows where quantization behaves like a macroscopic Wilkinson tube (output margins and DC-centred micro-blocks) and where accumulated multi-layer drift breaks local rescue.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": null,
+        "mutants_killed": "10/10",
+        "oracle_type": "Live A100/H200 NVML + exact-Q witnesses + 3-mode verifier"
+      },
+      "tags": [
+        "wilkinson-tube",
+        "tubeguard",
+        "nvfp4",
+        "moe",
+        "quantisation"
+      ]
+    },
+    {
+      "id": "transverse-interp-wilkinson-tube-electrical-to-nn",
+      "date": "2026-12-14",
+      "title": "From Electrical Stability Cliffs to Neural Quantisation: Wilkinson Discriminant Tube Research Note",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/transverse-interp",
+      "pr_or_url": "https://github.com/Moissanite-Labs/transverse-interp/pull/16",
+      "status": "Open PR",
+      "domain": "Systems & Control",
+      "summary": "Sets out the unified operator framework linking float64 discriminant tubes in electrical power-grid and LAPACK stability problems to low-bit neural quantisation cliffs, recording both exact structural equivalences and explicit analogy-breaking obstructions. Contrasts single-step output-head Weyl margin control (validated at AUROC 0.90-0.95) and mean-centred micro-block Hadamard contraction against multi-layer MoE upstream hidden-state drift (75.7%-80.7% of FP16-router flips), incoherent Johnson-Lindenstrauss cancellation, and 3-bit false-safe rate tripling (0.42% -> 1.34%). Scope is an analytical and empirical synthesis note paired with sealed study receipts rather than a standalone formal proof package.",
+      "key_invariant": "Separates single-step discriminant-tube regimes (Weyl logit margin and DC-centred Hadamard) from upstream-drift-dominated deep MoE routing regimes",
+      "why_it_matters": "Prevents overclaiming analogies between floating-point numerical analysis and neural quantisation by pinning exact failure boundaries alongside validated gains.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": null,
+        "mutants_killed": null,
+        "oracle_type": "Cross-repo exact-Q & empirical synthesis note (CI verified)"
+      },
+      "tags": [
+        "wilkinson-tube",
+        "interpretability",
+        "obstructions",
+        "quantisation"
+      ]
+    },
+    {
+      "id": "silikernels-sm120-nvfp4-fwht-sass",
+      "date": "2026-12-14",
+      "title": "Blackwell sm_120a Native NVFP4 + Mean-Centred FWHT Roofline and 12,000-Case Compiler SASS/FMA Audit",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/silikernels",
+      "pr_or_url": "https://github.com/Moissanite-Labs/silikernels/pull/32",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Profiles real Blackwell sm_120a silicon (RTX PRO 4500, CUDA 13.2, root ncu and cuobjdump) with native F2FP.E2M1 SASS and zero register spills across all 11 kernels (92.7%-93.4% DRAM SOL): fused MC-FWHT_64 adds only +4.83% energy tax while cutting DC-cliff failures from 2,937/3,000 to 0/3,000 and contracting multi-outlier logit error -11.1%, alongside an honest 1-sparse attention-sink obstruction where plain E2M1 wins. A 12,000-case differential audit shows 0/12,000 CPU-vs-GPU strict disagreements while default -O3 -fmad=true triggers 4,435 divergences, 766/2,000 FP32 and 637/2,000 FP64 determinant sign flips, and 90.25%/86.25% antisymmetry violations (with explicit board-level NVML disclaimer).",
+      "key_invariant": "Zero-spill sm_120a native F2FP.E2M1 (+4.83% fused MC-FWHT_64 tax, 0/3,000 DC cliffs) and 4,435/12,000 default -O3 -fmad=true SASS sign-flip & antisymmetry breaks",
+      "why_it_matters": "Delivers real Blackwell hardware ground truth for micro-block quantisation and proves default GPU FMA contraction silently breaks exact matrix antisymmetry.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "12,000-case strict C11 + sm_120a CUDA SASS",
+        "mutants_killed": "7/7",
+        "oracle_type": "Real Blackwell sm_120a ncu/SASS + strict C11 oracle + 3-mode verifier"
+      },
+      "tags": [
+        "blackwell",
+        "nvfp4",
+        "sass",
+        "fma",
+        "fwht",
+        "cuda"
+      ]
+    },
+    {
+      "id": "f0-popper-machine-exact-falsifier",
+      "date": "2026-12-14",
+      "title": "The Popper Machine: Zero-Float Dual Python/C11 Exact Conjecture Falsifier Across 14 Mathematical Domains",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/f0",
+      "pr_or_url": "https://github.com/Foundation-0/f0/pull/90",
+      "status": "Open PR",
+      "domain": "Mathematics",
+      "summary": "Builds two independent zero-float, zero-eval adjudicators (exact Fraction Python and checked __int128 ISO C11 running 42.03M evaluations in 6.125 s = 6.86M evals/s single-threaded) over a typed AST spanning 14 domains across spectral/Kuramoto stability, FWHT/Q4 quantisation, number theory, and F2/CSS coding theory. Audits 2,928 unique conjectures with 2,924/2,924 Phase-1 parity (4 __int128 escalations) and 20/20 mutation kills, refuting 1,585/2,928 (54.13%) with exact witnesses — including 50/50 planted traps and 53/209 (25.36%) live external-model claims (27/161 at stated confidence >= 0.80) — and staging 382 Pareto-sharp unproved survivors as Lean 4.36.0 stubs.",
+      "key_invariant": "6.86M exact evals/s dual zero-float engine refutes 1,585/2,928 conjectures (53/209 live external-model claims, 27/161 high-confidence) and distils 382 Pareto brackets",
+      "why_it_matters": "Measures high-confidence mathematical overconfidence directly with exact counterexamples and feeds Pareto-sharp surviving brackets straight into formal theorem proving.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "6.86M exact evals/s single-threaded C11",
+        "mutants_killed": "20/20",
+        "oracle_type": "5-way dual zero-float Python + ISO C11/ASan adjudicator"
+      },
+      "tags": [
+        "falsification",
+        "counterexamples",
+        "exact-rational",
+        "c11",
+        "ast"
       ]
     }
   ]
