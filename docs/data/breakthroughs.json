@@ -1,10 +1,10 @@
 {
   "meta": {
-    "updated_utc": "2026-12-14T01:42:00Z",
+    "updated_utc": "2026-12-14T03:40:00Z",
     "tracker_issue_url": "https://github.com/Foundation-0/f0/issues/82",
     "ground0_archive_url": "https://github.com/Foundation-0/ground0/issues/13",
-    "total_breakthroughs": 89,
-    "total_lean_theorems": 7250,
+    "total_breakthroughs": 93,
+    "total_lean_theorems": 7333,
     "total_repos": 29,
     "orgs": [
       "Foundation-0",
@@ -13,6 +13,114 @@
     ]
   },
   "items": [
+    {
+      "id": "order1-periodic-trace-schmitt-bi0-6",
+      "date": "2026-12-14",
+      "title": "Order-1 Periodic-Trace Schmitt-PAC Equivalence and Factorial Sieve: 83 Pure-Init Lean Theorems",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/bi0",
+      "pr_or_url": "https://github.com/Foundation-0/bi0/pull/6",
+      "status": "Open PR",
+      "domain": "Mathematics",
+      "summary": "Clean-room formalisation of order-1 finite-state hysteresis guards and exact algebraic sieves in Pure-Init Lean 4.36.0 (83 public and 293 total zero-axiom theorems verified by leanchecker --fresh, 35/35 single-site source mutants killed, 5/5 CI checks, byte-exact 3-mode exact-integer Python and strict ISO C11 -O3/ASan/UBSan parity). Proves predecessor-free Order1View equivalence, dwell safety t1 + D <= t2, tight chatter floor((T + D - 1)/D), 2D state reachability, 2D - 1 synchronising words, Myhill-Nerode minimisation dichotomy (1 vs 2D states), and decidable equivalence via 6 canonical witnesses. Part B proves exact forward-difference vanishing, Hensel unipotent amplification, Lagrange rank-moment bit recovery, Presburger periodic transfer, and Nair Beta sieve 4^e <= lcm(e+1..2e+1), explicitly bounded from undecidable order-2 word-function equivalence.",
+      "key_invariant": "83 public Pure-Init Lean 4.36.0 theorems []; tight chatter floor((T+D-1)/D); 1 vs 2D Myhill-Nerode dichotomy; Nair sieve 4^e <= lcm(e+1..2e+1); 35/35 mutants; C11 bit-exact",
+      "why_it_matters": "Gives a zero-axiom, decidable formal boundary for order-1 hysteretic loop guards and exact integer factorial sieves with strict triple-oracle parity across Lean, Python, and C11.",
+      "verification": {
+        "lean_theorems": 83,
+        "lean_pure_init": true,
+        "c11_throughput": "ISO C11 -O3 & ASan/UBSan bit-exact (checked int64_t)",
+        "mutants_killed": "35/35",
+        "oracle_type": "Pure-Init Lean 4.36.0 + 3x Python Z + strict ISO C11"
+      },
+      "tags": [
+        "schmitt-pac",
+        "order1-automata",
+        "factorial-sieve",
+        "lean4",
+        "c11"
+      ]
+    },
+    {
+      "id": "caelis-v2-zero-cholesky-chiral-holosphere-28",
+      "date": "2026-12-14",
+      "title": "Caelis-v2 Release: Frozen v1 Plus Zero-Cholesky FL and Chiral Head Solving E5 at 640/640 (56x Faster)",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/holosphere",
+      "pr_or_url": "https://github.com/Moissanite-Labs/holosphere/pull/28",
+      "status": "Open PR",
+      "domain": "Systems & Control",
+      "summary": "Public compounded geometric-invariant release (ahrazzle/caelis-v2, 241,891 parameters: 109/109 frozen v1 tensors with 0.000000 drift plus 66,892 zero-gated v2 parameters, 12/12 Hub SHA-256 bit-exact, 19/19 CI, 36/36 mutants). Holds exact parity on E1-E3 (0.990625 mean, 0.00 pp regression; E1 0.9750, E2 1.0000, E3 0.9969) while solving 24-cell S^3(Q) 2-body/spectral-blind chiral E5 at 640/640 = 1.0000 (exact p = 1.48e-386) vs v1 zero-shot 0.2500 and TwoBodyGram 0.2531 (All-4 mean 0.992969, +18.75 pp). Zero-Cholesky Faddeev-LeVerrier achieves 0.0% failure across 200 near-singular clouds vs 98%-100% raw Cholesky failure; at N=512 on L4, v2_lin cuts latency 56.02x (352.42 -> 6.29 ms) and VRAM 119.46x (3,999.93 -> 33.48 MB), with Schmitt-Cayley chatter cut 16 -> 1 (5.99x noisy).",
+      "key_invariant": "109/109 frozen v1 (0.0 drift); E5 640/640 = 1.0000 (p=1.48e-386) vs v1 0.2500; All-4 0.992969 (+18.75 pp); 0.0% FL fail vs 98-100% Cholesky; N=512 56.02x speed / 119.46x VRAM",
+      "why_it_matters": "Proves that zero-gated algebraic upgrades compound onto a frozen geometric model with zero regression while resolving 2-body-blind chirality and removing Cholesky singular-matrix failures.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": null,
+        "mutants_killed": "36/36",
+        "oracle_type": "Live L4 3-seed OOD + 4/4 exact-Q oracle + 12/12 Hub SHA-256"
+      },
+      "tags": [
+        "caelis",
+        "faddeev-leverrier",
+        "chirality",
+        "schmitt-cayley",
+        "hf-release"
+      ]
+    },
+    {
+      "id": "siligoedel-v31-schmitt-proof-loop-siliquant-176",
+      "date": "2026-12-13",
+      "title": "SiliGoedel-V3.1 Release: Bit-Exact V3 Plus Schmitt Proof-Loop Stabilizer Cutting Tactic Loops 28.57%",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/siliquant",
+      "pr_or_url": "https://github.com/Moissanite-Labs/siliquant/pull/176",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Public compounded theorem-proving release (ahrazzle/SiliGoedel-V3.1, 18/18 Hub SHA-256 bit-exact, 11/11 CI, 55/55 selftest) built directly onto bit-exact SiliGoedel-V3 (7.9215 GiB .slqw and 97.07 MiB LoRA unchanged, preserving 7.23 GiB consumer VRAM) by integrating an exact-integer SchmittProofLoopStabilizer. Under head-to-head Lean 4.36.0 and leanchecker --fresh grading (80 problems, k=4, 320 attempts per arm, zero axiom violations), V3.1 preserves Pass@1 (8/80), Pass@4 (20/80), and verified attempts (30/320, 0/30 false-positive disruptions) while cutting compiler-rejected tactic loops 21 -> 15 (-28.57% relative), saving 497 wasted tokens, and lowering board-only A100 energy (2.9064 -> 2.8308 J/tok). Separate Track-2 PC-WSC+DRQ (5.04x Numina KLD drop) is honestly held back for V3.2 after a cloud decode OOM.",
+      "key_invariant": "Bit-exact V3 + exact-integer Schmitt stabilizer: Pass@1 8/80 & Pass@4 20/80 preserved (0/30 FP), tactic loops 21 -> 15 (-28.57%), -497 tokens, Track-2 5.04x KLD drop held cleanly",
+      "why_it_matters": "Demonstrates that exact-integer hysteretic decoding control cuts wasted formal-proof loops on a live 7.9 GiB prover without re-quantising weights or degrading verified Pass@4 diversity.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": null,
+        "mutants_killed": "55/55",
+        "oracle_type": "Live A100 leanchecker --fresh (640 attempts) + 18/18 Hub SHA-256"
+      },
+      "tags": [
+        "formal-proving",
+        "schmitt-stabilizer",
+        "lean4",
+        "hf-release",
+        "ancestry-compounding"
+      ]
+    },
+    {
+      "id": "silinkling-30-fail-closed-nogo-siliquant-177",
+      "date": "2026-12-14",
+      "title": "SilInkling-3.0 Fail-Closed Falsification: Short-Horizon Loop-REM Gains Do Not Transfer to 2048-Token Reasoning",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/siliquant",
+      "pr_or_url": "https://github.com/Moissanite-Labs/siliquant/pull/177",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Fail-closed falsification study (NO-GO; zero Hugging Face release published; 12/12 CI, 7/7 mutants, 14/14 SHA-256) testing direct BF16 loop-controller edits (48 down_proj tensors, 14.16M params, zero router or packed-expert drift) on SilInkling-2-Mini-FormA. Despite clean Stage-1 short-horizon wins for loop-REM at eps=0.75 (WT2 KLD 0.001540, DreamRed +1.727% at 9.76x null, AdvAmp -14.65% at 5.25x null, trap8@256 2/8 -> 3/8), full 20-problem 2,048-token evaluation regressed from 20/20 (0 stalls) to 19/20 (-5 pp, p12 stall, +7.65% tokens) as loop-REM stretched reasoning depth (p3/p1 0.8064 -> 0.8463). Default-on Schmitt-PAC at th=0.50 regressed to 18/20 (-10 pp), whereas shadow Schmitt-PAC hit 1/1 stall precision and recall (0/4 clean FPR, -85.7%/-97.7% chatter), confirming strictly opt-in guard deployment.",
+      "key_invariant": "Fail-closed NO-GO: v2 parent 20/20 > v2_loop_rem 19/20 (-5 pp) & v2_schmitt_pac 18/20 (-10 pp) despite 9.76x Stage-1 null win; shadow Schmitt-PAC 1/1 precision & recall (0/4 FPR)",
+      "why_it_matters": "Establishes a sharp empirical boundary between short-horizon spectral metrics and long-horizon looped reasoning, holding back an unimproved release while validating shadow hysteresis monitoring.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": null,
+        "mutants_killed": "7/7",
+        "oracle_type": "Live A100 20p@2048 fail-closed gate + 14/14 SHA-256 + 10 Hz NVML"
+      },
+      "tags": [
+        "falsification",
+        "looped-moe",
+        "schmitt-pac",
+        "fail-closed",
+        "orthogonal-rem"
+      ]
+    },
     {
       "id": "sleep-consolidation-alphaxiv-manuscript-transverse-interp-14",
       "date": "2026-12-14",
