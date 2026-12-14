@@ -1,10 +1,10 @@
 {
   "meta": {
-    "updated_utc": "2026-12-14T17:42:00Z",
+    "updated_utc": "2026-12-14T20:45:00Z",
     "tracker_issue_url": "https://github.com/Foundation-0/f0/issues/82",
     "ground0_archive_url": "https://github.com/Foundation-0/ground0/issues/13",
-    "total_breakthroughs": 133,
-    "total_lean_theorems": 8865,
+    "total_breakthroughs": 141,
+    "total_lean_theorems": 9113,
     "total_repos": 36,
     "orgs": [
       "Foundation-0",
@@ -3566,6 +3566,229 @@
         "fouroversix",
         "tubeguard",
         "lean4"
+      ]
+    },
+    {
+      "id": "continuum-yangmills-orthogonal-bootstrap",
+      "date": "2026-12-14",
+      "title": "Orthogonal-Polynomial Preconditioning and Zero-Float 2D Yang-Mills Quantum Bootstrap",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/continuum",
+      "pr_or_url": "https://github.com/Foundation-0/continuum/pull/64",
+      "status": "Open PR",
+      "domain": "Physics & Geometry",
+      "summary": "Replaces ill-conditioned monomial moment matrices in 1D anharmonic/double-well and 2D Yang-Mills quantum bootstrap problems with orthogonal-polynomial bases and graded diagonal congruence (D_grad M D_grad). Across 3,600 exact rational 1D checks, monomial bases suffer 185/1,800 double-well flips while Chebyshev and Legendre bases record 0/1,800 (p = 4.08e-56); in unconfined pure 2D Yang-Mills, compact-support Chebyshev fails worse (24/60 = 40.0%) whereas unbounded dyadic Hermite records 0/60 (p = 4.77e-6) and cuts condition number by 11.44 orders. Graded diagonal congruence trims C11 Bareiss pivot width 39.2%-63.9% for 3.40x-8.53x speedups and certifies unconditional rational ground-state brackets via 2-step Borwein-Wolkowicz facial reduction, with 18 core-only Lean 4.36.0 theorems and 18/18 killed mutants.",
+      "key_invariant": "Support-matched orthogonal bases eliminate 1D/2D Yang-Mills bootstrap flips (0/1,800 and 0/300) and graded Bareiss speeds exact C11 certification 3.40x-8.53x (+18 Lean theorems)",
+      "why_it_matters": "Proves basis support must match Hamiltonian confinement in quantum bootstrap SDPs and turns exact zero-float ground-state certification into a millisecond C11 procedure.",
+      "verification": {
+        "lean_theorems": 18,
+        "lean_pure_init": true,
+        "c11_throughput": "3.40x-8.53x C11 Bareiss (618-719 us at K=20)",
+        "mutants_killed": "18/18",
+        "oracle_type": "Pure-Init Lean 4.36.0 + 5-way C11/Python exact oracle"
+      },
+      "tags": [
+        "yang-mills",
+        "quantum-bootstrap",
+        "orthogonal-polynomials",
+        "bareiss",
+        "lean4",
+        "c11"
+      ]
+    },
+    {
+      "id": "rigid-realizations-wilkinson-tube-rigidity-guard",
+      "date": "2026-12-14",
+      "title": "Adaptive Wilkinson-Tube Guard for K3,3, Stewart-Gough and Connelly Stress-Matrix Rigidity",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/rigid-realizations",
+      "pr_or_url": "https://github.com/Foundation-0/rigid-realizations/pull/28",
+      "status": "Open PR",
+      "domain": "Materials & Physical",
+      "summary": "Constructs an adaptive C11 Wilkinson-tube guard with stack-allocated zero-float Bareiss/Sylvester escalation across 4,000 exact rational rigidity instances spanning 2D K3,3 conic singularities, 3D Stewart-Gough Plucker singularities, and Connelly equilibrium stress-matrix universal rigidity (5-way Python/C11/ASan parity across 222,012 entries). Against 161-422 LU/FMA rank errors, 299-332 SVD errors, 180 Cholesky universal-rigidity errors, and 667 eigvalsh ternary errors (Holm p <= 6.84e-49), the adaptive guard records 0/4,000 errors and 0/1,000 false escalations on controls. Across 100,000 well-conditioned C11 checks it runs at 236.81 ns median (0% escalations, 18.71x faster than SVD/eigvalsh), backed by 107 core-only Lean 4.36.0 theorems and 22/22 killed mutants.",
+      "key_invariant": "Adaptive Wilkinson-tube rigidity guard hits 0/4,000 errors across K3,3, Stewart-Gough and Connelly cliffs at 236.81 ns median (18.71x faster than SVD/eigvalsh; +107 Lean theorems)",
+      "why_it_matters": "Eliminates silent false-rigid and false-flexible classifications near structural and robotic singularities without paying exact-arithmetic or SVD cost on routine configurations.",
+      "verification": {
+        "lean_theorems": 107,
+        "lean_pure_init": true,
+        "c11_throughput": "236.81 ns median (18.71x vs SVD/eigvalsh; 0% esc)",
+        "mutants_killed": "22/22",
+        "oracle_type": "Pure-Init Lean 4.36.0 + 5-way C11/Python exact oracle"
+      },
+      "tags": [
+        "rigidity",
+        "stewart-gough",
+        "connelly",
+        "wilkinson-tube",
+        "lean4",
+        "c11"
+      ]
+    },
+    {
+      "id": "siliquant-siligoedel-v33-gdn-retention-boundary",
+      "date": "2026-12-14",
+      "title": "Live Lean 4.36.0 8-Arm Retention Boundary for 48-GDN Dense Provers Under Joint 1-Bit x 4/6",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/siliquant",
+      "pr_or_url": "https://github.com/Moissanite-Labs/siliquant/pull/186",
+      "status": "Merged",
+      "domain": "Efficient Computing",
+      "summary": "Evaluates stacking Joint 1-bit x 4/6 NVFP4 (5.5625 bpw, 2.8764x linear compression) and zero-float 24-byte Hone-X margin escalation onto the 48-GDN + 16-attention SiliGoedel-V3.2 prover across 8 arms and 640 live Lean 4.36.0 leanchecker proofs on H200 (board-level NVML logged). Teacher-forced negative-margin flip detection hits AUROC 0.983967, and 24-byte causal escalation catches 101/111 flips (90.99% recall at 6.92% escalation, 13.16x over random) while staying below its rational debt ceiling. Yet uniform 22.26 dB SQNR masks a greedy autoregressive drift in dense GDN layers (29/80 BF16 -> 19/80 unescalated = 65.52%, 23/80 escalated = 79.31% vs 85%/92% retention gates), triggering an honest fail-closed no-publish decision and pinpointing sensitive GDN/attention layers for recovery.",
+      "key_invariant": "24-byte escalation catches 90.99% of prover flips (AUROC 0.9840), yet dense 48-GDN retention caps at 79.31% under uniform 5.56 bpw quantisation — triggering fail-closed no-publish",
+      "why_it_matters": "Demonstrates that uniform weight SQNR and low perplexity drift can hide severe autoregressive cliffs in hybrid linear-attention theorem provers, motivating layer-selective quantisation.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "640 live Lean 4.36.0 proofs + 18/18 mutants",
+        "mutants_killed": "18/18",
+        "oracle_type": "Live H200 + Lean 4.36.0 leanchecker --fresh"
+      },
+      "tags": [
+        "quantisation",
+        "gdn",
+        "lean4",
+        "tubeguard",
+        "honest-boundary",
+        "nvfp4"
+      ]
+    },
+    {
+      "id": "silikernels-sm120-batched-tc-dualproj-honex24",
+      "date": "2026-12-14",
+      "title": "Blackwell sm_120a Batched Tensor-Core Dual-Projection and GPU-Resident 24-Byte Escalation",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/silikernels",
+      "pr_or_url": "https://github.com/Moissanite-Labs/silikernels/pull/36",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Lifts zero-inner-loop-FWHT dual-projection Joint 1-bit x 4/6 onto Blackwell sm_120a HMMA.16816 Tensor Cores alongside a 24-byte GPU-resident causal escalation epilogue, profiled live on RTX PRO 4500 (CUDA 13.2, 0/0 spills across 23 custom kernels, 272 HMMA instructions, 0 pure-GEMM shuffles, memcheck 3/3 clean, board-level NVML logged). Across B = 8, 16, 32 on three of four target shapes (up to 151936x4096 LM-head), batched dual-projection runs 1.36x-2.40x faster at 0.42x-0.74x energy/token than cuBLASLt BF16 (4.77x-17.74x over SIMT), pinpoints the SIMT-to-TC crossover at B* = 2 and HMMA saturation at B = 64, and verifies 0 mismatches across 503,808 GPU steps while reporting fused register overhead (+7.61% to +18.28%), backed by 25 core-only Lean 4.36.0 theorems and 20/20 killed mutants.",
+      "key_invariant": "Batched HMMA.16816 dual-projection beats cuBLASLt BF16 1.36x-2.40x across B=8..32 (crossover B*=2, 0/0 spills) with 0/503,808 GPU escalation mismatches (+25 Lean theorems)",
+      "why_it_matters": "Extends dual-projection 4/6 decode acceleration from single-stream latency into batched serving regimes and establishes exact batch-size boundaries for Blackwell kernel dispatch.",
+      "verification": {
+        "lean_theorems": 25,
+        "lean_pure_init": true,
+        "c11_throughput": "1.36x-2.40x vs cuBLASLt BF16 (B=8..32; 0/0 spills)",
+        "mutants_killed": "20/20",
+        "oracle_type": "Live Blackwell sm_120a CUDA/SASS + Pure-Init Lean 4.36.0"
+      },
+      "tags": [
+        "blackwell",
+        "tensor-cores",
+        "nvfp4",
+        "dual-projection",
+        "lean4",
+        "cuda"
+      ]
+    },
+    {
+      "id": "works-powergrid-kuramoto-wilkinson-guard",
+      "date": "2026-12-14",
+      "title": "Dyadic Congruence and Wilkinson-Tube Guard for IEEE Power-Grid Voltage Collapse and Kuramoto Swing",
+      "org": "aska-physical",
+      "repo": "aska-physical/works",
+      "pr_or_url": "https://github.com/aska-physical/works/pull/43",
+      "status": "Open PR",
+      "domain": "Systems & Control",
+      "summary": "Braids dyadic graded diagonal congruence (D M D) with a zero-float ISO C11 Bareiss/Sylvester/Schur oracle and Higham-Neumann/Rayleigh Wilkinson-tube guard for IEEE 14/30/57/118-bus power-flow Jacobians and Kuramoto swing Hessians (algebraic stability scope explicit). Across 4,000 exact rational instances (5-way parity), the adaptive guard records 0/4,000 errors and 0/1,000 control escalations against 402 LU errors (214 false-safe), 102-143 Cholesky errors, 150-527 raw eigvalsh errors (up to 329 false-safe), and 164 floating-point Haynsworth inertia drifts (Holm p <= 7.88e-31). Dyadic congruence cuts average Bareiss pivot width 8.08x (969.53 -> 120.00 bits) for a 3.49x C11 speedup, and 50,000 well-conditioned 10x10 screens run in 413-704 ns (9.88x-14.88x faster than eigvalsh/SVD), with 35 core-only Lean 4.36.0 theorems and 20/20 killed mutants.",
+      "key_invariant": "Power-grid/Kuramoto guard achieves 0/4,000 errors (0 false-safe) and 8.08x Bareiss bit reduction (3.49x speedup; 9.88x-14.88x faster than eigvalsh/SVD; +35 Lean theorems)",
+      "why_it_matters": "Removes silent false-stable stability classifications near voltage-collapse and oscillator-desynchronisation cliffs while keeping routine screening in the sub-microsecond regime.",
+      "verification": {
+        "lean_theorems": 35,
+        "lean_pure_init": true,
+        "c11_throughput": "413-704 ns (9.88x-14.88x vs eigvalsh/SVD; 3.49x Bareiss)",
+        "mutants_killed": "20/20",
+        "oracle_type": "Pure-Init Lean 4.36.0 + 5-way C11/Python exact oracle"
+      },
+      "tags": [
+        "power-grid",
+        "kuramoto",
+        "wilkinson-tube",
+        "bareiss",
+        "lean4",
+        "c11"
+      ]
+    },
+    {
+      "id": "gravity-orbital-conjunction-wilkinson-guard",
+      "date": "2026-12-14",
+      "title": "Certified 3-Tier Wilkinson-Tube Guard for 2D B-Plane and 3D LEO Orbital Conjunction Screening",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/gravity",
+      "pr_or_url": "https://github.com/Foundation-0/gravity/pull/38",
+      "status": "Open PR",
+      "domain": "Physics & Geometry",
+      "summary": "Certifies 2D B-plane Mahalanobis separation and 3D Rimon-Boyd/Alfano ellipsoid pencil separation (exact square-free Sturm root count on (0,1)) by braiding dyadic congruence, S2/S3-equivariant Dekker double-double arithmetic, and a 3-tier Wilkinson-tube exact guard. Across 4,000 adversarial encounters and 1,000 nulls (5,000/5,000 C11 BigInt == Python Fraction parity), naive Cholesky suffers 628 errors (438 false negatives, 751 chirality breaks), FMA adjugate 696, dyadic binary64 797, and uncertified Dekker 287 3D false negatives, while the 3-tier guard records 0/5,000 errors and 0 chirality breaks (Holm p <= 1.13e-85). Dyadic scaling cuts LEO condition numbers 11.5-12.4 orders (10.68x Bareiss3D speedup) and runs well-conditioned nulls at 234.10M encounters/s (20% faster than Cholesky), with 28 core-only Lean 4.36.0 theorems and 18/18 mutants.",
+      "key_invariant": "3-tier orbital conjunction guard hits 0/5,000 errors and 0 chirality breaks (vs 628-797 float errors) at 234.10M encounters/s and 10.68x Bareiss3D speedup (+28 Lean theorems)",
+      "why_it_matters": "Eliminates numerical false negatives and coordinate-order chirality flips in high-aspect-ratio low-Earth-orbit collision screening while beating naive Cholesky throughput.",
+      "verification": {
+        "lean_theorems": 28,
+        "lean_pure_init": true,
+        "c11_throughput": "234.10M encounters/s (0.80x Cholesky; 10.68x Bareiss3D)",
+        "mutants_killed": "18/18",
+        "oracle_type": "Pure-Init Lean 4.36.0 + 5-way C11/Python exact oracle"
+      },
+      "tags": [
+        "orbital-mechanics",
+        "conjunction",
+        "sturm",
+        "dekker",
+        "wilkinson-tube",
+        "lean4"
+      ]
+    },
+    {
+      "id": "transverse-interp-fern-ikey-tangent-rmsnorm-gram",
+      "date": "2026-12-14",
+      "title": "Anchor-Stabilised 4-Bit Recurrence, Unpaired Orthogonal Alignment, Tangent-RMSNorm Edits and Exact Curvature",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/transverse-interp",
+      "pr_or_url": "https://github.com/Moissanite-Labs/transverse-interp/pull/17",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Braids four representation-geometry operators in one verified study backed by 35 zero-axiom core-only Lean 4.36.0 theorems and 22/22 killed mutants: (1) Cayley SO(d) zero-anchored recurrence bounds 4-bit T = 1024 unrolling to O(1) (Joint 1-bit x 4/6 cos 0.9970 vs unanchored 10^33.94 explosion) and cuts dual-bank -ln 2 KL error; (2) unpaired kurtosis-rigidity alignment braided with Woodbury-Tikhonov ridge reaches 99.41% accuracy with 0.00 pp drift versus 71.81% (-27.70 pp, ||R||_2 = 77.13) for unregularised pseudoinverse (Holm p = 0.00195); (3) tangent-space Jacobian pre-inversion resolves the post-MLP RMSNorm editing wall (R^2 0.0296 -> 0.9382, flip 2.21% -> 89.47%, p = 1.22e-4); and (4) Dekker/Gram curvature records 0/2,000 near-collinear failures versus 2,000/2,000 for float32 Heron (1,471 false zeros, 257 NaNs) while quantifying a +0.559 zero-LLM length-dynamics confound.",
+      "key_invariant": "Zero-axiom study unifies O(1) 4-bit Cayley recurrence, 99.41% unpaired ridge alignment, R^2 0.0296->0.9382 tangent-RMSNorm editing, and 0/2,000 Dekker/Gram curvature (+35 [] Lean theorems)",
+      "why_it_matters": "Resolves four distinct numerical and geometric failure modes in looped models, cross-model subspace transfer, post-norm weight editing, and trajectory curvature auditing.",
+      "verification": {
+        "lean_theorems": 35,
+        "lean_pure_init": true,
+        "c11_throughput": "3-mode bit-exact Python + 8/8 Fraction oracles",
+        "mutants_killed": "22/22",
+        "oracle_type": "Zero-axiom Pure-Init Lean 4.36.0 + Fraction exact oracles"
+      },
+      "tags": [
+        "interpretability",
+        "cayley",
+        "rmsnorm",
+        "woodbury",
+        "dekker",
+        "lean4"
+      ]
+    },
+    {
+      "id": "ground0-theorem-accrual-wave1-11-packages",
+      "date": "2026-12-14",
+      "title": "Ground0 Core-Only Lean 4.36.0 Accrual Wave 1 (+11 Packages, 8,448 Hosted / 14,491 Combined)",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/ground0",
+      "pr_or_url": "https://github.com/Foundation-0/ground0/pull/52",
+      "status": "Open PR",
+      "domain": "Mathematics",
+      "summary": "Accrues 11 verified public core-only Lean 4.36.0 theorem packages (25 proof modules, 385 public theorems and 168 private helpers: 90 zero-axiom, 295 propext-only, zero Quot.sound, zero Classical.choice, zero omega, zero native_decide) from across Foundation-0, Moissanite-Labs and aska-physical directly into the unified Foundation-0/ground0 repository, raising hosted packages from 37 to 48 (85 modules, 8,448 hosted public declarations, 14,491 combined declarations including the 6,043-theorem ledger). Every package replays cleanly through cold leanchecker --fresh (36/36 kernel checks, 56/56 active GitHub Actions checks green, 683/683 SHA256SUMS, 3-mode Python verifier parity). Recorded with 0 incremental theorems in this index to avoid double-counting theorems already tallied under their source pull requests.",
+      "key_invariant": "Accrues 11 public packages (+385 public theorems) into ground0 with 36/36 cold leanchecker replays, reaching 48 hosted packages / 8,448 hosted / 14,491 combined declarations",
+      "why_it_matters": "Consolidates cross-repository machine-checked theorems into a single continuously verified core-only Lean 4.36.0 archive without dependency drift or axiom creep.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "48 hosted pkgs / 36/36 leanchecker --fresh / 56/56 CI",
+        "mutants_killed": "36/36",
+        "oracle_type": "Pure-Init Lean 4.36.0 leanchecker --fresh archive"
+      },
+      "tags": [
+        "lean4",
+        "pure-init",
+        "ground0",
+        "archive",
+        "formal-verification"
       ]
     }
   ]
