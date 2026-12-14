@@ -1,0 +1,29 @@
+name: wilkinson-tube-grand-unification
+# Verify the Universal Wilkinson-Tube Sign-Stability & Two-Tier Escalation suite:
+# zero-float ISO C11 (-O2 and ASan/UBSan) vs 3-mode isolated Python byte-identical
+# parity, raw decision-stream re-verification, 20-mutation adversarial kill suite,
+# static purity checks, and SHA-256 manifest verification.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'studies/wilkinson-tube-grand-unification/**'
+      - '.github/workflows/wilkinson-tube-grand-unification.yml'
+  pull_request:
+    paths:
+      - 'studies/wilkinson-tube-grand-unification/**'
+      - '.github/workflows/wilkinson-tube-grand-unification.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  wilkinson-tube-unification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run Universal Wilkinson-Tube dual-oracle & 20-mutation verification suite
+        run: bash studies/wilkinson-tube-grand-unification/check.sh
