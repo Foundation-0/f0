@@ -1,11 +1,11 @@
 {
   "meta": {
-    "updated_utc": "2026-12-14T03:40:00Z",
+    "updated_utc": "2026-12-14T05:22:00Z",
     "tracker_issue_url": "https://github.com/Foundation-0/f0/issues/82",
     "ground0_archive_url": "https://github.com/Foundation-0/ground0/issues/13",
-    "total_breakthroughs": 93,
-    "total_lean_theorems": 7333,
-    "total_repos": 29,
+    "total_breakthroughs": 97,
+    "total_lean_theorems": 7767,
+    "total_repos": 30,
     "orgs": [
       "Foundation-0",
       "Moissanite-Labs",
@@ -13,6 +13,114 @@
     ]
   },
   "items": [
+    {
+      "id": "optifab-biruni-morse-exact-cert-38",
+      "date": "2026-12-14",
+      "title": "Exact-Rational Morse Inertia and Al-Biruni Shadow-Flip Certification: 339 Pure-Init Lean Theorems",
+      "org": "aska-physical",
+      "repo": "aska-physical/optifab",
+      "pr_or_url": "https://github.com/aska-physical/optifab/pull/38",
+      "status": "Open PR",
+      "domain": "Materials & Physical",
+      "summary": "Zero-float exact-rational Lagrange diagonalisation, 2x2 hyperbolic lift, Bareiss determinant, and interval-box Sylvester-Gershgorin certification coupled with a source-faithful formalisation of al-Biruni\u2019s Amr al-Zilal two-shadow involution (s*s\u2019 = h^2) as an exact isomorphism to the S^2 stereographic pole flip n_z(1/r) = -n_z(r) and 3D SO(3) chart switching (339/339 zero-axiom Pure-Init Lean 4.36.0 theorems verified by leanchecker --fresh: Arith 208, Biruni 46, Sylvester 85; 12/12 CI; 5-way Python/C11 -O3/ASan/UBSan parity; 28/28 mutants + 10/10 guards). Float64 Jacobi fails on 4/15 raw (7/15 at 1e-12) poses and 16/60 raw (14/60 at 1e-12) random symmetric nulls, collapsing three singular poses to -1.929e-16 where exact-Q separates (5,1,0), (5,0,1), and (6,0,0), and certifies the q_z = 3 + n_z cavity symmetry break.",
+      "key_invariant": "339/339 Pure-Init Lean 4.36.0 theorems []; exact-Q Morse catches 7/15 pose & 14/60 null float64 errors; al-Biruni s*s\u2019=h^2 isomorphic to n_z(1/r)=-n_z(r); 28/28 mutants",
+      "why_it_matters": "Eliminates floating-point Morse-index misclassifications on near-singular physical stiffness tensors while proving an exact stereographic chart-switch equivalence grounded in primary historical geometry.",
+      "verification": {
+        "lean_theorems": 339,
+        "lean_pure_init": true,
+        "c11_throughput": "ISO C11 -O3 (~2.7 s) & ASan/UBSan bit-exact",
+        "mutants_killed": "28/28",
+        "oracle_type": "Pure-Init Lean 4.36.0 + 3x Python Q + strict ISO C11"
+      },
+      "tags": [
+        "morse-inertia",
+        "sylvester-congruence",
+        "al-biruni",
+        "lean4",
+        "c11"
+      ]
+    },
+    {
+      "id": "hadamard-dc-separation-chiral-had163-siliquant-178",
+      "date": "2026-12-14",
+      "title": "Hadamard DC Separation and Chiral Had.16.3^T Lift with PC-WSC+DRQ: 95 Pure-Init Lean Theorems & +9.69 dB",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/siliquant",
+      "pr_or_url": "https://github.com/Moissanite-Labs/siliquant/pull/178",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Proves exact DC cancellation y_0 = 0, AC invariance, uniform MSE threshold (mu/sigma)^2 > c^2/K (9/256 at K=256), and grouped H_64 scale savings (1/4 bpw) in 95 Pure-Init Lean 4.36.0 theorems (14 axiom-free [], 81 propext/Quot.sound, zero Classical.choice, leanchecker --fresh RC=0; 12/12 CI; 5-way Python/C11 parity; 26/26 mutants). Discovers chiral Had.16.3^T asymmetry lifting 28.34% Frobenius energy off diag(A,A) vs 0.00% for row-oriented Had.16.3 and Sylvester H_16. On synthetic W4A4 joint PC-WSC+DRQ x centered FWHT, SNR hits 18.06 dB (GELU), 18.63 dB (ReLU), and 20.37 dB (SwiGLU). Offline CPU replay on multilingual-e5-small gains +9.69 dB and 12.15x lower KL (12/12 layers, p=2.44e-4), while SmolLM2-360M confirms -0.13 dB non-regression (grouped H_64 -3.40 dB caveat on SwiGLU disclosed).",
+      "key_invariant": "95 Pure-Init Lean 4.36.0 theorems; chiral Had.16.3^T lifts 28.34% vs 0.00%; e5-small +9.69 dB / 12.15x lower KL (12/12 layers); 26/26 mutants; 5-way Python/C11 parity",
+      "why_it_matters": "Shows that mean-centered Hadamard rotation and chiral transpose orientation eliminate DC quantization clipping on GELU/ReLU activations while preserving SwiGLU accuracy.",
+      "verification": {
+        "lean_theorems": 95,
+        "lean_pure_init": true,
+        "c11_throughput": "ISO C11 -O3 & ASan/UBSan bit-exact",
+        "mutants_killed": "26/26",
+        "oracle_type": "Pure-Init Lean 4.36.0 + 3x Python Q + strict ISO C11 + offline replay"
+      },
+      "tags": [
+        "hadamard-dc",
+        "chiral-rotation",
+        "pc-wsc-drq",
+        "lean4",
+        "quantization"
+      ]
+    },
+    {
+      "id": "cross-domain-operator-synthesis-f0-88",
+      "date": "2026-12-14",
+      "title": "Cross-Domain Exact Operator Synthesis: 8 Verified Rational/Integer Anchors & 20/20 Mutants Across Pillars",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/f0",
+      "pr_or_url": "https://github.com/Foundation-0/f0/pull/88",
+      "status": "Open PR",
+      "domain": "Mathematics",
+      "summary": "Public cross-domain operator synthesis and self-verifying exact-rational oracle (2/2 CI, 4/4 SHA256SUMS, 3-mode isolated Python bit-exact, 20/20 non-tautological mutants killed under -O, zero floats or bare asserts) certifying 8 shared algebraic anchors across formal verification, quantization, control, and physical geometry: cleared-ring Schur-Haynsworth and double-resolvent composition; char-2 permanent/Rule-150/CSS obstructions (3^16 = 43,046,721 vs F_2); centered/grouped Hadamard DC cancellation; al-Biruni, al-Battani, Krawczyk, and Sturm witnesses; S^23 11-design moments; Strassen 7^3 < 8^3 and Faddeev-LeVerrier n_lam > 3d crossover; Gowers U^3 bent separation (1 != 1/64); and 4x4 Schur stiffness inertia.",
+      "key_invariant": "8/8 cross-domain exact-Q/Z anchors verified 3x -I bit-exact; 20/20 mutants killed under -O; Faddeev-LeVerrier n_lam > 3d crossover; bent ||f||_{U^3}^8 = 1 != 1/64",
+      "why_it_matters": "Provides one compact, independently auditable exact-arithmetic test suite tying together recurring algebraic structures and exact failure walls across repositories.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": null,
+        "mutants_killed": "20/20",
+        "oracle_type": "3x isolated Python exact-Q/Z oracle + 20/20 mutants"
+      },
+      "tags": [
+        "operator-synthesis",
+        "exact-rational",
+        "schur-complement",
+        "gowers-u3",
+        "cross-domain"
+      ]
+    },
+    {
+      "id": "siligoedel-v32-causal-nogo-siliquant-179",
+      "date": "2026-12-14",
+      "title": "SiliGoedel-V3.2 Fail-Closed NO-GO: Unmasked-Prefix Causal Diagnosis and -42.86% Schmitt Loop Replication",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/siliquant",
+      "pr_or_url": "https://github.com/Moissanite-Labs/siliquant/pull/179",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Fail-closed theorem-proving study (NO-GO, zero Hugging Face upload, 11/11 CI, 6/6 mutants, 8/8 unit selftests, 0.0 cold reload diff, peak 64.92 GiB VRAM) isolating the exact causal mechanism behind surrogate-oracle dissociation. While PC-WSC+DRQ cut zero-shot Numina KLD 5.04x and reduced Lean typecheck errors 93 -> 68 (-25) and syntax errors 28 -> 19 (-9), applying unmasked KL loss across raw file-header prefix tokens caused the adapted model to re-echo definitions inside the 384-token budget (191 -> 253/320, banned secondary declarations 11 -> 22, tampered statements 154 -> 186), lowering Pass@4 from 20/80 to 15/80. On the distinct Track-2 checkpoint, SchmittProofLoopStabilizer independently cut rejected tactic loops 14 -> 8 (-42.86%, -61.90% vs V3) with 0/23 false positives and 1,218 saved tokens.",
+      "key_invariant": "Fail-closed NO-GO: ERR_LEAN_TYPECHECK 93 -> 68 (-25) yet unmasked prefix KL drove Pass@4 20/80 -> 15/80; Schmitt loop cut 14 -> 8 (-42.86%) replicated at 0/23 FP",
+      "why_it_matters": "Pinpoints why lower perplexity and fewer type errors can still reduce Pass@4 unless LoRA KL loss is masked strictly to assistant proof tokens, while independently replicating hysteretic loop damping.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": null,
+        "mutants_killed": "6/6",
+        "oracle_type": "Live A100 leanchecker --fresh (640 attempts) + 10/10 SHA-256 + 10 Hz NVML"
+      },
+      "tags": [
+        "falsification",
+        "formal-proving",
+        "surrogate-dissociation",
+        "schmitt-stabilizer",
+        "fail-closed"
+      ]
+    },
     {
       "id": "order1-periodic-trace-schmitt-bi0-6",
       "date": "2026-12-14",
