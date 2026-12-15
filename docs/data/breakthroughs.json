@@ -1,11 +1,11 @@
 {
   "meta": {
-    "updated_utc": "2026-12-15T01:03:00Z",
+    "updated_utc": "2026-12-15T05:50:00Z",
     "tracker_issue_url": "https://github.com/Foundation-0/f0/issues/82",
     "ground0_archive_url": "https://github.com/Foundation-0/ground0/issues/13",
-    "total_breakthroughs": 146,
-    "total_lean_theorems": 9257,
-    "total_repos": 36,
+    "total_breakthroughs": 147,
+    "total_lean_theorems": 9309,
+    "total_repos": 37,
     "orgs": [
       "Foundation-0",
       "Moissanite-Labs",
@@ -22,8 +22,8 @@
       "pr_or_url": "https://github.com/aska-physical/optifab/pull/38",
       "status": "Open PR",
       "domain": "Materials & Physical",
-      "summary": "Zero-float exact-rational Lagrange diagonalisation, 2x2 hyperbolic lift, Bareiss determinant, and interval-box Sylvester-Gershgorin certification coupled with a source-faithful formalisation of al-Biruni’s Amr al-Zilal two-shadow involution (s*s’ = h^2) as an exact isomorphism to the S^2 stereographic pole flip n_z(1/r) = -n_z(r) and 3D SO(3) chart switching (339/339 zero-axiom Pure-Init Lean 4.36.0 theorems verified by leanchecker --fresh: Arith 208, Biruni 46, Sylvester 85; 12/12 CI; 5-way Python/C11 -O3/ASan/UBSan parity; 28/28 mutants + 10/10 guards). Float64 Jacobi fails on 4/15 raw (7/15 at 1e-12) poses and 16/60 raw (14/60 at 1e-12) random symmetric nulls, collapsing three singular poses to -1.929e-16 where exact-Q separates (5,1,0), (5,0,1), and (6,0,0), and certifies the q_z = 3 + n_z cavity symmetry break.",
-      "key_invariant": "339/339 Pure-Init Lean 4.36.0 theorems []; exact-Q Morse catches 7/15 pose & 14/60 null float64 errors; al-Biruni s*s’=h^2 isomorphic to n_z(1/r)=-n_z(r); 28/28 mutants",
+      "summary": "Zero-float exact-rational Lagrange diagonalisation, 2x2 hyperbolic lift, Bareiss determinant, and interval-box Sylvester-Gershgorin certification coupled with a source-faithful formalisation of al-Biruni\u2019s Amr al-Zilal two-shadow involution (s*s\u2019 = h^2) as an exact isomorphism to the S^2 stereographic pole flip n_z(1/r) = -n_z(r) and 3D SO(3) chart switching (339/339 zero-axiom Pure-Init Lean 4.36.0 theorems verified by leanchecker --fresh: Arith 208, Biruni 46, Sylvester 85; 12/12 CI; 5-way Python/C11 -O3/ASan/UBSan parity; 28/28 mutants + 10/10 guards). Float64 Jacobi fails on 4/15 raw (7/15 at 1e-12) poses and 16/60 raw (14/60 at 1e-12) random symmetric nulls, collapsing three singular poses to -1.929e-16 where exact-Q separates (5,1,0), (5,0,1), and (6,0,0), and certifies the q_z = 3 + n_z cavity symmetry break.",
+      "key_invariant": "339/339 Pure-Init Lean 4.36.0 theorems []; exact-Q Morse catches 7/15 pose & 14/60 null float64 errors; al-Biruni s*s\u2019=h^2 isomorphic to n_z(1/r)=-n_z(r); 28/28 mutants",
       "why_it_matters": "Eliminates floating-point Morse-index misclassifications on near-singular physical stiffness tensors while proving an exact stereographic chart-switch equivalence grounded in primary historical geometry.",
       "verification": {
         "lean_theorems": 339,
@@ -510,7 +510,7 @@
       "domain": "Efficient Computing",
       "summary": "Live H200 study on 35B 256-expert Qwen4-35B-A3B verifies 7 pre-registered gates, logs 3 partial outcomes and falsifies 4 (20/20 mutants, 12/12 CI, SHA-256 zero drift across 10,240 experts). Confirms the third live REM overdose cliff (REM(2.00) jumps 12.6x to 0.5764 KL), uniting 3B dense (11.01x), 26.4B looped MoE (12.49x) and 35B MoE (12.6x), while 4-bit REM(0.15) trims DreamAmp -4.2% and AdvAmp -9.9% (+0.0062 KL). Uncovers the Sparse-MoE Router Amplification Law: exact FP32 fold-back (W Q) Q^T -> bf16 (rel_frob 3e-8) amplifies across 40 layers into 3.83% top-8 router flips and 0.0226 KL; folded FWHT x 4b DRQ still beats unrotated C1e by -10.49% (0.0963, 12/12 OCR), 40/40 USWS cuts coupling 0.8467 -> 0.7218, and Schmitt-MultiBand restores 12/12 OCR (0/12 FPR, -93.75% chatter) while honestly reporting a 1/2 PGD bypass.",
       "key_invariant": "3-for-3 REM overdose cliff (12.6x, 0.5764 KL); Router Amplification Law (3e-8 bf16 fold-back -> 3.83% flips, 0.0226 KL); folded FWHT x 4b DRQ -10.49% (0.0963, 12/12 OCR); Schmitt-MultiBand 0/12 FPR & -93.75% chatter (1/2 PGD bypass falsified)",
-      "why_it_matters": "Demonstrates why weight-folded orthogonal rotations incur a depth-amplified routing tax on sparse MoE architectures — pointing directly to online activation-side transforms — while verifying the REM overdose cliff and hysteretic filtering on a live 35B model with all four falsifications recorded; board-only NVML telemetry and zero weights stored in git.",
+      "why_it_matters": "Demonstrates why weight-folded orthogonal rotations incur a depth-amplified routing tax on sparse MoE architectures \u2014 pointing directly to online activation-side transforms \u2014 while verifying the REM overdose cliff and hysteretic filtering on a live 35B model with all four falsifications recorded; board-only NVML telemetry and zero weights stored in git.",
       "verification": {
         "lean_theorems": 0,
         "lean_pure_init": false,
@@ -886,7 +886,7 @@
       "pr_or_url": "https://github.com/Moissanite-Labs/siliquant/pull/163",
       "status": "Open PR",
       "domain": "Efficient Computing",
-      "summary": "Live H200 evaluation on Gemma-4-26B-A4B-it verifies 9/13 pre-registered gates, falsifies 3, and leaves 1 joint arm unrun. Confirms the cross-architecture MoE router cliff: quantising 0.0422% of parameters (routers alone) causes 1.296954 KL and 11.875% top-8 churn; 4-bit curvature-weighted quantisation beats round-to-nearest by -6.44%, and dynamic-range clipping improves by -1.83% across all 3,840 experts (1.484996 vs 1.512675). Fourth-order Butterworth filtering crushes static Nyquist attacks (KL 6.57812 -> 0.0000, 12/12 OCR vs 10/12 for 2x2 box), yet 60-step adaptive STE+EoT PGD breaks standalone Butterworth (KL=26.625, flipping QX7492 to OX7492) with 99.29% in-band energy (sp<4px = 0.00709) — empirically confirming the spectral phase obstruction. Static filter+adapter interference drops OCR 12/12 -> 9/12 (erank 59.7-62.5 > 47.835).",
+      "summary": "Live H200 evaluation on Gemma-4-26B-A4B-it verifies 9/13 pre-registered gates, falsifies 3, and leaves 1 joint arm unrun. Confirms the cross-architecture MoE router cliff: quantising 0.0422% of parameters (routers alone) causes 1.296954 KL and 11.875% top-8 churn; 4-bit curvature-weighted quantisation beats round-to-nearest by -6.44%, and dynamic-range clipping improves by -1.83% across all 3,840 experts (1.484996 vs 1.512675). Fourth-order Butterworth filtering crushes static Nyquist attacks (KL 6.57812 -> 0.0000, 12/12 OCR vs 10/12 for 2x2 box), yet 60-step adaptive STE+EoT PGD breaks standalone Butterworth (KL=26.625, flipping QX7492 to OX7492) with 99.29% in-band energy (sp<4px = 0.00709) \u2014 empirically confirming the spectral phase obstruction. Static filter+adapter interference drops OCR 12/12 -> 9/12 (erank 59.7-62.5 > 47.835).",
       "key_invariant": "Live Gemma-4-26B H200 (9/13 verified, 3 falsified, 1 unrun): 0.0422% router cliff (1.297 KL, 11.88% churn); 60-step adaptive PGD breaks standalone Butterworth (KL=26.625, 99.29% in-band)",
       "why_it_matters": "Establishes cross-architecture generality of the MoE router cliff while delivering a live empirical confirmation of the formal spectral phase obstruction and documenting static filter-adapter interference that requires joint post-filter calibration; telemetry is board-only NVML (118.97 Wh) and no weights are published.",
       "verification": {
@@ -3002,7 +3002,7 @@
       "pr_or_url": "https://github.com/Foundation-0/f0/pull/90",
       "status": "Open PR",
       "domain": "Mathematics",
-      "summary": "Builds two independent zero-float, zero-eval adjudicators (exact Fraction Python and checked __int128 ISO C11 running 42.03M evaluations in 6.125 s = 6.86M evals/s single-threaded) over a typed AST spanning 14 domains across spectral/Kuramoto stability, FWHT/Q4 quantisation, number theory, and F2/CSS coding theory. Audits 2,928 unique conjectures with 2,924/2,924 Phase-1 parity (4 __int128 escalations) and 20/20 mutation kills, refuting 1,585/2,928 (54.13%) with exact witnesses — including 50/50 planted traps and 53/209 (25.36%) live external-model claims (27/161 at stated confidence >= 0.80) — and staging 382 Pareto-sharp unproved survivors as Lean 4.36.0 stubs.",
+      "summary": "Builds two independent zero-float, zero-eval adjudicators (exact Fraction Python and checked __int128 ISO C11 running 42.03M evaluations in 6.125 s = 6.86M evals/s single-threaded) over a typed AST spanning 14 domains across spectral/Kuramoto stability, FWHT/Q4 quantisation, number theory, and F2/CSS coding theory. Audits 2,928 unique conjectures with 2,924/2,924 Phase-1 parity (4 __int128 escalations) and 20/20 mutation kills, refuting 1,585/2,928 (54.13%) with exact witnesses \u2014 including 50/50 planted traps and 53/209 (25.36%) live external-model claims (27/161 at stated confidence >= 0.80) \u2014 and staging 382 Pareto-sharp unproved survivors as Lean 4.36.0 stubs.",
       "key_invariant": "6.86M exact evals/s dual zero-float engine refutes 1,585/2,928 conjectures (53/209 live external-model claims, 27/161 high-confidence) and distils 382 Pareto brackets",
       "why_it_matters": "Measures high-confidence mathematical overconfidence directly with exact counterexamples and feeds Pareto-sharp surviving brackets straight into formal theorem proving.",
       "verification": {
@@ -3029,7 +3029,7 @@
       "pr_or_url": "https://github.com/Foundation-0/math0/pull/107",
       "status": "Open PR",
       "domain": "Mathematics",
-      "summary": "Certifies 28 of 29 group-algebra CSS quantum LDPC candidates via symmetry-broken binary SAT and exact rational Farkas duality, compressing orbit search from 3,325 to 223 representatives and proving 3 explicit Farkas impossibilities. Finds 10 girth-6 weight-8 codes exceeding the Gross benchmark ratio kd^2/n = 12 — led by a [[192,18,14]] code at 147/8 = 18.375 and a [[180,14,15]] code at 35/2 = 17.5 — against 0 of 200 degree-matched random CSS nulls. Pairs this with an exact Gaussian-rational 6-port coupler passivity oracle (|S_0,3|^2 = 274,496/147,976,093) exhibiting 2 binary64 divergence witnesses, backed by 34 Lean 4.36.0 core-only theorems and 30/30 killed mutants.",
+      "summary": "Certifies 28 of 29 group-algebra CSS quantum LDPC candidates via symmetry-broken binary SAT and exact rational Farkas duality, compressing orbit search from 3,325 to 223 representatives and proving 3 explicit Farkas impossibilities. Finds 10 girth-6 weight-8 codes exceeding the Gross benchmark ratio kd^2/n = 12 \u2014 led by a [[192,18,14]] code at 147/8 = 18.375 and a [[180,14,15]] code at 35/2 = 17.5 \u2014 against 0 of 200 degree-matched random CSS nulls. Pairs this with an exact Gaussian-rational 6-port coupler passivity oracle (|S_0,3|^2 = 274,496/147,976,093) exhibiting 2 binary64 divergence witnesses, backed by 34 Lean 4.36.0 core-only theorems and 30/30 killed mutants.",
       "key_invariant": "10 girth-6 exact-certified qLDPC codes beat kd^2/n = 12 up to 147/8 = 18.375 (0/200 random nulls) alongside exact Gaussian-rational 6-port binary64 cliffs and 34 core-only Lean theorems",
       "why_it_matters": "Eliminates heuristic distance estimates in quantum LDPC code search and proves exact rational network verification catches floating-point passivity errors in microwave couplers.",
       "verification": {
@@ -3194,7 +3194,7 @@
       "pr_or_url": "https://github.com/Foundation-0/math0/pull/109",
       "status": "Open PR",
       "domain": "Mathematics",
-      "summary": "Closes the non-abelian weight-8 [[180,12,15]] code at exact distance d_X = d_Z = 15 (kd^2/n = 15) and certifies 5 lower-weight girth-6 weight-6 quantum LDPC codes surpassing the Gross benchmark ratio of 12 — led by a bivariate bicycle [[288,12,18]] code at 27/2 = 13.5 and a non-abelian [[252,10,18]] code at 90/7 = 12.857 — against only 1 of 1,400 degree-matched random CSS nulls. Extends exact Gaussian-rational scattering verification to 12-port networks, exposing dual-direction binary64 passivity cliffs with 23.14x passive and 282.57x active crosstalk collapse, including an exact negative minor ab - c^2 = -633,318,697,598,976 flipped by binary64 to +1/2. Verified by 20 core-only Lean 4.36.0 theorems and 28/28 killed mutants.",
+      "summary": "Closes the non-abelian weight-8 [[180,12,15]] code at exact distance d_X = d_Z = 15 (kd^2/n = 15) and certifies 5 lower-weight girth-6 weight-6 quantum LDPC codes surpassing the Gross benchmark ratio of 12 \u2014 led by a bivariate bicycle [[288,12,18]] code at 27/2 = 13.5 and a non-abelian [[252,10,18]] code at 90/7 = 12.857 \u2014 against only 1 of 1,400 degree-matched random CSS nulls. Extends exact Gaussian-rational scattering verification to 12-port networks, exposing dual-direction binary64 passivity cliffs with 23.14x passive and 282.57x active crosstalk collapse, including an exact negative minor ab - c^2 = -633,318,697,598,976 flipped by binary64 to +1/2. Verified by 20 core-only Lean 4.36.0 theorems and 28/28 killed mutants.",
       "key_invariant": "5 certified weight-6 girth-6 qLDPC codes beat kd^2/n = 12 up to 27/2 = 13.5 (1/1,400 nulls) and 12-port Q[i] active cliff flips ab - c^2 = -633,318,697,598,976 to +1/2 (+20 Lean)",
       "why_it_matters": "Pushes exact-certified quantum LDPC performance down to weight-6 check operators while showing larger microwave coupler networks suffer even sharper opposite-sign floating-point cliffs.",
       "verification": {
@@ -3248,7 +3248,7 @@
       "pr_or_url": "https://github.com/Foundation-0/ground0/pull/50",
       "status": "Open PR",
       "domain": "Mathematics",
-      "summary": "Adds 81 core-only Lean 4.36.0 theorems (8 with empty axiom set and 73 using only propext; verified by leanchecker --fresh) in two modules. First, 25 theorems in KissingD17To23 close dimensions 17 through 23 — completing all 22 dimensions d = 3..24 in Lean including the sharpened dimension-23 bound 128,095. Second, 56 theorems in PopperSurvivors formalize 46 universal results from the Popper falsifier's Pareto frontier — including a general-n 4-bit quantisation master bound 196 * rel_mse <= ((n - 2)/n) * crest^2, Erdos-Turan Sidon bounds, and binary CSS strict Singleton bounds d_X + d_Z <= n — alongside 10 exact refutation theorems ruling out 23 empirical survivors across 13 clusters, with 21/21 killed mutants.",
+      "summary": "Adds 81 core-only Lean 4.36.0 theorems (8 with empty axiom set and 73 using only propext; verified by leanchecker --fresh) in two modules. First, 25 theorems in KissingD17To23 close dimensions 17 through 23 \u2014 completing all 22 dimensions d = 3..24 in Lean including the sharpened dimension-23 bound 128,095. Second, 56 theorems in PopperSurvivors formalize 46 universal results from the Popper falsifier's Pareto frontier \u2014 including a general-n 4-bit quantisation master bound 196 * rel_mse <= ((n - 2)/n) * crest^2, Erdos-Turan Sidon bounds, and binary CSS strict Singleton bounds d_X + d_Z <= n \u2014 alongside 10 exact refutation theorems ruling out 23 empirical survivors across 13 clusters, with 21/21 killed mutants.",
       "key_invariant": "81 core-only Lean 4.36.0 theorems (25 closing all 22/22 d=3..24 kissing bounds + 56 universal and refutation theorems for Popper survivors)",
       "why_it_matters": "Completes the full d=3..24 Delsarte kissing-number table inside Lean's core kernel and closes the loop from automated conjecture falsification to machine-checked theorems.",
       "verification": {
@@ -3302,7 +3302,7 @@
       "pr_or_url": "https://github.com/Moissanite-Labs/silikernels/pull/34",
       "status": "Open PR",
       "domain": "Efficient Computing",
-      "summary": "Profiles two Blackwell sm_120a kernel families on live RTX PRO 4500 silicon (CUDA 13.2, zero register spills, board-level NVML caveat noted). First, the fused 1-bit gated mean-centred FWHT x adaptive 4/6 NVFP4 kernel (5.5625 bits/weight) wins or ties all 9 of 9 activation regimes across 65,536 blocks — cutting mixed-regime error 62.32% and canonical Walsh-trap error 8.27x — at 610.98 GB/s, 90.64% DRAM speed-of-light, and 5.195 microjoules/token with 0 of 65,536 format mismatches. Second, two-tier equivariant Dekker 2x2 determinant kernels achieve 0 of 1,000,000 sign flips and 0 of 1,000,000 antisymmetry violations in both FP32 (+0.01% latency, 750.49 GB/s) and FP64 (+0.02%, 750.82 GB/s), versus 9.17%/9.15% antisymmetry breaks in Kahan FMA and 67.15%/62.90% in default FMA, with 24/24 killed mutants.",
+      "summary": "Profiles two Blackwell sm_120a kernel families on live RTX PRO 4500 silicon (CUDA 13.2, zero register spills, board-level NVML caveat noted). First, the fused 1-bit gated mean-centred FWHT x adaptive 4/6 NVFP4 kernel (5.5625 bits/weight) wins or ties all 9 of 9 activation regimes across 65,536 blocks \u2014 cutting mixed-regime error 62.32% and canonical Walsh-trap error 8.27x \u2014 at 610.98 GB/s, 90.64% DRAM speed-of-light, and 5.195 microjoules/token with 0 of 65,536 format mismatches. Second, two-tier equivariant Dekker 2x2 determinant kernels achieve 0 of 1,000,000 sign flips and 0 of 1,000,000 antisymmetry violations in both FP32 (+0.01% latency, 750.49 GB/s) and FP64 (+0.02%, 750.82 GB/s), versus 9.17%/9.15% antisymmetry breaks in Kahan FMA and 67.15%/62.90% in default FMA, with 24/24 killed mutants.",
       "key_invariant": "Blackwell sm_120a Joint 1-bit x 4/6 wins 9/9 regimes (90.64% SOL, 0/0 spills) and equivariant Dekker achieves 0/1M flips & antisymmetry breaks at +0.01%/+0.02% overhead",
       "why_it_matters": "Proves combined gated Hadamard + 4/6 micro-block quantisation stays bandwidth-bound on Blackwell silicon and shows exact antisymmetric 2x2 determinants cost essentially zero throughput.",
       "verification": {
@@ -3330,7 +3330,7 @@
       "pr_or_url": "https://github.com/Moissanite-Labs/siliquant/pull/184",
       "status": "Open PR",
       "domain": "Efficient Computing",
-      "summary": "Evaluates strictly causal output-margin escalation end to end on 80 held-out Lean 4.36.0 proof tasks (live kernel verification, zero BF16 peeking, zero future leakage, board-level NVML caveat noted). Quantised decoding drops Pass@1 from 26/80 (BF16) to 3/80; escalating 9.74% of tokens via causal logit-margin gating recovers 14 of 23 lost proofs to 17/80 (60.87% recovery, 35.01% flip precision = 20.2x random, Holm p = 0.00919 vs quantised and p = 0.04139 vs 10% random), while escalating 4.87% reaches 14/80 — matching 10% entropy escalation at half the budget. Direct testing of unihemispheric sleep-consolidation adapters confirms positive normalised-margin widening (+0.000030, Wilcoxon p = 0.01736 theorem-level, p = 1.35e-6 token-level), concentrated on hard unsolved theorems (p = 0.000529) versus already-mastered tasks (p = 0.827), with 12/12 killed mutants.",
+      "summary": "Evaluates strictly causal output-margin escalation end to end on 80 held-out Lean 4.36.0 proof tasks (live kernel verification, zero BF16 peeking, zero future leakage, board-level NVML caveat noted). Quantised decoding drops Pass@1 from 26/80 (BF16) to 3/80; escalating 9.74% of tokens via causal logit-margin gating recovers 14 of 23 lost proofs to 17/80 (60.87% recovery, 35.01% flip precision = 20.2x random, Holm p = 0.00919 vs quantised and p = 0.04139 vs 10% random), while escalating 4.87% reaches 14/80 \u2014 matching 10% entropy escalation at half the budget. Direct testing of unihemispheric sleep-consolidation adapters confirms positive normalised-margin widening (+0.000030, Wilcoxon p = 0.01736 theorem-level, p = 1.35e-6 token-level), concentrated on hard unsolved theorems (p = 0.000529) versus already-mastered tasks (p = 0.827), with 12/12 killed mutants.",
       "key_invariant": "Causal logit-margin escalation recovers 60.87% of quantisation-lost Lean 4 proofs (3 -> 17/80 at 9.74% escalation, 20.2x precision) and sleep adapters widen hard-task margins (p = 0.000529)",
       "why_it_matters": "Validates discriminant-tube escalation on real multi-step formal proof generation rather than next-token proxies and directly links spectral consolidation to margin widening.",
       "verification": {
@@ -3439,7 +3439,7 @@
       "pr_or_url": "https://github.com/Moissanite-Labs/hone/pull/22",
       "status": "Open PR",
       "domain": "Systems & Control",
-      "summary": "Replaces 8,192-byte rolling quantile windows in causal token escalation with a 24-byte (3 x int64 fixed-point Q32.32, zero float, zero heap, O(1)) Robbins-Monro plus asymmetric debt-feedback anti-windup controller. Runs at 6.39-6.79 nanoseconds/token (147-157M tokens/s) — 341.33x smaller and 24.9-25.2x faster than a sorted 2,048-token window (988-1,005x faster than quickselect). Across 2,059,970 token evaluations spanning 6 regimes and 5 seeds, beats 2,048-window tracking error on 6 of 6 regimes at 10% target (0.02-0.66 pp error vs 20.66-47.61% static), leads bursty phase-shift regimes (+2.23 pp recall / +1.83 pp precision), and discloses exact step-jump lag and heavy-tail trade-offs. Verified by 5-way C11/Python parity, 22/22 killed mutants, and 40 core-only Lean 4.36.0 theorems proving exact adversarial budget ceilings.",
+      "summary": "Replaces 8,192-byte rolling quantile windows in causal token escalation with a 24-byte (3 x int64 fixed-point Q32.32, zero float, zero heap, O(1)) Robbins-Monro plus asymmetric debt-feedback anti-windup controller. Runs at 6.39-6.79 nanoseconds/token (147-157M tokens/s) \u2014 341.33x smaller and 24.9-25.2x faster than a sorted 2,048-token window (988-1,005x faster than quickselect). Across 2,059,970 token evaluations spanning 6 regimes and 5 seeds, beats 2,048-window tracking error on 6 of 6 regimes at 10% target (0.02-0.66 pp error vs 20.66-47.61% static), leads bursty phase-shift regimes (+2.23 pp recall / +1.83 pp precision), and discloses exact step-jump lag and heavy-tail trade-offs. Verified by 5-way C11/Python parity, 22/22 killed mutants, and 40 core-only Lean 4.36.0 theorems proving exact adversarial budget ceilings.",
       "key_invariant": "24-byte zero-float O(1) controller (341.33x smaller, 25x faster at 6.39-6.79 ns/tok) beats W=2048 tracking across 6/6 regimes with 40 core-only Lean 4 ceiling certificates",
       "why_it_matters": "Eliminates per-request window buffers and sorting latency from causal decoding escalation while formally bounding worst-case adversarial budget overshoot.",
       "verification": {
@@ -3634,7 +3634,7 @@
       "status": "Merged",
       "domain": "Efficient Computing",
       "summary": "Evaluates stacking Joint 1-bit x 4/6 NVFP4 (5.5625 bpw, 2.8764x linear compression) and zero-float 24-byte Hone-X margin escalation onto the 48-GDN + 16-attention SiliGoedel-V3.2 prover across 8 arms and 640 live Lean 4.36.0 leanchecker proofs on H200 (board-level NVML logged). Teacher-forced negative-margin flip detection hits AUROC 0.983967, and 24-byte causal escalation catches 101/111 flips (90.99% recall at 6.92% escalation, 13.16x over random) while staying below its rational debt ceiling. Yet uniform 22.26 dB SQNR masks a greedy autoregressive drift in dense GDN layers (29/80 BF16 -> 19/80 unescalated = 65.52%, 23/80 escalated = 79.31% vs 85%/92% retention gates), triggering an honest fail-closed no-publish decision and pinpointing sensitive GDN/attention layers for recovery.",
-      "key_invariant": "24-byte escalation catches 90.99% of prover flips (AUROC 0.9840), yet dense 48-GDN retention caps at 79.31% under uniform 5.56 bpw quantisation — triggering fail-closed no-publish",
+      "key_invariant": "24-byte escalation catches 90.99% of prover flips (AUROC 0.9840), yet dense 48-GDN retention caps at 79.31% under uniform 5.56 bpw quantisation \u2014 triggering fail-closed no-publish",
       "why_it_matters": "Demonstrates that uniform weight SQNR and low perplexity drift can hide severe autoregressive cliffs in hybrid linear-attention theorem provers, motivating layer-selective quantisation.",
       "verification": {
         "lean_theorems": 0,
@@ -3905,28 +3905,56 @@
     {
       "id": "math0-allr-fuss-catalan-burgers-quasimodular",
       "date": "2026-12-15",
-      "title": "All-r Fuss-Catalan Quasimodular Master Formula, Formal Burgers Flow, and Sharp k = 13 Ramanujan Delta Onset",
+      "title": "All-r Fuss-Catalan Quasimodular Master Formula, Weierstrass-Padic Exponential Law, and Sharp k = 13 Ramanujan Delta Onset",
       "org": "Foundation-0",
       "repo": "Foundation-0/math0",
       "pr_or_url": "https://github.com/Foundation-0/math0/pull/112",
       "status": "Open PR",
       "domain": "Mathematics",
-      "summary": "Unifies OEIS A355350 (r = 0) and A355360 (r = 1) into an all-r, all-k quasimodular master formula F_{r,k} = (1/k) sum_j (beta_k(r)^{k-1-2j}/(k-1-2j)!) Psi_{k,j} with beta_k(r) = k*r + (k+2)/2 over Ramanujan's differential ring Q[E_2, E_4, E_6]. Proves compositional Lagrange-Burgers flow L_{r+s} = L_r o L_s, formal inviscid Burgers PDE d_r U = U(u d_u U), Voiculescu S-transform shift, total even-column vanishing at r = -(k+2)/(2k), all 16 exact Eisenstein/divisor-sum formulas for k = 1..8, exact k = 6 cube completion (4/3)(3r+2)^3 Sigma_1 via Ramanujan quadratic closure, structural resolution of weight-block beta_k monomiality versus Fuss-Catalan simple roots, and sharp cusp-form onset at k = 13 with Ramanujan Delta coefficient -109967/150450048000 (reduced, 109967 = 11 * 13 * 769). Backed by 55 core-only Lean 4.36.0 theorems, 1,800 4-way exact rational checks, and 7/7 killed mutants.",
-      "key_invariant": "Master formula F_{r,k} = (1/k) sum (beta_k^{k-1-2j}/(k-1-2j)!) Psi_{k,j} unifies all-r A355350/A355360 with exact k=6 cube completion and sharp k=13 Ramanujan Delta onset -109967/150450048000 (+55 Lean)",
-      "why_it_matters": "Explains why seemingly separate combinatorial divisor-sum families collapse to pure beta_k powers for positive weights and pinpoints the exact degree where modular cusp forms enter.",
+      "summary": "Unifies OEIS A355350 (r = 0) and A355360 (r = 1) into an all-r, all-k quasimodular master formula F_{r,k} = (1/k) sum_j (beta_k(r)^{k-1-2j}/(k-1-2j)!) Psi_{k,j} with beta_k(r) = k*r + (k+2)/2 over Ramanujan's differential ring Q[E_2, E_4, E_6]. Proves compositional Lagrange-Burgers flow, the formal inviscid Burgers PDE, all 16 exact formulas for k = 1..8, exact k = 6 cube completion, and sharp Ramanujan Delta onset at k = 13 (-109967/150450048000, reduced with 109967 = 11 * 13 * 769). Part 2 (WeierstrassPadic.lean) adds the exponential straightening H(z) = exp(sum (c_k/k) z^k) and exact all-primes p >= 5 mod p^2 cusp congruence with Clausen-von Staudt valuation v_p(c_main) = 0 and a_E(13) = 231/54525952. Verified by 107 core-only Lean 4.36.0 theorems, 3-mode exact rational checks, and 10/10 killed mutants.",
+      "key_invariant": "Master formula F_{r,k} plus Weierstrass-Padic exponential H(z) = exp(sum (c_k/k) z^k) and all-primes p >= 5 mod p^2 cusp congruence (a_E(13) = 231/54525952, Delta onset -109967/150450048000; 107 Lean)",
+      "why_it_matters": "Explains why separate divisor-sum families collapse to pure beta_k powers for positive weights, pinpoints the exact degree where modular cusp forms enter, and proves their universal p-adic congruence for every prime p >= 5 in core-only Lean.",
       "verification": {
-        "lean_theorems": 55,
+        "lean_theorems": 107,
         "lean_pure_init": true,
-        "c11_throughput": "1,800 4-way exact Q checks (3-mode parity) + 55/55 Lean",
-        "mutants_killed": "7/7",
+        "c11_throughput": "107/107 Lean 4.36.0 + 3-mode exact-Q + 16/16 SHA256",
+        "mutants_killed": "10/10",
         "oracle_type": "Pure-Init Lean 4.36.0 + 3-mode exact-Q Python oracle"
       },
       "tags": [
         "quasimodular",
         "fuss-catalan",
+        "weierstrass-padic",
         "ramanujan-delta",
         "burgers",
         "oeis",
+        "lean4"
+      ]
+    },
+    {
+      "id": "all-r-fuss-catalan-quasimodular-palomar",
+      "date": "2026-12-15",
+      "title": "Standalone Palomar Package for All-r Fuss-Catalan Quasimodular Master Formula (Multi-Kernel Verified)",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/all-r-fuss-catalan-quasimodular",
+      "pr_or_url": "https://github.com/Foundation-0/all-r-fuss-catalan-quasimodular",
+      "status": "Published",
+      "domain": "Mathematics",
+      "summary": "Standalone Apache 2.0 formalisation package built for the Palomar Registry from the all-r Fuss-Catalan quasimodular master formula, general commutative Q-algebra Lagrange-Burgers spectral-gap law, exact columns k = 1..8, k = 6 cube completion, and sharp k = 13 Ramanujan Delta cusp-form onset. Challenge.lean stays under 300 lines (297 lines, 19,237 bytes) with explicit scope disclosure separating formal graded Ramanujan algebra from analytic q-series evaluation. Full Palomar mechanical preflight CI (run 49458055366) passed with zero warnings and zero errors across 12 audited theorems verified by three independent checkers: Lean 4.36.0 default kernel, con-ron (--verified), and nanoda_bin. Theorem count is recorded as 0 here so the 107 source theorems tracked in Foundation-0/math0#112 are not double-counted.",
+      "key_invariant": "Standalone 297-line Challenge.lean passes full Palomar preflight across 12 audited theorems on Lean 4.36.0, con-ron (--verified), and nanoda_bin with zero warnings and zero errors (deduplicated against math0#112)",
+      "why_it_matters": "Packages a core-only Lean 4.36.0 algebraic proof in a compact, self-contained format that three independent type-checkers audit automatically from scratch.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "12/12 Palomar CI: Lean 4.36.0 + con-ron + nanoda_bin",
+        "mutants_killed": null,
+        "oracle_type": "3-kernel Palomar CI (Lean 4.36.0 + con-ron + nanoda_bin)"
+      },
+      "tags": [
+        "quasimodular",
+        "fuss-catalan",
+        "palomar",
+        "multi-kernel",
         "lean4"
       ]
     }
