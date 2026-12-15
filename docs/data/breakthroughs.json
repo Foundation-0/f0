@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated_utc": "2026-12-15T05:50:00Z",
+    "updated_utc": "2026-12-15T06:05:00Z",
     "tracker_issue_url": "https://github.com/Foundation-0/f0/issues/82",
     "ground0_archive_url": "https://github.com/Foundation-0/ground0/issues/13",
     "total_breakthroughs": 147,
@@ -3932,15 +3932,15 @@
       ]
     },
     {
-      "id": "all-r-fuss-catalan-quasimodular-palomar",
+      "id": "all-r-fcq-palomar",
       "date": "2026-12-15",
       "title": "Standalone Palomar Package for All-r Fuss-Catalan Quasimodular Master Formula (Multi-Kernel Verified)",
       "org": "Foundation-0",
-      "repo": "Foundation-0/all-r-fuss-catalan-quasimodular",
-      "pr_or_url": "https://github.com/Foundation-0/all-r-fuss-catalan-quasimodular",
+      "repo": "Foundation-0/all-r-fcq",
+      "pr_or_url": "https://github.com/Foundation-0/all-r-fcq",
       "status": "Published",
       "domain": "Mathematics",
-      "summary": "Standalone Apache 2.0 formalisation package built for the Palomar Registry from the all-r Fuss-Catalan quasimodular master formula, general commutative Q-algebra Lagrange-Burgers spectral-gap law, exact columns k = 1..8, k = 6 cube completion, and sharp k = 13 Ramanujan Delta cusp-form onset. Challenge.lean stays under 300 lines (297 lines, 19,237 bytes) with explicit scope disclosure separating formal graded Ramanujan algebra from analytic q-series evaluation. Full Palomar mechanical preflight CI (run 49458055366) passed with zero warnings and zero errors across 12 audited theorems verified by three independent checkers: Lean 4.36.0 default kernel, con-ron (--verified), and nanoda_bin. Theorem count is recorded as 0 here so the 107 source theorems tracked in Foundation-0/math0#112 are not double-counted.",
+      "summary": "Standalone Apache 2.0 formalisation package built for the Palomar Registry from the all-r Fuss-Catalan quasimodular master formula, general commutative Q-algebra Lagrange-Burgers spectral-gap law, exact columns k = 1..8, k = 6 cube completion, and sharp k = 13 Ramanujan Delta cusp-form onset. Challenge.lean stays under 300 lines (297 lines, 19,237 bytes) with explicit scope disclosure separating formal graded Ramanujan algebra from analytic q-series evaluation. Full Palomar mechanical preflight CI (run 49458055366) passed with zero warnings and zero errors across 12 audited theorems verified by three independent checkers: Lean 4.36.0 default kernel, con-ron (--verified), and nanoda_bin (pre-submission peer review open in issue #1). Theorem count is recorded as 0 here so the 107 source theorems tracked in Foundation-0/math0#112 are not double-counted.",
       "key_invariant": "Standalone 297-line Challenge.lean passes full Palomar preflight across 12 audited theorems on Lean 4.36.0, con-ron (--verified), and nanoda_bin with zero warnings and zero errors (deduplicated against math0#112)",
       "why_it_matters": "Packages a core-only Lean 4.36.0 algebraic proof in a compact, self-contained format that three independent type-checkers audit automatically from scratch.",
       "verification": {
