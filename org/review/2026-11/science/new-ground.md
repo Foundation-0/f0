@@ -1,14 +1,18 @@
 # New ground, promising advances, and threads worth pulling
 
-Science pass, 15 November 2026. This ranks the work in the public repositories by how far it goes beyond the published record and how close it is to something others could use. It builds on `verdicts.csv`, `theories.md` and `ties.md`, which are on draft PRs 51, 52 and 53. Paths written `checks/...` and `notes/...` are in `org/review/2026-11/science/` on PR 51.
+Science pass, 15 November 2026. This ranks the work in the public repositories by how far it goes beyond the record as far as a web search found and how close it is to something others could use. It builds on `verdicts.csv`, `theories.md` and `ties.md`, which are on draft PRs 51, 52 and 53. Paths written `checks/...` and `notes/...` are in `org/review/2026-11/science/` on PR 51.
 
 Marks: **[F]** a fact read from a repository, a run or a source, **[I]** an inference. Literature checks were web searches and page reads on 15 November. A search can miss prior work, so "no earlier report found" is not proof of priority.
 
+Items 1 to 3 are marked **N0**: novelty not yet checked in full text. They are certified results that hold under separate checks, with novelty N0 until a full-text prior-art record exists.
+
 | Tier | Meaning |
 |---|---|
-| **New ground** | Goes beyond the published record and holds under a check |
+| **New ground** | Beyond the record as far as a web search found, and holds under a check |
 | **Promising** | Passes its own checks and is one named step from the tier above |
 | **Thread** | An idea with a concrete next test, not yet a result |
+
+**Update, 16 December 2026.** Later work on `main` in `org/review/2026-11/science/threads/` (PR #58, 26 November) checks the five point-charge counts with separate code (`point-charges.md`), finds four charges with 11 balance points (`four-charges-eleven.md`), and finds the 880 complex count agrees in three implementations (`rigid-realizations.md`).
 
 ## New ground
 
@@ -17,6 +21,7 @@ Marks: **[F]** a fact read from a repository, a run or a source, **[I]** an infe
 - [F] The published record for this graph is 860 real realizations verified and 868 found numerically (Bartzos, Emiris, Legersky and Tsigaridas, arXiv:1811.12800). The repository gives bar lengths with 880 real realizations. Its own count of complex realizations is also 880.
 - [F] A separate exact check written for this review confirms the 880 (`checks/l880_independent.py`).
 - [I] If the repository's computed complex count of 880 is taken as given, this settles the maximum number of real realizations for 10 vertices. The published growth rate for real realizations, 2.3780 per vertex, comes from 430^(1/7). The same construction with 440 gives 2.3858.
+- **Novelty: N0.** Not yet checked in full text. The record behind this tier is the 15 November web search, not a full-text prior-art record.
 - **Who would care.** People who count realizations of rigid graphs, in rigidity theory, computational algebraic geometry and robot kinematics.
 - **Before it goes out.** A second implementation of the complex count. A human read of the paper. A note that the search that found the lengths cannot be replayed from the repository.
 
@@ -24,8 +29,9 @@ Marks: **[F]** a fact read from a repository, a run or a source, **[I]** an infe
 
 - [F] Maxwell's bound was disproved in July 2026 by a five-charge example with at least 24 balance points (Arathoon, Ball and Kvalheim, arXiv:2607.27197).
 - [F] The repository proves the count for that example is exactly 24. It gives a six-charge arrangement with exactly 29, above the bound of 25, a seven-charge one with exactly 44, and a four-charge one that reaches the bound of 9.
-- [F] The repository's second verifier returns all five counts on a fresh clone. A search found the six-charge count nowhere else.
+- [F] The repository's second verifier returns all five counts on a fresh clone. A search found the six-charge count nowhere else. That search was the 15 November web search, so novelty for this item is N0 (see the novelty note below).
 - [F] The field is moving. Four related preprints appeared between July and September 2026 (arXiv:2607.28785, 2609.00336, 2609.03965, 2609.09637), and a public project has an open item to formalise the conjecture in Lean.
+- **Novelty: N0.** Not yet checked in full text. Since 15 November, f0#72 has found a credit to another author for a four-charge construction and a related 2007 result. No full-text prior-art record has been added here.
 - **Who would care.** The authors above and the groups working on the three-charge case.
 - **Before it goes out.** An independent checker, which would move it from REPRODUCED to VERIFIED. For seven charges only one of the two verifiers finishes.
 - [I] This is the most time-sensitive item in the organisation. Others are likely to compute the same counts.
@@ -35,6 +41,7 @@ Marks: **[F]** a fact read from a repository, a run or a source, **[I]** an infe
 - [F] The eleven recurrences are listed in the OEIS as "Empirical", meaning fitted and unproved. A268881 still reads that way.
 - [F] The repository proves them with exact integer certificates that two programs check.
 - [I] Small, but clean and easy to hand over: a comment on each OEIS entry with a link to the certificate.
+- **Novelty: N0.** Not yet checked in full text. The record behind this tier is the 15 November web search, not a full-text prior-art record.
 - **Before it goes out.** A human read of the short argument that links the counting problem to the transfer matrix.
 
 ## Promising

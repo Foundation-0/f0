@@ -2,6 +2,8 @@
 
 Science pass on the Foundation-0 public repositories, 15 November 2026. All 35 were read from fresh copies at fixed commits. The full record is in `org/review/2026-11/science/`. It is spread over draft PRs 51 to 57, and the files this summary names (`verdicts.csv`, `theories.md`, `ties.md`) arrive with PRs 51, 52 and 53.
 
+**Update, 16 December 2026.** Since 15 November, the five point-charge counts (4, 9, 24, 29, 44) were checked by separate code (`org/review/2026-11/science/threads/point-charges.md`), four charges were found with 11 balance points (`four-charges-eleven.md`), and the 880 complex count was found to agree in three implementations (`rigid-realizations.md`).
+
 ## What is established
 
 Two results hold up when checked with programs written separately for this review. A third was reproduced with the repository's own checker.
