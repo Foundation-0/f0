@@ -109,13 +109,14 @@
       loop: [
         ['24 → 29', 'a tiny charge placed on the symmetric centre of the five-charge counterexample turns one point of balance into six', 'point-charges NOTE.md, Proposition 2'],
         ['2', 'verifiers that share no code (float intervals; Arb balls and exact fractions) confirm 4, 9, 24 and 29; four corrupted certificates are rejected', 'point-charges verify_arb.py, tests/test_verifier_rejects.py'],
+        ['9 → 11', 'four charges: a later pass solved for a flat point of the field and unfolded it, giving 11 balance points; it is in a draft pull request to point-charges (#22), not yet merged', 'f0 org/review/2026-11/science/threads/four-charges-eleven.md'],
         ['0', 'people have reviewed it so far; its novelty was checked by web search only', 'point-charges NOTE.md, section 5']
       ],
       stats: [
-        { value: '9', label: 'points of balance for four charges: exactly Maxwell’s bound, which a 2026 paper knew no configuration to reach for n > 3', source: 'certificates/n4-triangle-plus-centre.json', href: 'https://github.com/Foundation-0/point-charges/blob/5b73d78f8609cd9e0162275c1b4f3f4125906ca9/certificates/n4-triangle-plus-centre.json' },
+        { value: '11 > 9', label: 'points of balance for four charges, above Maxwell’s bound: proved by four separately written programs, all by AI agents of one family; no person outside has checked it', source: 'f0 review record, four-charges-eleven.md', href: 'https://github.com/Foundation-0/f0/blob/5ef075781f5b8b97168044731ca5c31cd0b901ea/org/review/2026-11/science/threads/four-charges-eleven.md' },
         { value: '24', label: 'exactly, for an explicit five-charge counterexample to Maxwell (bound 16): every point enclosed, none degenerate', source: 'certificates/n5-abk-bipyramid.json', href: 'https://github.com/Foundation-0/point-charges/blob/5b73d78f8609cd9e0162275c1b4f3f4125906ca9/certificates/n5-abk-bipyramid.json' },
         { value: '29 > 25', label: 'points of balance for six charges, above Maxwell’s bound for six', source: 'certificates/n6-abk-plus-centre.json', href: 'https://github.com/Foundation-0/point-charges/blob/5b73d78f8609cd9e0162275c1b4f3f4125906ca9/certificates/n6-abk-plus-centre.json' },
-        { value: '2', label: 'verifiers that share no code; both reject four deliberately corrupted certificates', source: 'verify_arb.py · tests/test_verifier_rejects.py', href: 'https://github.com/Foundation-0/point-charges/blob/5b73d78f8609cd9e0162275c1b4f3f4125906ca9/verify_arb.py' }
+        { value: '44 > 36', label: 'points of balance for seven charges, counted exactly in the second step of the July 2026 construction', source: 'certificates/n7-abk-second-pair.json', href: 'https://github.com/Foundation-0/point-charges/blob/78593688680e58315d763928da7d4614c4f4b911/certificates/n7-abk-second-pair.json' }
       ] },
     'mobius-x1': {
       acc: '--acc-mobius', field: 'Circuits', who: 'Swapnil Jain + Aska',
@@ -421,7 +422,7 @@ var G = {
   /* ---------- open projects: every Foundation0 project repository, grouped by field ---------- */
   /* Statuses are the READMEs' own words. A part that opens with "no" or "not" ("not started", "no new result
      claimed") is a plain label, never a claim, and a status with no claim gets no evidence rung. */
-  function segClass(seg) { return /^(no|not)\b/i.test(seg) ? { cls: 'n', rung: 0 } : F0.classifyStatus(seg); }
+  function segClass(seg) { return /^(no|not)\b|\bnot yet\b/i.test(seg) ? { cls: 'n', rung: 0 } : F0.classifyStatus(seg); }
   function repoBadges(status) {
     var groups = [];
     String(status || '').split(/\s+·\s+/).filter(Boolean).forEach(function (seg) {
@@ -438,6 +439,27 @@ var G = {
     String(p.status || '').split(/\s+·\s+/).forEach(function (seg) { var c = segClass(seg); if (c.rung && (!r || c.rung < r)) r = c.rung; });
     return r;
   }
+  /* work in progress, from data/org.json (built from GitHub): each open project links to its entry on the Workbench */
+  var ORG = null, G0 = null;
+  function benchLine(p) {
+    var r = ORG && (ORG.repositories || []).filter(function (x) { return x.name === p.slug; })[0];
+    if (!r) return '';
+    var o = Math.max(0, Math.floor(r.open_count) || 0), m = Math.max(0, Math.floor(r.merged_count) || 0);
+    return '<p class="wip"><a href="workbench/#repo-' + esc(String(p.slug).replace(/[^A-Za-z0-9_-]/g, '-')) + '">' + o + ' waiting for review &#183; ' + m + ' merged in ' +
+      (Math.floor(ORG.window && ORG.window.days) || 30) + ' days<span class="sr-only"> in ' + esc(p.title) + ', on the Workbench</span></a></p>';
+  }
+  function bench() {
+    var host = $('#ri-bench'); if (!host) return;
+    if (!ORG || !ORG.totals) { host.hidden = true; return; }
+    var t = ORG.totals, n = function (x) { x = Math.floor(Number(x)); return (x > 0 ? x : 0).toLocaleString('en-GB'); };
+    var cell = function (v, k) { return '<li><span class="v">' + v + '</span><span class="k">' + k + '</span></li>'; };
+    host.innerHTML = '<div class="bench-head"><p class="bench-k">Work in progress</p><p class="bench-t">The cards above give each project&rsquo;s question and status. The Workbench shows what is moving in them, and in every other repository.</p></div>' +
+      '<ul class="bench-nums">' + cell(n(t.repositories), 'public repositories') + cell(n(t.open), 'pull requests waiting for review') +
+      cell(n(t.merged), 'merged in the last ' + n(ORG.window && ORG.window.days) + ' days') +
+      (G0 && G0.totals ? cell(n(G0.totals.entries), 'results pinned in the ground0 catalogue') : '') + '</ul>' +
+      '<p class="bench-foot"><span>A pull request is a proposal, not a result. Snapshot of ' + esc(F0.fmtDate(String(ORG.updated || '').slice(0, 10))) + '.</span>' +
+      '<a class="more" href="workbench/">Open the Workbench</a></p>';
+  }
   function repoHTML(p) {
     var L = p.links || [], home = L[0] || {}, sha = /\bat ([0-9a-f]{7,40})$/.exec(p.source || ''), sr = '<span class="sr-only"> for ' + esc(p.title) + '</span>';
     var links = L.slice(1).map(function (l) { return '<a href="' + esc(l.url) + '">' + esc(l.label) + sr + '</a>'; }).join('') +
@@ -445,7 +467,7 @@ var G = {
     return '<li class="ri-repo" id="repo-' + esc(p.slug) + '"><h4><a href="' + esc(home.url) + '">' + esc(p.title) + '</a></h4>' +
       '<p class="q">' + esc(p.question || '') + '</p>' +
       '<div class="badges">' + repoBadges(p.status) + '</div>' +
-      '<p class="links">' + links + '</p>' +
+      benchLine(p) + '<p class="links">' + links + '</p>' +
       (p.source ? '<p class="src">Status: ' + (sha && home.url ? '<a href="' + esc(home.url + '/blob/' + sha[1] + '/README.md') + '">' + esc(p.source) + '</a>' : esc(p.source)) + '</p>' : '') + '</li>';
   }
   function repos(PJ) {
@@ -580,9 +602,13 @@ var G = {
     Promise.all([
       F0.json(R + 'data/projects.json'),
       F0.json(R + 'data/members.json').catch(function () { return null; }),
-      F0.json(R + 'data/openai-math-families.json').catch(function () { return null; })
+      F0.json(R + 'data/openai-math-families.json').catch(function () { return null; }),
+      F0.json(R + 'data/org.json').catch(function () { return null; }),
+      F0.json(R + 'data/ground0.json').catch(function () { return null; })
     ]).then(function (d) {
       var PJ = d[0], MB = d[1], FD = d[2];
+      ORG = d[3]; G0 = d[4];
+      bench();
       /* every project on the page once: the cards, and the open projects that have no card */
       var n = (PJ.projects || []).filter(function (p) { return p.kind === 'research' || p.kind === 'contribution' || (p.kind === 'repository' && !p.page); }).length;
       $$('[data-count-proj]').forEach(function (e) { e.textContent = n; });
