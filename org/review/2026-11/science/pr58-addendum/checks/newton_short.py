@@ -54,6 +54,8 @@ for seed, idx_claim in printed:
     res = max(abs(x) for x in field(r))
     ev = mp.eigsy(hess(r), eigvals_only=True)
     neg = sum(1 for e in ev if e < 0)  # index convention check below
+    if neg != idx_claim:
+        raise RuntimeError(f"index mismatch at seed {seed}: {neg} negative eigenvalues, expected {idx_claim}")
     roots.append(r)
     print(f"seed->root res={mp.nstr(res,2)} eig={[mp.nstr(e,3) for e in ev]} neg={neg} claimed_idx={idx_claim} shift={mp.nstr(mp.sqrt(sum((r[i]-seed[i])**2 for i in range(3))),2)}")
 mind = min(mp.sqrt(sum((roots[a][i]-roots[b][i])**2 for i in range(3)))

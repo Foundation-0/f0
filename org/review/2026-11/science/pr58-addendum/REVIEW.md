@@ -6,7 +6,7 @@
 
 Verdict: request changes. Five blocking items are listed below. The synthesis in findings.json lists six [BLOCK] entries: review passes 2 and 9 each filed the recurrence-label finding, and this page merges the two into item 2. All five are labelling, wording, or missing files. No proved result that was re-run failed to reproduce.
 
-The complete machine record sits in findings.json beside this file. It holds every finding, evidence line, and open item from twelve review passes, word for word. This page is the readable form of that record.
+The complete machine record sits in findings.json beside this file. It holds every finding, evidence line, and open item from twelve review passes, word for word. This page is the readable form of that record. One scrub was made after freezing: home-directory paths in findings.json were replaced with neutral wording, without changing any finding.
 
 ## How the review ran
 
