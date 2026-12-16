@@ -476,12 +476,12 @@
         <div class="card-woven rounded-2xl p-6 flex flex-col justify-between space-y-4 border-t-4 border-t-teal-700">
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-mono-code uppercase tracking-wider text-teal-900 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded">physics0 · Arb &amp; Krawczyk Certified</span>
+              <span class="text-xs font-mono-code uppercase tracking-wider text-teal-900 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded">physics0 · Checked here and reported counts</span>
               <span class="text-xs font-mono-code text-stone-500">point-charges</span>
             </div>
             <h3 class="text-lg font-semibold text-stone-900">Disproving Maxwell's 1873 Point-Charge Equilibrium Bound</h3>
             <p class="text-xs text-stone-600 leading-relaxed">
-              Maxwell conjectured at most <span class="font-mono-code">(n - 1)²</span> zero-field points for <span class="font-mono-code">n</span> positive charges in 3D. Dual zero-shared-code interval and Arb ball verifiers certified exact non-degenerate counts beating Maxwell at <span class="font-mono-code">N = 5</span> (24 vs 16), <span class="font-mono-code">N = 6</span> (29 vs 25), and <span class="font-mono-code">N = 7</span> (≥44 vs 36). Select <span class="font-mono-code">N</span> below to inspect the Morse saddle decomposition.
+              Maxwell conjectured at most <span class="font-mono-code">(n - 1)²</span> zero-field points for <span class="font-mono-code">n</span> positive charges in 3D. Counts checked here, with a certificate in <span class="font-mono-code">point-charges</span>, beat Maxwell at <span class="font-mono-code">N = 4</span> (11 vs 9), <span class="font-mono-code">N = 5</span> (24 vs 16), <span class="font-mono-code">N = 6</span> (at least 31 vs 25), <span class="font-mono-code">N = 7</span> (44 vs 36) and <span class="font-mono-code">N = 8</span> (at least 51 vs 49). Kintali reports at least 68 for <span class="font-mono-code">N = 9</span> and at least 91 for <span class="font-mono-code">N = 10</span>. Those two counts are reported, not checked here. Select <span class="font-mono-code">N</span> below to inspect each count and its source.
             </p>
           </div>
 
@@ -493,10 +493,11 @@
             <div class="flex flex-wrap items-center gap-1.5" id="charge-n-buttons">
               <button type="button" data-n="4" class="charge-n-btn px-3 py-1.5 rounded-lg text-xs font-mono-code font-medium bg-stone-100 text-stone-700 hover:bg-stone-200 transition">N = 4</button>
               <button type="button" data-n="5" class="charge-n-btn px-3 py-1.5 rounded-lg text-xs font-mono-code font-medium bg-stone-100 text-stone-700 hover:bg-stone-200 transition">N = 5</button>
-              <button type="button" data-n="6" class="charge-n-btn px-3 py-1.5 rounded-lg text-xs font-mono-code font-medium bg-stone-900 text-white transition">N = 6 (q = 2⁻⁴⁴)</button>
+              <button type="button" data-n="6" class="charge-n-btn px-3 py-1.5 rounded-lg text-xs font-mono-code font-medium bg-stone-900 text-white transition">N = 6</button>
               <button type="button" data-n="7" class="charge-n-btn px-3 py-1.5 rounded-lg text-xs font-mono-code font-medium bg-stone-100 text-stone-700 hover:bg-stone-200 transition">N = 7</button>
               <button type="button" data-n="8" class="charge-n-btn px-3 py-1.5 rounded-lg text-xs font-mono-code font-medium bg-stone-100 text-stone-700 hover:bg-stone-200 transition">N = 8</button>
               <button type="button" data-n="9" class="charge-n-btn px-3 py-1.5 rounded-lg text-xs font-mono-code font-medium bg-stone-100 text-stone-700 hover:bg-stone-200 transition">N = 9</button>
+              <button type="button" data-n="10" class="charge-n-btn px-3 py-1.5 rounded-lg text-xs font-mono-code font-medium bg-stone-100 text-stone-700 hover:bg-stone-200 transition">N = 10</button>
             </div>
             <div id="charge-readout" class="p-3.5 rounded-xl bg-[#FAF9F5] border border-stone-200 text-xs text-stone-700 leading-relaxed">
             </div>
@@ -661,7 +662,7 @@
         badge: "Thread 02 · Mathematical Physics & Validated Enclosures",
         color: "#0F766E",
         title: "physics0 Hub (point-charges, certified-orbits, relative-equilibria)",
-        desc: "Replaces floating-point approximations with outward-rounded Krawczyk intervals and zero-shared-code Arb ball certificates—disproving Maxwell's 1873 point-charge bound at N=5, 6, 7 and bridging into math0 via rigid-realizations and incentre-lattices."
+        desc: "Replaces floating-point approximations with outward-rounded Krawczyk intervals and zero-shared-code Arb ball certificates, with checked counts beating Maxwell's 1873 point-charge bound at N=4, 5, 6, 7 and 8, and bridging into math0 via rigid-realizations and incentre-lattices."
       },
       astr0: {
         badge: "Thread 03 · Wide-Field Survey Astronomy & Time-Domain Archives",
@@ -780,7 +781,7 @@
         hubLabel: "physics0",
         threads: ["physics0", "math0"],
         bridge: false,
-        status: "Certified Exact (N=4..6)",
+        status: "Checked here (N=4..8); reported (N=9, 10)",
         badgeClass: "badge-proven",
         question: "How many zero-field equilibrium points can N positive point charges generate in 3D space (disproving Maxwell's 1873 (n-1)² conjecture)?",
         verifier: "Outward-rounded interval bisection + Krawczyk test (certify.py) cross-checked by zero-shared-code Arb ball arithmetic (verify_arb.py) + 4 corruption break tests.",
@@ -989,34 +990,39 @@
 
     const chargeDetails = {
       4: {
-        title: "N = 4 Charges: 9 Equilibria vs. Maxwell Bound 9 (Ties Bound)",
-        saddles: "3 1-saddles (s₁ = 3) + 6 2-saddles (s₂ = 6) = 9 total · Morse Check: (4 - 1) + 2(3) = 9",
-        text: "For four unit charges at the vertices of a regular tetrahedron, Arb ball arithmetic certifies exactly 9 non-degenerate equilibria—matching Maxwell's (4 - 1)² = 9 bound."
+        title: "N = 4 Charges: 11 Equilibria vs. Maxwell Bound 9 (Checked here, exceeds by 2)",
+        saddles: "4 1-saddles (s₁ = 4) + 7 2-saddles (s₂ = 7) = 11 total · Morse Check: (4 - 1) + 2(4) = 11",
+        text: "Checked here. <a href=\"https://github.com/Foundation-0/point-charges/pull/40\">point-charges#40</a> (merged 13 December 2026) certifies exactly 11 non-degenerate equilibria for one explicit four-charge configuration (n4_eleven_short), above Maxwell's (4 - 1)² = 9. The <a href=\"https://github.com/Foundation-0/point-charges/blob/main/studies/maxwell-n4-global-exclusion/README.md\">study record and certificate</a> are in point-charges."
       },
       5: {
-        title: "N = 5 Charges: 24 Equilibria vs. Maxwell Bound 16 (Disproved by +8)",
+        title: "N = 5 Charges: 24 Equilibria vs. Maxwell Bound 16 (Checked here, exceeds by 8)",
         saddles: "10 1-saddles (s₁ = 10) + 14 2-saddles (s₂ = 14) = 24 total · Morse Check: (5 - 1) + 2(10) = 24",
-        text: "Building on Arathoon, Ball & Kvalheim (July 2026), Foundation-0 certifies 24 non-degenerate equilibria for a triangular bipyramid configuration, exceeding Maxwell's conjecture of 16."
+        text: "Checked here. Building on Arathoon, Ball &amp; Kvalheim (<a href=\"https://arxiv.org/abs/2607.27197\">arXiv:2607.27197</a>, July 2026), point-charges certifies exactly 24 non-degenerate equilibria for a rational triangular bipyramid configuration. Certificate: <a href=\"https://github.com/Foundation-0/point-charges/blob/main/certificates/n5-abk-bipyramid.json\">n5-abk-bipyramid.json</a>."
       },
       6: {
-        title: "N = 6 Charges: 29 Equilibria vs. Maxwell Bound 25 (Disproved by +4)",
-        saddles: "12 1-saddles (s₁ = 12) + 17 2-saddles (s₂ = 17) = 29 total · Morse Check: (6 - 1) + 2(12) = 29",
-        text: "Placing a tiny rational charge q = 2⁻⁴⁴ directly onto the symmetric central 1-saddle at (1,1,1) of the 5-charge bipyramid shatters 1 equilibrium into a three-fold ring of 6 alternating saddles (24 - 1 + 6 = 29)."
+        title: "N = 6 Charges: At Least 31 Equilibria vs. Maxwell Bound 25 (Checked here, exceeds by at least 6)",
+        saddles: "13 1-saddles (s₁ = 13) + 18 2-saddles (s₂ = 18) = 31 certified boxes · Morse Check: (6 - 1) + 2(13) = 31",
+        text: "Checked here, as a lower bound. The point-charges <a href=\"https://github.com/Foundation-0/point-charges/blob/main/studies/audit121dr2-pure-q-krawczyk-n6-n7-n8/POINT_CHARGES_N7_N8_REPORT.md\">audit121 study</a> certifies at least 31 pairwise-disjoint non-degenerate equilibria for an explicit six-charge configuration. This is not an exact count. Kintali also reported at least 31 for six charges (see N = 9)."
       },
       7: {
-        title: "N = 7 Charges: ≥44 Equilibria vs. Maxwell Bound 36 (Disproved by ≥+8)",
-        saddles: "Multi-cluster construction · Linear equilibrium scaling (~20 per 2 added charges)",
-        text: "Because multi-cluster perturbations add equilibria linearly while (n - 1)² grows quadratically, counterexamples continue beating Maxwell's bound through N = 7."
+        title: "N = 7 Charges: 44 Equilibria vs. Maxwell Bound 36 (Checked here, exceeds by 8)",
+        saddles: "19 1-saddles (s₁ = 19) + 25 2-saddles (s₂ = 25) = 44 total · Morse Check: (7 - 1) + 2(19) = 44",
+        text: "Checked here. Exactly 44 non-degenerate equilibria for the C7 configuration, against (7 - 1)² = 36. Certificate: <a href=\"https://github.com/Foundation-0/point-charges/blob/main/certificates/n7-abk-second-pair.json\">n7-abk-second-pair.json</a>. The <a href=\"https://github.com/Foundation-0/point-charges/blob/main/NOTE.md\">point-charges note</a> says this count rests on the independent verifier, and the audit121 study above also certifies 44 of 44."
       },
       8: {
-        title: "N = 8 Charges: 49 Equilibria vs. Maxwell Bound 49 (Ties Bound)",
-        saddles: "Quadratic (n - 1)² = 49 catches up to linear cluster constructions",
-        text: "At N = 8, known certified constructions reach 49 equilibria, tying Maxwell's (8 - 1)² = 49 prediction."
+        title: "N = 8 Charges: At Least 51 Equilibria vs. Maxwell Bound 49 (Checked here, exceeds by at least 2)",
+        saddles: "22 1-saddles (s₁ = 22) + 29 2-saddles (s₂ = 29) = 51 certified boxes · Morse Check: (8 - 1) + 2(22) = 51",
+        text: "Checked here, as a lower bound. The point-charges <a href=\"https://github.com/Foundation-0/point-charges/blob/main/studies/audit121dr2-pure-q-krawczyk-n6-n7-n8/POINT_CHARGES_N7_N8_REPORT.md\">audit121 study</a> certifies at least 51 non-degenerate equilibria for an explicit eight-charge configuration, and the <a href=\"https://github.com/Foundation-0/point-charges/blob/main/studies/independent-schur-krawczyk-audit/README.md\">independent Schur audit</a> re-verifies the same 51 with separate code. This is not an exact count. Kintali's eight-charge preprint also reports at least 51 (<a href=\"https://shivakintali.github.io/papers/Maxwell8.pdf\">Maxwell8.pdf</a>)."
       },
       9: {
-        title: "N = 9 Charges: 64 Equilibria vs. Maxwell Bound 64 (Ties Bound)",
-        saddles: "Quadratic (n - 1)² = 64 matches certified multi-cluster count",
-        text: "At N = 9, certified constructions reach 64 equilibria, matching (9 - 1)² = 64 before quadratic growth overtakes linear cluster additions for N ≥ 10."
+        title: "N = 9 Charges: At Least 68 Equilibria vs. Maxwell Bound 64 (Reported, exceeds by at least 4)",
+        saddles: "Reported count. No saddle breakdown is given on this page.",
+        text: "Reported, not checked here. Kintali reports at least 68 equilibria for nine charges, above (9 - 1)² = 64. The count is recorded in the <a href=\"https://github.com/Foundation-0/f0/blob/claude/affectionate-rubin-zd0gb9/org/research/2026-12/maxwell-four-lean/README.md\">f0 #84 record</a> and in the point-charges <a href=\"https://github.com/Foundation-0/point-charges/blob/main/studies/four-charge-degenerate-points/README.md\">four-charge study</a>. There is no certificate for this count in the organisation, so it is not labelled as checked here."
+      },
+      10: {
+        title: "N = 10 Charges: At Least 91 Equilibria vs. Maxwell Bound 81 (Reported, exceeds by at least 10)",
+        saddles: "Reported count. No saddle breakdown is given on this page.",
+        text: "Reported, not checked here. Kintali reports at least 91 equilibria for ten charges, above (10 - 1)² = 81, in the longer study recorded in the <a href=\"https://github.com/Foundation-0/f0/blob/claude/affectionate-rubin-zd0gb9/org/research/2026-12/maxwell-four-lean/README.md\">f0 #84 record</a>. There is no certificate for this count in the organisation, so it is not labelled as checked here."
       }
     };
 
@@ -1560,17 +1566,23 @@
       chargeChartInstance = new Chart(ctx, {
         type: 'bar',
         data: {
-          labels: ['N = 4', 'N = 5', 'N = 6', 'N = 7', 'N = 8', 'N = 9'],
+          labels: ['N = 4', 'N = 5', 'N = 6', 'N = 7', 'N = 8', 'N = 9', 'N = 10'],
           datasets: [
             {
-              label: 'Foundation-0 Certified / Found Equilibria',
-              data: [9, 24, 29, 44, 49, 64],
+              label: 'Checked here (certificate in point-charges)',
+              data: [11, 24, 31, 44, 51, null, null],
               backgroundColor: '#0F766E',
               borderRadius: 6
             },
             {
+              label: 'Reported (Kintali, not checked here)',
+              data: [null, null, null, null, null, 68, 91],
+              backgroundColor: '#B45309',
+              borderRadius: 6
+            },
+            {
               label: "Maxwell's 1873 Bound (n - 1)²",
-              data: [9, 16, 25, 36, 49, 64],
+              data: [9, 16, 25, 36, 49, 64, 81],
               backgroundColor: '#D6D3D1',
               borderRadius: 6
             }
@@ -1587,7 +1599,7 @@
             y: {
               title: { display: true, text: 'Non-Degenerate Zero-Field Points', font: { size: 11 } },
               beginAtZero: true,
-              max: 72,
+              max: 100,
               ticks: { font: { size: 10 } }
             }
           }
