@@ -1,6 +1,10 @@
 name: pages
 # Publish the site to GitHub Pages: docs/ as it is on main, plus a forum index (docs/data/discussions.json)
 # and the forum page's no-JavaScript copy, both built fresh from GitHub Discussions at deploy time.
+# The Workbench data is refreshed the same way: docs/data/org.json (public repositories, branches and pull
+# requests across the organisation) and docs/data/ground0.json (a copy of the ground0 catalogue). If either
+# cannot be built, or the new file does not pass the site gate, the copy committed on main is published as it
+# is, with its own date: a change in another repository can never stop this site from deploying.
 # The built index is published, never committed: a thread removed from the forum leaves the site at the
 # next deploy, and nothing written in the forum enters the repository's history.
 #
@@ -63,6 +67,18 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Read the organisation's public work in progress into docs/data/org.json
+        if: steps.source.outputs.publish == 'true'
+        run: |
+          { python3 scripts/org_map.py && python3 scripts/check_site.py --data org; } || { git checkout -- docs/data/org.json; echo "::warning::the new docs/data/org.json could not be built or did not pass the gate; publishing the committed copy"; }
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Copy the ground0 catalogue into docs/data/ground0.json
+        if: steps.source.outputs.publish == 'true'
+        run: |
+          { python3 scripts/ground0_index.py && python3 scripts/check_site.py --data ground0; } || { git checkout -- docs/data/ground0.json; echo "::warning::the new docs/data/ground0.json could not be built or did not pass the gate; publishing the committed copy"; }
+
       - name: Site gate on the new index (only this repository's discussions, well formed)
         if: steps.source.outputs.publish == 'true'
         run: python3 scripts/check_site.py
@@ -76,9 +92,9 @@ jobs:
         if: steps.source.outputs.publish == 'true'
         run: npm i --no-save playwright@1.56.1 && npx playwright install --with-deps chromium
 
-      - name: Bake the forum page's no-JavaScript copy
+      - name: Bake the no-JavaScript copy of the pages that show the refreshed data
         if: steps.source.outputs.publish == 'true'
-        run: node scripts/prerender.mjs docs/forum/index.html
+        run: node scripts/prerender.mjs docs/forum/index.html docs/research/workbench/index.html docs/research/index.html docs/index.html
         env:
           PRERENDER_CHROMIUM: playwright
 
