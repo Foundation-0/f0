@@ -1,0 +1,12 @@
+# Working backwards from the next results
+
+Each row starts from a result worth having and asks what would have to be true for it, given what [PEEL.md](PEEL.md) settled. The decisive test is the check that would settle the row either way, not merely make it more plausible.
+
+| Desired result | Work backwards from it | Decisive test |
+|---|---|---|
+| A binary64 sign verdict that is never wrong when it answers | Add a rigorous backward-error radius $\beta$ for the factorization actually used to the storage radius $\rho$, then decide with $B\mp(\rho+\beta)I$ exactly as in section 5 | All 25 recorded solver errors that met a decisive storage certificate fall inside the enlarged band, and the coverage it costs is counted rather than assumed small |
+| Predict where an AC critical sign is lost before computing it | Measure $b=\lvert\mu\rvert/\sqrt g$ and $K_\mu$ from the bordered tangent at the nose, and take $\eta$ from the assembly drift | $(K_\mu\eta/b)^2$ bounds every erring gap on IEEE 14 and 30 and lies within a few decades of the first one. A bound many decades loose would mean the drift ball is the wrong scale |
+| Predict storage PD loss for any rotated covariance | Locate each stored entry in its binade and evaluate the section 2 collapse condition on the cancellation that defines the critical minor | Predicted and observed loss agree on all 240 random rotations, including the 29 on which Cholesky and the eigensolver disagreed |
+| Decide stability Hessians with several negative directions while abstaining less | When the radius is a Frobenius bound, decide non-positive-definite from $\lVert B_-\rVert_F\ge\rho$ instead of from $B+\rho I$ | A coverage gain with no false verdict on matrices with two or more negative directions, such as outage cases on larger networks |
+| Keep the relative direction at any separation angle | Store the relative state, or the rotation parameter $t$, instead of two separately rounded velocities | No collapse above the section 3 angle of whatever representation is actually stored, and the same probability error as the retained-factor repair |
+| Make the comparison universal rather than per family | Express every family's distance to singularity in its own mode coordinate before comparing, so the fold and the linear crossing share one axis | On that axis the three families' first errors line up within the factor $K_\mu$. If they do not, there is a mechanism these notes missed |

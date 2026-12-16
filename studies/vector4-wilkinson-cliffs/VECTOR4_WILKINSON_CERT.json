@@ -1,0 +1,138 @@
+{
+ "exp1": {
+  "ieee14": {
+   "all_states": 52,
+   "all_states_solver_errors": 5,
+   "largest_wrong_sign_gap_eig": "1.0e-32",
+   "largest_wrong_sign_gap_lu": "1.0e-32",
+   "local_max_load_factor": "4.00450200832061715917",
+   "newton_wrong_sign": 0,
+   "requested_cholesky_lower_triangle_vs_mode": 11,
+   "requested_critical_sign_errors": 0,
+   "requested_states": 22,
+   "requested_symmetric_part_vs_mode": 11
+  },
+  "ieee30": {
+   "all_states": 52,
+   "all_states_solver_errors": 6,
+   "largest_wrong_sign_gap_eig": "1.0e-31",
+   "largest_wrong_sign_gap_lu": "1.0e-32",
+   "local_max_load_factor": "2.95249160528981916789",
+   "newton_wrong_sign": 0,
+   "requested_cholesky_lower_triangle_vs_mode": 11,
+   "requested_critical_sign_errors": 0,
+   "requested_states": 22,
+   "requested_symmetric_part_vs_mode": 11
+  }
+ },
+ "exp2": {
+  "cast": {
+   "certified_nonpositive": 74,
+   "certified_positive": 76,
+   "cholesky_rejections_after_sufficient_shift": 1,
+   "false_PD_dpotrf": 136,
+   "false_PD_dsyevd": 109,
+   "false_PD_slogdet": 113,
+   "indefinite": 456,
+   "positive_control_calls": 936,
+   "positive_control_wrong": 0,
+   "positive_definite": 456,
+   "unresolved": 154
+  },
+  "decisive_certificates": 903,
+  "incorrect_decisive_certificates": 0,
+  "largest_false_PD_offset_trig_dsyevd_log2": -46,
+  "trig": {
+   "certified_nonpositive": 60,
+   "certified_positive": 69,
+   "cholesky_rejections_after_sufficient_shift": 0,
+   "false_PD_dpotrf": 159,
+   "false_PD_dsyevd": 160,
+   "false_PD_slogdet": 211,
+   "indefinite": 456,
+   "positive_control_calls": 936,
+   "positive_control_wrong": 0,
+   "positive_definite": 456,
+   "unresolved": 175
+  }
+ },
+ "exp3": {
+  "anisotropic_covariances": 240,
+  "dgesv_negative_squared_distances": 106,
+  "dgesv_returned": 2796,
+  "direct_over_10pct": {
+   "evd": [
+    427,
+    2653
+   ],
+   "gesv": [
+    500,
+    2657
+   ],
+   "potrf": [
+    447,
+    2614
+   ]
+  },
+  "disagreed": 29,
+  "dpotrf_rejected": 11,
+  "dsyevd_rejected": 26,
+  "lost_PD_on_storage": 5,
+  "retained_factor_enclosure_max_relative_width": "1.0679590570937802e-22",
+  "retained_factor_max_relative_error": "6.853717861960082e-16",
+  "storage_angle_boundary_rad": "0.0000000000000000757912251477440176",
+  "storage_kappa_boundary_log2": 54,
+  "subtracted_over_10pct": {
+   "evd": [
+    1220,
+    2715
+   ],
+   "gesv": [
+    1261,
+    2725
+   ],
+   "potrf": [
+    1236,
+    2705
+   ]
+  }
+ },
+ "modes": [
+  [
+   "-I",
+   "-B"
+  ],
+  [
+   "-I",
+   "-O",
+   "-B"
+  ],
+  [
+   "-I",
+   "-B",
+   "-W",
+   "error"
+  ]
+ ],
+ "python": "3.12.16",
+ "replica_sha256": {
+  "exp1_ieee_powerflow": "5fbc4f4b08821a60ba93271e3202b8e96c138584d5eff94aba434aa9f85a262f",
+  "exp2_kuramoto_hessian": "cb1dfefebcba1a47e8035dcf9f8c41b35d88c1cac4a30de6b1823d7ee9bb1d42",
+  "exp3_orbital_lapack": "20a7afb9e5b9cc6ae8051133be13bc6c4f5eab46bcaf0b7a726009292eccba2b",
+  "test": "672eb8316fec83f94119a4193f9fc552513d56a147502f8be4830e017d817831"
+ },
+ "results_sha256": "302b5032686b77a890ce45d2870d9d38b240a01733797a0af9bbaa137eee1f6b",
+ "software": {
+  "mpmath": "1.3.0",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1"
+ },
+ "study": "binary64 stability signs near singular Jacobians, Hessians and covariances",
+ "verdicts": {
+  "abstaining_certificate_sound": true,
+  "ac_universal_cliff_falsified": true,
+  "retained_factor_below_6854e_19": true,
+  "sufficient_shift_still_rejected": true,
+  "swing_sign_lost": true
+ }
+}
