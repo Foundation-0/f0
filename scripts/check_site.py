@@ -24,6 +24,8 @@
   7  breakthroughs: docs/data/breakthroughs.json (the Breakthroughs page, mirrored from the tracker issue
                Foundation-0/f0#82) passes scripts/validate_breakthroughs.py: its schema, unique ids, links under each
                entry's own repository, totals that match the items, public copy only, and the home page's counts
+  8  marks:    every <symbol id="zero"> (and #zero-sm) copy inlined across the site is byte-identical, so a
+               copy cannot drift again without the gate saying so
 
 Usage: python3 scripts/check_site.py [--external]   (exit 0 = clean)
        python3 scripts/check_site.py --data org|ground0   check only docs/data/org.json or docs/data/ground0.json
@@ -33,6 +35,7 @@ Usage: python3 scripts/check_site.py [--external]   (exit 0 = clean)
   checkout; preconnect and dns-prefetch hints are skipped.
 """
 import datetime
+import glob
 import html.parser
 import json
 import os
@@ -750,6 +753,25 @@ def check_record():
             err('record', f'Home and the Ledger state different role-over-time numbers: {nums(home)} vs {nums(ledg)} (both must use F0.rolePeriods)')
 
 
+# ---------------- 8 mark copies ------------------------------------------------------
+def check_marks():
+    # Every inlined copy of the mark must be byte-identical: a copy drifted twice before (once when the
+    # new mark landed, once when main added the forum page and two og cards), so the gate now catches it.
+    files = sorted(glob.glob(os.path.join(DOCS, '**', '*.html'), recursive=True)
+                   + glob.glob(os.path.join(ROOT, 'scripts', 'og', '**', '*.html'), recursive=True)
+                   + [os.path.join(ROOT, 'story-src', 'build.py')])
+    seen = {}
+    for path in files:
+        with open(path, encoding='utf-8') as f:
+            src = f.read()
+        for m in re.finditer(r'<symbol id="(zero(?:-sm)?)".*?</symbol>', src, re.S):
+            seen.setdefault(m.group(1), {}).setdefault(m.group(0), []).append(os.path.relpath(path, ROOT))
+    if 'zero' not in seen:
+        err('marks', '#zero is not inlined anywhere')
+    for sid, variants in sorted(seen.items()):
+        if len(variants) > 1:
+            where = '; '.join(sorted(v[0] for v in variants.values()))
+            err('marks', f'#{sid} has {len(variants)} different copies: {where}')
 # ---------------- 7 breakthroughs ---------------------------------------------------
 def check_breakthroughs():
     """Run scripts/validate_breakthroughs.py on the site's copy. It is loaded by path, so the gate works under
@@ -857,6 +879,7 @@ def main():
     check_pages(urls)
     check_record()
     check_breakthroughs()
+    check_marks()
     if '--external' in sys.argv:
         led = load('data/ledger.json') or {}
         for m in led.get('milestones', []):
