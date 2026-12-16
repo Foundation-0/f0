@@ -26,6 +26,18 @@ hub, which directs Foundation0's effort there:
 Life sciences and the humanities have no hub yet, so their leads stay here. Projects that grow get their own
 repositories. A second pass on 19 October 2026 started twelve of them; see [scouting/2026-10-19.md](scouting/2026-10-19.md).
 
+**November 2026 scouting notes.** Three notes landed as pull requests in November 2026:
+
+- [f0#36](https://github.com/Foundation-0/f0/pull/36) (open, unmerged) — combinatorial planning and self-auditing
+  formal MCP field report. Its note would land at `scouting/combinatorial-planning-verified-bar.md`, which exists only
+  on that pull request's branch, so this page names the pull request instead of linking the file.
+- [anchored-conservation-quotients.md](scouting/anchored-conservation-quotients.md) and
+  [`scouting/acq-reference/`](scouting/acq-reference/) — anchored conservation quotients monograph and reference
+  package, merged 2026-11-28 as [f0#39](https://github.com/Foundation-0/f0/pull/39).
+- [`scouting/single-thread/`](scouting/single-thread/) — "The Single Thread" essay and kernel, a synthesis pending
+  review (f0#41, changes requested; the owner decision on whether it merges separately, closes in favor of #39,
+  or is cut to a pointer is still pending).
+
 **Status of this page.** The counts and claims below were checked by the agents on 18 Oct 2026; each links its source.
 They are a starting map, not a survey of record. Check a number before you build on it.
 
