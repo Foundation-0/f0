@@ -783,6 +783,7 @@ AMBIGUOUS_REVIEW = [
     'no person has reviewed', 'no person has checked',
     'no human review', 'human review pending', 'awaiting human review',
     'no human referee', 'internal ai review only', 'ai-refereed only',
+    'checked by a person', 'nobody has checked',
 ]
 WORDING_EXEMPT = ('data/ledger.json', 'data/org.json', 'data/ground0.json')
 
