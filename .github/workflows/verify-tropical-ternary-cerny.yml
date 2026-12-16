@@ -1,0 +1,45 @@
+name: Tropical, ternary and reset bounds
+on:
+  pull_request:
+    paths:
+      - 'studies/tropical-ternary-cerny-ml-bounds/**'
+      - '.github/workflows/verify-tropical-ternary-cerny.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'studies/tropical-ternary-cerny-ml-bounds/**'
+      - '.github/workflows/verify-tropical-ternary-cerny.yml'
+permissions:
+  contents: read
+
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      CUDA_VISIBLE_DEVICES: ''
+      HF_HUB_OFFLINE: '1'
+    defaults:
+      run:
+        working-directory: studies/tropical-ternary-cerny-ml-bounds
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compare three isolated Python runs
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          python3 -I -B verify_bounds.py > "$RUNNER_TEMP/normal"
+          sha256sum -c SHA256SUMS
+          python3 -I -O -B verify_bounds.py > "$RUNNER_TEMP/optimised"
+          sha256sum -c SHA256SUMS
+          python3 -I -B -W error verify_bounds.py > "$RUNNER_TEMP/strict"
+          sha256sum -c SHA256SUMS
+          cmp "$RUNNER_TEMP/normal" "$RUNNER_TEMP/optimised"
+          cmp "$RUNNER_TEMP/normal" "$RUNNER_TEMP/strict"
+          cat "$RUNNER_TEMP/normal"
+          git diff --exit-code -- .
+      - name: Reject deliberate source mutations
+        run: python3 -I -B test_mutants.py
