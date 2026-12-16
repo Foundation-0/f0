@@ -1,0 +1,21 @@
+ℹ [18252/18266] Built Mw4.Contraction (5.1s)
+info: Mw4/Contraction.lean:101:0: 'Maxwell4.exists_zero_of_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Mw4/Contraction.lean:102:0: 'Maxwell4.norm_toEuclideanCLM_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Mw4/Contraction.lean:103:0: 'Maxwell4.toEuclideanCLM_modelMat' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: Mw4/Bounds.lean:95:25: Variable name `hρ` is not explicitly referenced.
+info: Mw4/Bounds.lean:140:0: 'Maxwell4.hess_sub_model_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Mw4/Bounds.lean:141:0: 'Maxwell4.grad_sub_model_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18256/18266] Built Mw4.Calculus (7.7s)
+info: Mw4/Calculus.lean:113:0: 'Maxwell4.hasGradientAt_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Mw4/Calculus.lean:114:0: 'Maxwell4.hasFDerivAt_grad' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Mw4/Calculus.lean:115:0: 'Maxwell4.nondegenerate_of_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18258/18266] Built Mw4.Certificate (4.5s)
+✔ [18260/18266] Built Mw4.Points (44s)
+ℹ [18262/18266] Built Mw4.Main (11s)
+info: Mw4/Main.lean:95:0: 'Maxwell4.four_charges_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Mw4/Main.lean:96:0: 'Maxwell4.four_charges_exceed_maxwell_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18264/18266] Built Mw4 (3.2s)
+Build completed successfully (18266 jobs).
+real	1m20.700s
+user	3m7.898s
+sys	0m10.617s
