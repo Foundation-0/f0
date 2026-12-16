@@ -398,7 +398,8 @@ def h2_doc():
                  "change the published record. Each record has to be edited in Zenodo by a "
                  "person with access to the account.")
     lines.append("  `zenodo-credits.csv` lists every `.zenodo.json` file and every published "
-                 "v1.0.0 record, with the credit text each carries, so the edit can be "
+                 "v1.0.0 record that carries the line (20 files and 16 records, 36 rows), "
+                 "with the credit text each carries, so the edit can be "
                  "checked against it.")
     lines.append("")
     lines.append(table([{"repository": r["repository"], "doi": r["doi"],

@@ -64,7 +64,7 @@ The exact line in every place it appears:
 
 - 20 `.zenodo.json` files exist. 18 carry the line. The two that do not are `incentre-lattices/.zenodo.json` and `project-asma/.zenodo.json`. Both have their own description, and both belong to repositories with no v1.0.0 deposit. The issue body's figure of 18 matches the files that carry the line.
 - 16 published records carry the line. All are version v1.0.0, published 11 November 2026, and each record's description is byte-identical to the repository's `.zenodo.json` description. Editing the file alone does not change the published record. Each record has to be edited in Zenodo by a person with access to the account.
-  `zenodo-credits.csv` lists every `.zenodo.json` file and every published v1.0.0 record, with the credit text each carries, so the edit can be checked against it.
+  `zenodo-credits.csv` lists every `.zenodo.json` file and every published v1.0.0 record that carries the line (20 files and 16 records, 36 rows), with the credit text each carries, so the edit can be checked against it.
 
 | repository | doi | creators |
 |---|---|---|
