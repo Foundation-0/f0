@@ -10,7 +10,7 @@ Proven-Commons shares one four-gate pattern, which it calls an Anchored Conserva
 boundary anchor, an exact conservation law, a linearised pivot coordinate, and a machine-checked receipt.
 
 The same pattern is the subject of [f0#39](https://github.com/Foundation-0/f0/pull/39), a longer monograph with a
-Lean module and a hardened reference kernel, which has open change requests. This folder is the short essay that
+Lean module and a hardened reference kernel, merged 2026-11-28. This folder is the short essay that
 preceded it. It is kept separate so each can be reviewed on its own terms.
 
 ## Files
@@ -104,5 +104,7 @@ generator `r`, an invalid anchor `alpha`) must exit non-zero under both `python3
   computed from the checks, not literals) and is checked against `kernel-output.txt`.
 - `deep-fields/README.md`: the November scouting index names f0#36 and f0#39 as pull requests in plain text
   instead of relative-linking `scouting/` files that exist only on those pull requests' branches.
-- Disposition: this folder can close in favor of f0#39 once #39's open requests are fixed. That is a
-  maintainer call, not made here.
+  (Superseded after #39 merged: the index now links #39's files on `main` and names #36, still open,
+  by pull request only.)
+- Disposition: #39's open requests were fixed and it merged on 2026-11-28. Whether this folder merges
+  separately, closes in favor of #39, or is cut to a pointer remains an owner decision, not made here.
