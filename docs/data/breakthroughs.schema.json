@@ -131,9 +131,10 @@
             "enum": [
               "Merged",
               "Open PR",
+              "Not on main",
               "Published"
             ],
-            "description": "Review state on GitHub, not an evidence label: an open pull request is a proposal waiting for review."
+            "description": "Review state on GitHub, not an evidence label: an open pull request is a proposal waiting for review; Merged means the pull request merged into its repository's default branch; Not on main means it merged into another pull request's branch and that work has not reached the default branch."
           },
           "domain": {
             "type": "string",

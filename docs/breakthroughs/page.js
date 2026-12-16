@@ -28,6 +28,7 @@
   var STATUSES = [
     { v: 'Merged', s: 'merged' },
     { v: 'Open PR', s: 'open-pr' },
+    { v: 'Not on main', s: 'not-on-main' },
     { v: 'Published', s: 'published' }
   ];
   var CHECKS = [
@@ -104,7 +105,8 @@
   /* ---------- small pieces of markup ---------- */
   function statusHTML(it) {
     if (it.status === 'Open PR') return '<span class="badge sealed bt-st" title="A proposal: the pull request is open and waiting for review">Open PR &middot; waiting for review</span>';
-    if (it.status === 'Merged') return '<span class="badge n bt-st" title="A maintainer accepted the pull request; this is not an evidence label">Merged</span>';
+    if (it.status === 'Merged') return '<span class="badge n bt-st" title="A maintainer accepted the pull request into the repository&rsquo;s main branch; this is not an evidence label">Merged</span>';
+    if (it.status === 'Not on main') return '<span class="badge sealed bt-st" title="The pull request merged into another pull request&rsquo;s branch, and that work has not reached the repository&rsquo;s main branch">Not on main &middot; merged into a side branch</span>';
     return '<span class="badge n bt-st">' + esc(it.status || 'Unknown') + '</span>';
   }
   function pillsHTML(it) {
@@ -182,7 +184,7 @@
     return it.slug[key] === s;
   }
 
-  var RANK = { domain: DOMAINS.map(function (d) { return d.v; }), status: ['Merged', 'Published', 'Open PR'] };
+  var RANK = { domain: DOMAINS.map(function (d) { return d.v; }), status: ['Merged', 'Published', 'Not on main', 'Open PR'] };
   function sorter(spec) {
     var k = spec.split('-')[0], dir = /-desc$/.test(spec) ? -1 : 1;
     var lc = function (s) { return String(s).toLowerCase(); };
@@ -209,10 +211,10 @@
   var lastShown = [];
 
   function totals(list) {
-    var t = { n: list.length, lean: 0, repos: {}, orgs: {}, domains: {}, merged: 0, open: 0, published: 0 };
+    var t = { n: list.length, lean: 0, repos: {}, orgs: {}, domains: {}, merged: 0, open: 0, published: 0, offMain: 0 };
     list.forEach(function (it) {
       t.lean += it.lean; t.repos[it.repo] = 1; t.orgs[it.org] = 1; t.domains[it.domain] = 1;
-      if (it.status === 'Merged') t.merged++; else if (it.status === 'Open PR') t.open++; else if (it.status === 'Published') t.published++;
+      if (it.status === 'Merged') t.merged++; else if (it.status === 'Open PR') t.open++; else if (it.status === 'Published') t.published++; else if (it.status === 'Not on main') t.offMain++;
     });
     t.nRepos = Object.keys(t.repos).length; t.nOrgs = Object.keys(t.orgs).length; t.nDomains = Object.keys(t.domains).length;
     return t;
@@ -226,7 +228,7 @@
     setText('[data-stat="domains"]', fmt(t.nDomains));
     setText('[data-stat="split"]', fmt(t.merged) + ' / ' + fmt(t.open) + (t.published ? ' / ' + fmt(t.published) : ''));
     setText('[data-split-merged]', fmt(t.merged) + ' merged');
-    setText('[data-split-open]', plural(t.open, 'open pull request'));
+    setText('[data-split-open]', plural(t.open, 'open pull request') + (t.offMain ? ' · ' + fmt(t.offMain) + ' not on main' : ''));
     var day = str(META.updated_utc).slice(0, 10);
     setText('[data-updated]', F0.fmtDate(day));
     setText('[data-stamp]', 'Breakthroughs updated ' + day + ' · ' + plural(t.n, 'entry', 'entries'));

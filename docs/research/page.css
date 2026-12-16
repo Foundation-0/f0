@@ -127,3 +127,29 @@ html:not(.js) .ri-more { display: none; }
 
 /* without JavaScript the pre-rendered content stays; controls that need the script are hidden */
 html:not(.js) .ri-loop-ctrl, html:not(.js) .ri-repo-ctrl, html:not(.js) .ri-loop-fig .fig-how, html:not(.js) .ri-card .glyph, html:not(.js) .ri-card .gcap { display: none; }
+
+/* 02 open projects: hub folders, findings on main, and the newest of them */
+.ri-repo .in { margin-top: -6px; font: 500 11.5px/1.4 var(--f-mono); letter-spacing: .04em; color: var(--ink-3); overflow-wrap: anywhere; }
+.ri-repo .in a { color: var(--ink-2); }
+.ri-finds { border-top: 1px solid var(--line); padding-top: 8px; }
+.ri-finds summary { cursor: pointer; font: 500 11.5px/1.4 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); padding: 6px 0; }
+.ri-finds summary:hover { color: var(--link); }
+.ri-finds ul, ol.ri-latest { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.ri-finds ul { margin-top: 6px; }
+.ri-finds .fc, .ri-latest .fc { font: 400 15px/1.45 var(--f-serif); color: var(--ink); }
+.ri-finds .fm, .ri-latest .fm { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 4px; font: 500 11.5px/1.45 var(--f-mono); color: var(--ink-3); }
+.ri-finds .fm a, .ri-latest .fm a { padding: 4px 0; }
+.ri-finds .fm .ck, .ri-latest .fm .ck { flex-basis: 100%; order: 3; font-weight: 400; letter-spacing: .01em; }
+.ri-finds .fm a, .ri-latest .fm a { order: 4; }
+.fm .cls, .fm .nov { font: 600 10.5px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; padding: 4px 6px; border: 1px solid currentColor; }
+.fm .cls-exact { color: var(--st-verified); }
+.fm .cls-sampled { color: var(--st-preprint); }
+.fm .cls-anchor, .fm .cls-reference_replay { color: var(--st-reviewed); }
+.fm .nov { color: var(--ink-3); }
+#ri-latest { margin-top: var(--s-6); }
+ol.ri-latest { padding: 14px 18px 4px; border-top: 1px solid var(--line); grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px 28px; }
+ol.ri-latest li { min-width: 0; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+ol.ri-latest .lp { font: 600 13px/1.3 var(--f-mono); margin-bottom: 4px; }
+ol.ri-latest .lp a { color: var(--ink); text-decoration: none; }
+ol.ri-latest .lp a:hover { color: var(--link); text-decoration: underline; }
+@media (max-width: 760px) { .ri-finds .fm a, .ri-latest .fm a { padding: 10px 0; } }

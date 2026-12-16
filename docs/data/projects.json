@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-13",
  "fields": [
   {
    "name": "Mathematics",
@@ -51,8 +51,8 @@
      "url": "https://github.com/Foundation-0/incentre-lattices"
     },
     {
-     "label": "Preprint v2 (Zenodo)",
-     "url": "https://doi.org/10.5281/zenodo.23340326"
+     "label": "Preprint v3 (Zenodo)",
+     "url": "https://doi.org/10.5281/zenodo.23841188"
     }
    ],
    "one_line": "Aska founder Ahraz Arifuddin's childhood doodle (a square, its diagonals, one dot per triangle), followed with AI agents into crystals, rigidity in every dimension, and an exact fold of a loose ball-and-bar crystal into the densest packing of equal balls.",
@@ -486,7 +486,7 @@
    "question": "Where does one rule (join the incentres of a square’s four triangles) lead, in any number of dimensions?",
    "status": "Preprint (version 3) · not peer reviewed",
    "page": "research/incentre-lattice/",
-   "source": "README.md at 9701e93",
+   "source": "README.md at b5fe513",
    "links": [
     {
      "label": "Repository",
@@ -495,6 +495,34 @@
     {
      "label": "Good first issues",
      "url": "https://github.com/Foundation-0/incentre-lattices/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
+    }
+   ],
+   "findings": [
+    {
+     "claim": "A smooth motion folds the loose CaB6 ball-and-bar framework into the densest packing of equal balls (fcc), keeping every bar and avoiding every overlap, while the density rises steadily from about 0.22 to π/√18.",
+     "class": "exact",
+     "checks": "Written proof and an exact certificate (3,248 polynomial checks, 16,240 coefficients, all non-negative), replayed by two checkers in CI. Reviewed by AI agents only.",
+     "evidence": "https://github.com/Foundation-0/incentre-lattices/blob/b5fe513609e2eef19bd6ff2c6b4a5e5a20cda98b/results/fold-continuous-fcc/PROOF.md"
+    },
+    {
+     "claim": "In every dimension n ≥ 3 the framework has n(n−1)/2 zero modes and n(n−3)/2 self-stresses per cell, and Poisson ratio 1/(n²−n−1). The two counts also appear in Borcea and Streinu (2021).",
+     "class": "exact",
+     "checks": "Written proof for every n ≥ 3, exact replay for n = 2 to 8 in CI. Who first found the elastic constant is unresolved.",
+     "evidence": "https://github.com/Foundation-0/incentre-lattices/blob/b5fe513609e2eef19bd6ff2c6b4a5e5a20cda98b/results/rigidity-nd/PROOF.md"
+    },
+    {
+     "claim": "The CaB6 structure type packs hard spheres at most (π/6)(30√2 − 41) ≈ 0.7469, at size ratio √2 − 1, and packs denser than fcc for size ratios between 0.41023 and 0.41591.",
+     "class": "exact",
+     "checks": "Written proofs of the bound and of attainment, replayed in CI. The closed form is not confirmed new; the peak may already be in Travesset (2017).",
+     "evidence": "https://github.com/Foundation-0/incentre-lattices/blob/b5fe513609e2eef19bd6ff2c6b4a5e5a20cda98b/results/cab6-packing/PROOF.md"
+    },
+    {
+     "claim": "Two Lean studies that use no axioms at all: Stern-Brocot lattices in SL(2,Z) (158 theorems) and a bridge from incentres to constant-weight codes (243 theorems).",
+     "class": "exact",
+     "checks": "CI builds them, compares the axiom list and replays the Lean kernel with leanchecker. No person has reviewed the formal statements.",
+     "evidence": "https://github.com/Foundation-0/incentre-lattices/blob/b5fe513609e2eef19bd6ff2c6b4a5e5a20cda98b/studies/brocot-unimodular-lattices/README.md",
+     "pr": "https://github.com/Foundation-0/incentre-lattices/pull/116",
+     "merged": "2026-12-12"
     }
    ]
   },
@@ -506,7 +534,7 @@
    "question": "When an AI-claimed result is called “Lean-verified” or “formally verified”, does its formal statement say what the paper claims?",
    "status": "Not started · no verdicts yet",
    "started": "2026-10-19",
-   "source": "README.md at 6b1347d",
+   "source": "README.md at ca65003",
    "links": [
     {
      "label": "Repository",
@@ -520,21 +548,28 @@
   },
   {
    "slug": "covering-min-modulus",
-   "kind": "repository",
+   "kind": "folder",
    "title": "covering-min-modulus",
    "field": "Mathematics",
+   "hub": "math0",
+   "path": "projects/covering-min-modulus",
+   "moved_from": "covering-min-modulus",
    "question": "Does the record covering system with minimum modulus 42 check out, and is there one with minimum modulus 43?",
    "status": "Not started",
    "started": "2026-10-19",
-   "source": "README.md at 29dd1b0",
+   "source": "projects/covering-min-modulus/README.md at a308c8d",
    "links": [
     {
-     "label": "Repository",
-     "url": "https://github.com/Foundation-0/covering-min-modulus"
+     "label": "Folder in math0",
+     "url": "https://github.com/Foundation-0/math0/tree/main/projects/covering-min-modulus"
     },
     {
      "label": "Good first issues",
-     "url": "https://github.com/Foundation-0/covering-min-modulus/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
+     "url": "https://github.com/Foundation-0/math0/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
+    },
+    {
+     "label": "Archived repository",
+     "url": "https://github.com/Foundation-0/covering-min-modulus"
     }
    ]
   },
@@ -546,7 +581,7 @@
    "question": "Which open entries in the tables of best known linear codes over GF(3) to GF(9) can be improved, with a minimum distance anyone can recompute?",
    "status": "Research underway · claimed · two independent exact checks · human review pending",
    "started": "2026-10-19",
-   "source": "README.md at 6b4faac",
+   "source": "README.md at b58d382",
    "links": [
     {
      "label": "Repository",
@@ -555,6 +590,20 @@
     {
      "label": "Good first issues",
      "url": "https://github.com/Foundation-0/gfq-codes/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
+    }
+   ],
+   "findings": [
+    {
+     "claim": "No linear [55,10,40] code exists over GF(7), by a Delsarte linear-programming certificate. Puncturing and shortening then lower the best known upper bounds for [55,10], [56,10], [56,11] and [57,11] by one.",
+     "class": "exact",
+     "checks": "Exact integer and rational certificate replayed by two independent checkers in CI. Compared with codetables.de on 25 October 2026. Human review pending.",
+     "evidence": "https://github.com/Foundation-0/gfq-codes/blob/b58d382eace31fd16bc9c70b74e4603ca433e597/results/gf7-upper-bounds/PROOF.md"
+    },
+    {
+     "claim": "Fourteen more Delsarte certificates on main each rule out one minimum distance: two over GF(7) (lengths 74 and 75) and twelve over GF(9) (lengths 31 to 37). The README does not list them yet.",
+     "class": "exact",
+     "checks": "CI runs both checkers on every certificate. Each proof file says human review is pending. No code on main beats a table entry.",
+     "evidence": "https://github.com/Foundation-0/gfq-codes/blob/b58d382eace31fd16bc9c70b74e4603ca433e597/results/gf9-n31-k4-upper-d25/PROOF.md"
     }
    ]
   },
@@ -566,7 +615,7 @@
    "question": "How many of a rigid framework’s possible shapes can be real at once? Can bar lengths make all 880 shapes of the 10-vertex framework real?",
    "status": "Claimed · computer-checked · pending independent verification",
    "started": "2026-10-19",
-   "source": "README.md at 1fedb11",
+   "source": "README.md at 7efc241",
    "links": [
     {
      "label": "Repository",
@@ -575,6 +624,30 @@
     {
      "label": "Good first issues",
      "url": "https://github.com/Foundation-0/rigid-realizations/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
+    }
+   ],
+   "findings": [
+    {
+     "claim": "All 880 complex placements of the ten-vertex planar Laman graph L880 are real at chosen rational bar lengths. At the lengths published by Bartzos and others, at least 868 are real.",
+     "class": "exact",
+     "checks": "Exact rational Krawczyk verifier, an independent script and a blind recheck. Not run in CI; the README says independent verification is pending.",
+     "evidence": "https://github.com/Foundation-0/rigid-realizations/blob/7efc241188e8d7bb33a18a31be49c8729eb33594/rigid_realizations_l880_pr_bundle/results/l880-all-880-real/PROOF.md"
+    },
+    {
+     "claim": "All 2,288 placements of an eleven-vertex graph are real at chosen lengths, and a twelve-vertex graph has 3,904 real placements.",
+     "class": "exact",
+     "checks": "A separately written checker, with certificates and outputs on main. Not run in CI.",
+     "evidence": "https://github.com/Foundation-0/rigid-realizations/blob/7efc241188e8d7bb33a18a31be49c8729eb33594/rigid_realizations_l880_pr_bundle/results/l2288-all-2288-real/PROOF.md",
+     "pr": "https://github.com/Foundation-0/rigid-realizations/pull/21",
+     "merged": "2026-11-24"
+    },
+    {
+     "claim": "In space, graph G160 has exactly 144 real and 16 non-real placements at new lengths; G640 has at least 312 real placements and G2560 at least 824, above the numerical counts cited for them.",
+     "class": "exact",
+     "checks": "Exact rational boxes, one per placement, with standard-library checks and tests. Not run in CI. The G640 and G2560 counts are lower bounds.",
+     "evidence": "https://github.com/Foundation-0/rigid-realizations/blob/7efc241188e8d7bb33a18a31be49c8729eb33594/studies/krawczyk_frontier/README.md",
+     "pr": "https://github.com/Foundation-0/rigid-realizations/pull/24",
+     "merged": "2026-12-13"
     }
    ]
   },
@@ -586,7 +659,7 @@
    "question": "Can counting formulas that the OEIS lists as found by computer, but never proved, be proved exactly, with certificates anyone can re-check?",
    "status": "Claimed · computer-checked · awaiting human review",
    "started": "2026-10-25",
-   "source": "README.md at 9eeb3da",
+   "source": "README.md at fd300ba",
    "links": [
     {
      "label": "Repository",
@@ -595,6 +668,14 @@
     {
      "label": "Good first issues",
      "url": "https://github.com/Foundation-0/finite-state-proofs/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
+    }
+   ],
+   "findings": [
+    {
+     "claim": "Eleven recurrences that the OEIS lists as found by computer (A268881 to A268885, A268989 to A268994) hold for every index past the point where each one starts, proved by finite state-graph certificates.",
+     "class": "exact",
+     "checks": "CI runs the verifier, an independently built second verifier and 19 exhaustive board controls. A written bijection; no Lean. Awaiting human review.",
+     "evidence": "https://github.com/Foundation-0/finite-state-proofs/blob/fd300ba16aab894ca1cbfc7be7da08be93b0f0ee/PROOF.md"
     }
    ]
   },
@@ -606,7 +687,7 @@
    "question": "In packings of balls held by fixed bars, can two arrangements of the same density differ in the directions they leave open to move, and what does switching between them cost?",
    "status": "Claimed · written proofs · internal AI review only · no human review",
    "started": "2026-11-12",
-   "source": "README.md at 7099f5c",
+   "source": "README.md at b57aca5",
    "links": [
     {
      "label": "Repository",
@@ -615,6 +696,20 @@
     {
      "label": "Good first issues",
      "url": "https://github.com/Foundation-0/vitruvian3d/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
+    }
+   ],
+   "findings": [
+    {
+     "claim": "At equal packing fraction, two folds of the packing leave exactly two and exactly three independent directions of travel for near-spherical probes, throughout a certified parameter window.",
+     "class": "exact",
+     "checks": "Exact Python certificates and controls, replayed in CI on pull requests. Reviewed by AI agents only.",
+     "evidence": "https://github.com/Foundation-0/vitruvian3d/blob/b57aca5f221fdc577f0f37074cf00f0a439fa668/research/passage_proof.md"
+    },
+    {
+     "claim": "Switching one cell from vacancy to fcc costs at least volume 14 + 270/6859; a certified path peaks at 9 + 3√22/2, which is optimal when two bridge rows stay fixed.",
+     "class": "exact",
+     "checks": "Exact Python certificates and controls, replayed in CI on main. Reviewed by AI agents only.",
+     "evidence": "https://github.com/Foundation-0/vitruvian3d/blob/b57aca5f221fdc577f0f37074cf00f0a439fa668/research/volume_barrier.md"
     }
    ]
   },
@@ -626,7 +721,7 @@
    "question": "Can a search program’s lower-bound estimates be repaired and certified exactly, so that they never overstate the true distance to the goal?",
    "status": "No status line in its README · computer-checked · no person has reviewed it",
    "started": "2026-11-19",
-   "source": "README.md at f01502d",
+   "source": "README.md at 0b490a4",
    "links": [
     {
      "label": "Repository",
@@ -636,6 +731,30 @@
      "label": "Good first issues",
      "url": "https://github.com/Foundation-0/quotient-lp-bounds/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
     }
+   ],
+   "findings": [
+    {
+     "claim": "Exact lower-bound potentials close the duality gap completely on three benchmark quotient graphs (values 155, 717/2 and 80), each with a non-negative Farkas dual certificate.",
+     "class": "exact",
+     "checks": "A verifier, an independent zero-import checker and adversarial tests run in CI. The README cites Lean theorems that are not on main.",
+     "evidence": "https://github.com/Foundation-0/quotient-lp-bounds/blob/0b490a456caf0bb81157b758ef9528699796d906/certificate.json"
+    },
+    {
+     "claim": "Sherali-Adams level-1 bounds of 4N/7 for Erdős problem #142, checked by the Lean kernel for N = 11, 12 and 14, and by exact rational certificates for N = 11 to 18 and 21.",
+     "class": "exact",
+     "checks": "CI builds the Lean library with an axiom allowlist and runs the exact verifier in three Python modes.",
+     "evidence": "https://github.com/Foundation-0/quotient-lp-bounds/blob/0b490a456caf0bb81157b758ef9528699796d906/studies/erdos142_sa_4n7_bounds/README.md",
+     "pr": "https://github.com/Foundation-0/quotient-lp-bounds/pull/15",
+     "merged": "2026-12-01"
+    },
+    {
+     "claim": "Peeling with several quotients in turn certifies a lower bound of 124 on a 32-state benchmark where a single quotient gives 64.",
+     "class": "exact",
+     "checks": "Exact Python scripts; no CI job runs this study. The repository rates its own novelty N2. No person has reviewed it.",
+     "evidence": "https://github.com/Foundation-0/quotient-lp-bounds/blob/0b490a456caf0bb81157b758ef9528699796d906/studies/expedition-farkas-peeling/README.md",
+     "pr": "https://github.com/Foundation-0/quotient-lp-bounds/pull/5",
+     "merged": "2026-12-13"
+    }
    ]
   },
   {
@@ -644,9 +763,9 @@
    "title": "spectral-inertia",
    "field": "Mathematics",
    "question": "How sharply do the traces of a sum of Hermitian matrices bound the rank of one of them, and can exact arithmetic certify a matrix family’s inertia over a whole box of parameters?",
-   "status": "No status line in its README · novelty self-rated · Lean files not yet compiled",
+   "status": "No status line in its README · novelty self-rated · Lean not built in CI",
    "started": "2026-11-20",
-   "source": "README.md at 8394da9",
+   "source": "README.md at 5483bcc",
    "links": [
     {
      "label": "Repository",
@@ -656,45 +775,85 @@
      "label": "Good first issues",
      "url": "https://github.com/Foundation-0/spectral-inertia/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
     }
+   ],
+   "findings": [
+    {
+     "claim": "Theorem A1: a scale-invariant bound on the positive inertia of a projected matrix, at most the rank of P, now with sharpness proved by construction. THEOREMS.md lists related earlier work.",
+     "class": "exact",
+     "checks": "Written proof; Python tests run locally, not in CI. The N2 novelty rating is the repository’s own.",
+     "evidence": "https://github.com/Foundation-0/spectral-inertia/blob/5483bcc55d7a7264bc3e923153d75f2ccd187078/THEOREMS.md",
+     "pr": "https://github.com/Foundation-0/spectral-inertia/pull/3",
+     "merged": "2026-12-13"
+    },
+    {
+     "claim": "Exact enclosures for all 11 balance points of one Coulomb configuration, each with a constant Morse index across its box; Python, C11 and 107 Lean theorems that use no axioms agree.",
+     "class": "exact",
+     "checks": "Lean source, not built in CI: a local check script builds it and rejects 76 deliberately broken copies.",
+     "evidence": "https://github.com/Foundation-0/spectral-inertia/blob/5483bcc55d7a7264bc3e923153d75f2ccd187078/studies/krawczyk-sylvester-morse-braid/README.md",
+     "pr": "https://github.com/Foundation-0/spectral-inertia/pull/6",
+     "merged": "2026-12-13"
+    },
+    {
+     "claim": "In a three-neuron switching network every mode is stable, yet two modes rule out a common quadratic Lyapunov function. A four-dimensional example passes 5,376 grid tests but has a positive eigenvalue between samples.",
+     "class": "exact",
+     "checks": "Farkas certificates with Python, C11 and two Lean files, replayed locally. Lean not built in CI. No person has reviewed it.",
+     "evidence": "https://github.com/Foundation-0/spectral-inertia/blob/5483bcc55d7a7264bc3e923153d75f2ccd187078/switching_dyadic_inertia/README.md",
+     "pr": "https://github.com/Foundation-0/spectral-inertia/pull/5",
+     "merged": "2026-12-13"
+    }
    ]
   },
   {
    "slug": "permutation-sums",
-   "kind": "repository",
+   "kind": "folder",
    "title": "permutation-sums",
    "field": "Mathematics",
+   "hub": "math0",
+   "path": "projects/permutation-sums",
+   "moved_from": "permutation-sums",
    "question": "Do printed values of classical permutation counts (permanents, rook polynomials) survive an exact recount?",
-   "status": "Computer-checked · no new result claimed · not signed by a person",
+   "status": "Certificate labelled VERIFIED · finite checks through n = 20 · classical results",
    "started": "2026-11-20",
-   "source": "README.md at 3e587dc",
+   "source": "projects/permutation-sums/README.md at a308c8d",
    "links": [
     {
-     "label": "Repository",
-     "url": "https://github.com/Foundation-0/permutation-sums"
+     "label": "Folder in math0",
+     "url": "https://github.com/Foundation-0/math0/tree/main/projects/permutation-sums"
     },
     {
      "label": "Good first issues",
-     "url": "https://github.com/Foundation-0/permutation-sums/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
+     "url": "https://github.com/Foundation-0/math0/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
+    },
+    {
+     "label": "Archived repository",
+     "url": "https://github.com/Foundation-0/permutation-sums"
     }
    ]
   },
   {
    "slug": "ramanujan",
-   "kind": "repository",
+   "kind": "folder",
    "title": "ramanujan",
    "field": "Mathematics",
+   "hub": "math0",
+   "path": "projects/ramanujan",
+   "moved_from": "ramanujan",
    "question": "Which of Ramanujan’s classical results can be re-checked by exact computation, and what is left to prove?",
-   "status": "Exploration · no new result claimed",
+   "status": "No status line in its folder README · exact checks · its own N1 labels · not reviewed by a person",
    "started": "2026-11-21",
-   "source": "README.md at 80d4c87",
+   "source": "projects/ramanujan/README.md at a308c8d",
    "links": [
     {
-     "label": "Repository",
-     "url": "https://github.com/Foundation-0/ramanujan"
+     "label": "Folder in math0",
+     "url": "https://github.com/Foundation-0/math0/tree/main/projects/ramanujan"
     },
     {
      "label": "Good first issues",
-     "url": "https://github.com/Foundation-0/ramanujan/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
+     "url": "https://github.com/Foundation-0/math0/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
+    },
+    {
+     "label": "Archived repository",
+     "url": "https://github.com/Foundation-0/ramanujan"
     }
    ]
   },
@@ -707,7 +866,7 @@
    "status": "Claimed · computer-checked counts · not reviewed by a person",
    "started": "2026-10-18",
    "page": "research/maxwell-charges/",
-   "source": "README.md at 7859368",
+   "source": "README.md at 98e7f8c",
    "links": [
     {
      "label": "Repository",
@@ -716,6 +875,30 @@
     {
      "label": "Good first issues",
      "url": "https://github.com/Foundation-0/point-charges/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
+    }
+   ],
+   "findings": [
+    {
+     "claim": "Four positive charges can have exactly 11 balance points, all non-degenerate, for one rational configuration: two more than Maxwell’s bound of 9. The count is exact, not a lower bound.",
+     "class": "exact",
+     "checks": "Exclusion search replayed byte for byte in Python and C; 16 Lean theorems cover parts only. Run by a local script, not in CI.",
+     "evidence": "https://github.com/Foundation-0/point-charges/blob/98e7f8cd79bf1d1775b824d687b8e8c0edbfc1ae/studies/maxwell-n4-global-exclusion/README.md",
+     "pr": "https://github.com/Foundation-0/point-charges/pull/40",
+     "merged": "2026-12-13"
+    },
+    {
+     "claim": "Eight charges can have at least 51 non-degenerate balance points, above Maxwell’s 49, for one configuration. This is a lower bound, not a full count.",
+     "class": "exact",
+     "checks": "Exact rational Krawczyk boxes, cross-checked with Arb interval arithmetic on all 127 boxes. A CI workflow runs both in three Python modes.",
+     "evidence": "https://github.com/Foundation-0/point-charges/blob/98e7f8cd79bf1d1775b824d687b8e8c0edbfc1ae/studies/independent-schur-krawczyk-audit/README.md",
+     "pr": "https://github.com/Foundation-0/point-charges/pull/33",
+     "merged": "2026-12-13"
+    },
+    {
+     "claim": "Complete counts of 24, 29 and 44 balance points for one configuration each of five, six and seven charges, above Maxwell’s 16, 25 and 36. Arathoon, Ball and Kvalheim published a five-charge counterexample first.",
+     "class": "exact",
+     "checks": "An interval certifier and an independent Arb verifier, both in CI. For seven charges only the independent verifier finishes.",
+     "evidence": "https://github.com/Foundation-0/point-charges/blob/98e7f8cd79bf1d1775b824d687b8e8c0edbfc1ae/README.md"
     }
    ]
   },
@@ -761,21 +944,28 @@
   },
   {
    "slug": "wwssn-microseisms",
-   "kind": "repository",
+   "kind": "folder",
    "title": "wwssn-microseisms",
    "field": "Physics and Earth science",
+   "hub": "physics0",
+   "path": "projects/wwssn-microseisms",
+   "moved_from": "wwssn-microseisms",
    "question": "Did ocean wave energy, as recorded in seismic microseisms, change between 1962–78 and today?",
    "status": "Preparation · tested on synthetic data only · no result claimed",
    "started": "2026-10-19",
-   "source": "README.md at 44e7830",
+   "source": "projects/wwssn-microseisms/README.md at a83b249",
    "links": [
     {
-     "label": "Repository",
-     "url": "https://github.com/Foundation-0/wwssn-microseisms"
+     "label": "Folder in physics0",
+     "url": "https://github.com/Foundation-0/physics0/tree/main/projects/wwssn-microseisms"
     },
     {
      "label": "Good first issues",
-     "url": "https://github.com/Foundation-0/wwssn-microseisms/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
+     "url": "https://github.com/Foundation-0/physics0/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
+    },
+    {
+     "label": "Archived repository",
+     "url": "https://github.com/Foundation-0/wwssn-microseisms"
     }
    ]
   },
@@ -787,7 +977,7 @@
    "question": "Does reality repeat itself across scales?",
    "status": "Exploration · not peer reviewed · no new result claimed",
    "started": "2026-10-16",
-   "source": "README.md at 75cfb1c",
+   "source": "README.md at 2d2836d",
    "links": [
     {
      "label": "Repository",
@@ -796,6 +986,32 @@
     {
      "label": "Good first issues",
      "url": "https://github.com/Foundation-0/fractals/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
+    }
+   ],
+   "findings": [
+    {
+     "claim": "Galaxy clustering stops looking fractal beyond about 70 to 80 h⁻¹ Mpc: the standard model’s homogeneity scale matches the published WiggleZ (76 to 81) and BOSS values.",
+     "class": "anchor",
+     "checks": "A model compared with published numbers, now cited to the journal table. Tests run in CI. Known physics, recomputed.",
+     "evidence": "https://github.com/Foundation-0/fractals/blob/006eb22e3ddfa5acb4fef0ef2dea9dbf959c1259/cosmic-homogeneity/README.md",
+     "pr": "https://github.com/Foundation-0/fractals/pull/62",
+     "merged": "2026-12-13"
+    },
+    {
+     "claim": "An integer-only test of scaling-exponent brackets p/q, with no logarithms, applied to the printed Ising, percolation and Sabra series. It is exact on the printed digits.",
+     "class": "exact",
+     "checks": "Integer comparisons with tests in CI. Earlier work was searched with two web searches only.",
+     "evidence": "https://github.com/Foundation-0/fractals/blob/006eb22e3ddfa5acb4fef0ef2dea9dbf959c1259/scaling-check/README.md",
+     "pr": "https://github.com/Foundation-0/fractals/pull/58",
+     "merged": "2026-12-13"
+    },
+    {
+     "claim": "Halos of dark matter nest down to a floor the particle sets: a 100 GeV WIMP’s smallest halos weigh 10⁻⁶ to 10⁻⁴ Suns, 16 to 18 decades below a Milky Way, while the lightest allowed wave dark matter nests only 3 to 8 decades.",
+     "class": "anchor",
+     "checks": "A model built from published physics and checked against published values; its table runs in CI. The README claims no new result.",
+     "evidence": "https://github.com/Foundation-0/fractals/blob/2d2836d2f902908e34cf9d825072ef0d4e71e827/halos/README.md",
+     "pr": "https://github.com/Foundation-0/fractals/pull/35",
+     "merged": "2026-12-13"
     }
    ]
   },
@@ -807,7 +1023,7 @@
    "question": "Do MOND and superfluid dark-matter scaling laws reproduce galaxy, group and cluster data?",
    "status": "Exploration · written by an AI agent · not reviewed by a person · not a new theory",
    "started": "2026-10-31",
-   "source": "README.md at b31ddf6",
+   "source": "README.md at 6ace5ee",
    "links": [
     {
      "label": "Repository",
@@ -817,45 +1033,69 @@
      "label": "Good first issues",
      "url": "https://github.com/Foundation-0/gravity/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
     }
+   ],
+   "findings": [
+    {
+     "claim": "A spectral dimension of 0.94 fitted to SPARC galaxy data is preferred in-sample but fails on four KiDS-1000 lensing bins (χ² 75.5, against 25.91 in-sample). The README now says so.",
+     "class": "anchor",
+     "checks": "Python fits to published SPARC and KiDS tables, with check scripts and SHA-256 certificates. Not reviewed by a person.",
+     "evidence": "https://github.com/Foundation-0/gravity/blob/6ace5ee42eac3b6f01abc14925dc0c436f31acd9/README.md",
+     "pr": "https://github.com/Foundation-0/gravity/pull/32",
+     "merged": "2026-12-13"
+    }
    ]
   },
   {
    "slug": "thermal-capture",
-   "kind": "repository",
+   "kind": "folder",
    "title": "thermal-capture",
    "field": "Physics and Earth science",
+   "hub": "physics0",
+   "path": "notes/thermal-capture",
+   "moved_from": "thermal-capture",
    "question": "Can heat in ordinary air be turned into electricity, and which routes survive measured numbers?",
    "status": "Research direction only · no device built · no result claimed",
    "started": "2026-11-03",
-   "source": "README.md at 5fa678e",
+   "source": "notes/thermal-capture/README.md at a83b249",
    "links": [
     {
-     "label": "Repository",
-     "url": "https://github.com/Foundation-0/thermal-capture"
+     "label": "Folder in physics0",
+     "url": "https://github.com/Foundation-0/physics0/tree/main/notes/thermal-capture"
     },
     {
      "label": "Good first issues",
-     "url": "https://github.com/Foundation-0/thermal-capture/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
+     "url": "https://github.com/Foundation-0/physics0/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
+    },
+    {
+     "label": "Archived repository",
+     "url": "https://github.com/Foundation-0/thermal-capture"
     }
    ]
   },
   {
    "slug": "ductricity",
-   "kind": "repository",
+   "kind": "folder",
    "title": "ductricity",
    "field": "Physics and Earth science",
+   "hub": "physics0",
+   "path": "notes/ductricity",
+   "moved_from": "ductricity",
    "question": "Can one duct wall both shape a flow and extract energy from it?",
    "status": "Project definition only · no device built · no performance claimed",
    "started": "2026-11-03",
-   "source": "README.md at 0a178a0",
+   "source": "notes/ductricity/README.md at a83b249",
    "links": [
     {
-     "label": "Repository",
-     "url": "https://github.com/Foundation-0/ductricity"
+     "label": "Folder in physics0",
+     "url": "https://github.com/Foundation-0/physics0/tree/main/notes/ductricity"
     },
     {
      "label": "Good first issues",
-     "url": "https://github.com/Foundation-0/ductricity/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
+     "url": "https://github.com/Foundation-0/physics0/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
+    },
+    {
+     "label": "Archived repository",
+     "url": "https://github.com/Foundation-0/ductricity"
     }
    ]
   },
@@ -867,7 +1107,7 @@
    "question": "Can a century of Harvard photographic plates (DASCH) recover the past eclipses of stars that dim only once every few years?",
    "status": "Claimed · not peer reviewed · no person outside the project has checked it yet",
    "started": "2026-10-18",
-   "source": "README.md at c0b7b0b",
+   "source": "README.md at 903d347",
    "links": [
     {
      "label": "Repository",
@@ -877,25 +1117,56 @@
      "label": "Good first issues",
      "url": "https://github.com/Foundation-0/plate-eclipses/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
     }
+   ],
+   "findings": [
+    {
+     "claim": "ASASSN-21co, two giant stars on a 12-year orbit, eclipsed on Harvard plates in 1902 and 1985. Four eclipses give a period of 4,343.3 ± 1.1 days. The 1902 eclipse rests on one plate.",
+     "class": "sampled",
+     "checks": "Comparison stars on every plate, re-measurement from the images, a period scan against 40 null runs. Not in CI; not reviewed by a person.",
+     "evidence": "https://github.com/Foundation-0/plate-eclipses/blob/903d3472d89efccadc4f1d91821c9f64bdd2bfd4/README.md"
+    },
+    {
+     "claim": "The plates allow the published period or half of it. Half the period would also predict an eclipse in February 2027; both predict one in early 2033.",
+     "class": "exact",
+     "checks": "Exact rational interval windows with C scans and tests; the workflow runs on pull requests only. The README does not mention this yet.",
+     "evidence": "https://github.com/Foundation-0/plate-eclipses/blob/903d3472d89efccadc4f1d91821c9f64bdd2bfd4/studies/exact-box-robust-ephemeris/README.md",
+     "pr": "https://github.com/Foundation-0/plate-eclipses/pull/5",
+     "merged": "2026-12-13"
+    }
    ]
   },
   {
    "slug": "plate-novae",
-   "kind": "repository",
+   "kind": "folder",
    "title": "plate-novae",
    "field": "Astronomy",
+   "hub": "astr0",
+   "path": "projects/plate-novae",
+   "moved_from": "plate-novae",
    "question": "Did any known nova erupt earlier, unseen, on the Harvard plates (about 1890 to 1990)?",
    "status": "Pilot · claimed · not peer reviewed · no person outside the project has checked it",
    "started": "2026-10-19",
-   "source": "README.md at 30ad779",
+   "source": "projects/plate-novae/README.md at 6bd6e85",
    "links": [
     {
-     "label": "Repository",
-     "url": "https://github.com/Foundation-0/plate-novae"
+     "label": "Folder in astr0",
+     "url": "https://github.com/Foundation-0/astr0/tree/main/projects/plate-novae"
     },
     {
      "label": "Good first issues",
-     "url": "https://github.com/Foundation-0/plate-novae/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
+     "url": "https://github.com/Foundation-0/astr0/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
+    },
+    {
+     "label": "Archived repository",
+     "url": "https://github.com/Foundation-0/plate-novae"
+    }
+   ],
+   "findings": [
+    {
+     "claim": "A pilot on five stars recovered 5 of 17 known eruptions of T Pyx, U Sco and RS Oph on Harvard plates from 1890 to 1989 (6 counting a fainter quiet level). A flag for RS Oph in 1914 is unverified, not a discovery.",
+     "class": "anchor",
+     "checks": "Reproducible script output for the five stars. No person outside the project has checked it.",
+     "evidence": "https://github.com/Foundation-0/astr0/blob/6bd6e8596f374e501cb2ba0222675283236225b3/projects/plate-novae/results/pilot-2026-10-19.txt"
     }
    ]
   },
@@ -921,21 +1192,28 @@
   },
   {
    "slug": "lost-eclipses",
-   "kind": "repository",
+   "kind": "folder",
    "title": "lost-eclipses",
    "field": "Astronomy",
+   "hub": "astr0",
+   "path": "projects/lost-eclipses",
+   "moved_from": "lost-eclipses",
    "question": "Which eclipsing binaries catalogued from old photographic plates no longer eclipse in TESS?",
    "status": "Not started",
    "started": "2026-10-19",
-   "source": "README.md at 6fd9d05",
+   "source": "projects/lost-eclipses/README.md at 6bd6e85",
    "links": [
     {
-     "label": "Repository",
-     "url": "https://github.com/Foundation-0/lost-eclipses"
+     "label": "Folder in astr0",
+     "url": "https://github.com/Foundation-0/astr0/tree/main/projects/lost-eclipses"
     },
     {
      "label": "Good first issues",
-     "url": "https://github.com/Foundation-0/lost-eclipses/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
+     "url": "https://github.com/Foundation-0/astr0/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
+    },
+    {
+     "label": "Archived repository",
+     "url": "https://github.com/Foundation-0/lost-eclipses"
     }
    ]
   },
@@ -957,6 +1235,20 @@
      "label": "Good first issues",
      "url": "https://github.com/Foundation-0/exoplanets-frontier/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
     }
+   ],
+   "findings": [
+    {
+     "claim": "In a blind test of 39 candidate and sector pairs from TESS Sectors 106 and 107, 22 candidates recurred on schedule at signal-to-noise 3 or more, and none was a firm non-detection.",
+     "class": "sampled",
+     "checks": "Pipeline on live MAST data with fixed gates and SHA-256 certificates; scheduled CI reruns pass. Labelled by the repository itself.",
+     "evidence": "https://github.com/Foundation-0/exoplanets-frontier/blob/3bc0163bc04547628072aa5b281eda282347e3d1/CLAIMS.md"
+    },
+    {
+     "claim": "The pipeline recovered the known planet TOI-540 b blind (period 1.239126 days, against the published 1.239149) with no false alarms on scrambled data.",
+     "class": "anchor",
+     "checks": "Agreement with a published planet; ten time-reversed null runs. Labelled by the repository itself; not reviewed by a person.",
+     "evidence": "https://github.com/Foundation-0/exoplanets-frontier/blob/3bc0163bc04547628072aa5b281eda282347e3d1/CLAIMS.md"
+    }
    ]
   },
   {
@@ -967,7 +1259,7 @@
    "question": "Which datasets that published papers say were deposited in a public archive are still unreleased more than 18 months later?",
    "status": "Pilot · claimed · not peer reviewed",
    "started": "2026-10-19",
-   "source": "README.md at cc50b3c",
+   "source": "README.md at 40e4fe2",
    "links": [
     {
      "label": "Repository",
@@ -976,6 +1268,14 @@
     {
      "label": "Good first issues",
      "url": "https://github.com/Foundation-0/overdue-data/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
+    }
+   ],
+   "findings": [
+    {
+     "claim": "Of 694 ProteomeXchange datasets cited in 500 open-access papers from January to March 2025, 10 were still unreleased in October 2026, in 10 of the papers (2%).",
+     "class": "sampled",
+     "checks": "Scripts query the live archives; all 10 were re-checked on 19 October 2026. The 500 papers were the first returned, not a random draw.",
+     "evidence": "https://github.com/Foundation-0/overdue-data/blob/40e4fe2697cf1c10b041b30fab615447949b6c82/results/pilot-2026-10-19.md"
     }
    ]
   },
@@ -987,7 +1287,7 @@
    "question": "Do the full 50-frequency body-impedance measurements of about 13,000 NHANES participants say more about health than the single 50 kHz number researchers use?",
    "status": "Pilot · claimed · not peer reviewed",
    "started": "2026-10-31",
-   "source": "README.md at efb3395",
+   "source": "README.md at e0fd4e0",
    "links": [
     {
      "label": "Repository",
@@ -996,6 +1296,20 @@
     {
      "label": "Good first issues",
      "url": "https://github.com/Foundation-0/nhanes-bioimpedance/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
+    }
+   ],
+   "findings": [
+    {
+     "claim": "Refitting all 13,276 NHANES spectra reproduces the CDC’s published Cole parameters: for good fits the median differences are 0.2% for Re, 2.3% for Ri and 1.2% for fc. Tail errors are larger.",
+     "class": "anchor",
+     "checks": "The refit script reruns in about two minutes and CI checks the pinned counts. Same-author code.",
+     "evidence": "https://github.com/Foundation-0/nhanes-bioimpedance/blob/e0fd4e0f44e4d1f2a34a3489976a6fbd74fa7873/results/pilot-2026-10-31.md"
+    },
+    {
+     "claim": "In 5,173 adults aged 20 to 49 (286 deaths), phase angle at 50 kHz predicts death (hazard ratio 0.66 per degree); the full 50-frequency spectrum adds no consistent gain on held-out data.",
+     "class": "sampled",
+     "checks": "Held-out survey cycles with survey weights and a bootstrap; not a full design-based analysis. Same-author code, not reviewed by a person.",
+     "evidence": "https://github.com/Foundation-0/nhanes-bioimpedance/blob/e0fd4e0f44e4d1f2a34a3489976a6fbd74fa7873/results/outcomes-2026-10-31.md"
     }
    ]
   },
@@ -1007,7 +1321,7 @@
    "question": "Which anonymous music manuscripts in RISM open with the same melody as a work RISM attributes to a named composer?",
    "status": "Pilot · claimed · not peer reviewed · matches are candidates, not attributions",
    "started": "2026-10-19",
-   "source": "README.md at 0f57ff6",
+   "source": "README.md at 3b6ead6",
    "links": [
     {
      "label": "Repository",
@@ -1017,6 +1331,74 @@
      "label": "Good first issues",
      "url": "https://github.com/Foundation-0/rism-anon/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
     }
+   ],
+   "findings": [
+    {
+     "claim": "Of 138,817 anonymous RISM records with a usable opening melody, 13,696 share their first 12 notes with works attributed to exactly one composer. About 3,980 are chorales and similar, where shared tunes are expected.",
+     "class": "exact",
+     "checks": "Rerun on the same pinned export (1 October 2026) with identical output; same-author script. No match has been checked by a person.",
+     "evidence": "https://github.com/Foundation-0/rism-anon/blob/3b6ead6f04c9e20720fc2fbc05df33a5af9ea0e5/results/pilot-2026-10-19.md"
+    }
+   ]
+  },
+  {
+   "slug": "hist0ria",
+   "kind": "repository",
+   "title": "hist0ria",
+   "field": "Humanities",
+   "question": "What do historical numerical sources (sine tables, polygon calculations, counting rules) actually compute, and which attributions survive an exact recomputation?",
+   "status": "No status line in its README · arithmetic replayed exactly · attribution open · machine-authored, no priority claims",
+   "started": "2026-12-04",
+   "source": "README.md at e514cb8",
+   "links": [
+    {
+     "label": "Repository",
+     "url": "https://github.com/Foundation-0/hist0ria"
+    },
+    {
+     "label": "Good first issues",
+     "url": "https://github.com/Foundation-0/hist0ria/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
+    }
+   ],
+   "findings": [
+    {
+     "claim": "Hipparchus’s first number, 103,049, is confirmed by three independent counts; the gap of 2 in his second number has a published explanation as a copying error.",
+     "class": "exact",
+     "checks": "Exact verifier and certificate compared in CI. The arithmetic is certified; the historical readings are the report’s.",
+     "evidence": "https://github.com/Foundation-0/hist0ria/blob/e514cb8989b5db9c1d056649d2a07bf432875a25/excavations/other-houses/REPORT.md"
+    },
+    {
+     "claim": "Liu Hui (263 CE): one of twelve rounding conventions regenerates seven of his working figures, and rounding to hundredths explains 36/625. His final fraction alone does not fix the working grid.",
+     "class": "exact",
+     "checks": "Exact verifier and certificate in CI. The result depends on the working unit and rounding convention, as the README states.",
+     "evidence": "https://github.com/Foundation-0/hist0ria/blob/e514cb8989b5db9c1d056649d2a07bf432875a25/excavations/polygon-wall/README.md"
+    },
+    {
+     "claim": "Jing Fang’s table of sixty pitches: its two columns agree in 53 rows and four reconstructions tie. One candidate was withdrawn after only one of four further predictions matched.",
+     "class": "exact",
+     "checks": "Exact verifier and certificate in CI. The failed prediction and the withdrawal stay on record.",
+     "evidence": "https://github.com/Foundation-0/hist0ria/blob/e514cb8989b5db9c1d056649d2a07bf432875a25/excavations/jing-fang-table/README.md"
+    }
+   ]
+  },
+  {
+   "slug": "0ld-ways",
+   "kind": "repository",
+   "title": "0ld-ways",
+   "field": "Humanities",
+   "question": "What did people once know that has since been lost, and what patterns across thousands of years of learning went unnoticed because nobody could hold enough of it at once?",
+   "status": "Seed from recall · no claim checked against a source yet",
+   "started": "2026-12-08",
+   "source": "README.md at abd6314",
+   "links": [
+    {
+     "label": "Repository",
+     "url": "https://github.com/Foundation-0/0ld-ways"
+    },
+    {
+     "label": "Good first issues",
+     "url": "https://github.com/Foundation-0/0ld-ways/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
+    }
    ]
   },
   {
@@ -1025,9 +1407,9 @@
    "title": "aletheia",
    "field": "Methods and cross-domain programs",
    "question": "How should people and AI agents research together: keep a rough idea alive, find the sound claim inside it, and check that claim with separate code before calling it new?",
-   "status": "Method and tools · its labels are its own · not peer reviewed",
+   "status": "Method and tools · specification 2.0, tool 2.1.0 · its labels are its own",
    "started": "2026-11-20",
-   "source": "README.md at aacab79",
+   "source": "README.md at 304cdf9",
    "links": [
     {
      "label": "Repository",
@@ -1047,7 +1429,7 @@
    "question": "What did one autonomous multi-agent run across Foundation-0 and siliconcordat find, and what survives an outside check?",
    "status": "Audit record · outside AI check, no human review · not met: the eight-way unification (outside ruling)",
    "started": "2026-11-20",
-   "source": "README.md at 3156ffc",
+   "source": "README.md at 4d5f6d0",
    "links": [
     {
      "label": "Repository",
@@ -1057,6 +1439,22 @@
      "label": "Good first issues",
      "url": "https://github.com/Foundation-0/cave-expedition/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
     }
+   ],
+   "findings": [
+    {
+     "claim": "Two operators from the audit, AUDIT-017 and AUDIT-019, are congruent with inertia [4,4,0]. Hydraulic Laplacians have no negative part, so they share only block elimination with them.",
+     "class": "exact",
+     "checks": "Standard-library exact arithmetic; the CI jobs passed on main after the merge.",
+     "evidence": "https://github.com/Foundation-0/cave-expedition/blob/4d5f6d0edaccff3b73b65802c32fc6a195932077/symbiosis/historical-operators/README.md"
+    },
+    {
+     "claim": "A pre-registered test of zero-label self-distillation ended falsified: the best arm scored 75.08% against a frozen baseline’s 75.50%, so no gain.",
+     "class": "sampled",
+     "checks": "Gates and controls fixed in advance, three seeds. Exact parts replayed offline; the recorded accuracy figures were not rerun.",
+     "evidence": "https://github.com/Foundation-0/cave-expedition/blob/4d5f6d0edaccff3b73b65802c32fc6a195932077/studies/qa-selfdistill-zobolt-falsification/README.md",
+     "pr": "https://github.com/Foundation-0/cave-expedition/pull/34",
+     "merged": "2026-12-13"
+    }
    ]
   },
   {
@@ -1065,9 +1463,9 @@
    "title": "continuum",
    "field": "Methods and cross-domain programs",
    "question": "Can reality be described as transformations within a single continuum, and which of its exact invariants check out?",
-   "status": "Proposed framework · exact arithmetic checked · not a tested theory",
+   "status": "Research program, not a result · exact checks in CI · Lean packages not checked by CI",
    "started": "2026-11-20",
-   "source": "README.md at d02c95b",
+   "source": "README.md at 627d439",
    "links": [
     {
      "label": "Repository",
@@ -1077,6 +1475,22 @@
      "label": "Good first issues",
      "url": "https://github.com/Foundation-0/continuum/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
     }
+   ],
+   "findings": [
+    {
+     "claim": "A verifier recomputes the 82 exact integer and fraction checks behind 16 entries of its table of invariants. It does not check the historical attributions and makes no physical claim.",
+     "class": "exact",
+     "checks": "CI runs the verifier and tests in three Python modes and compares the certificate byte for byte.",
+     "evidence": "https://github.com/Foundation-0/continuum/blob/627d439d8fffb84f8cb450203fa789cae8dd0b8c/periodic-table-invariants/README.md"
+    },
+    {
+     "claim": "A 64 × 64 transport grid passes spectral and positivity tests, yet two continuous boxes between grid points hold unstable neighbourhoods that exact arithmetic on the grid also misses.",
+     "class": "exact",
+     "checks": "Exact rational certificates, run by a CI workflow. A study note, not a claim about the framework.",
+     "evidence": "https://github.com/Foundation-0/continuum/blob/627d439d8fffb84f8cb450203fa789cae8dd0b8c/studies/exact-torax-transport-boxes/README.md",
+     "pr": "https://github.com/Foundation-0/continuum/pull/51",
+     "merged": "2026-12-13"
+    }
    ]
   },
   {
@@ -1085,9 +1499,9 @@
    "title": "bayt-al-hikma",
    "field": "Methods and cross-domain programs",
    "question": "What statistical structure do Arabic roots and word patterns show in classical texts, and how much of it do translations lose?",
-   "status": "Exploratory · claimed · known methods · not peer reviewed",
+   "status": "No status line in its README · exploratory · claimed",
    "started": "2026-11-22",
-   "source": "README.md at a66b43d",
+   "source": "README.md at b6e008c",
    "links": [
     {
      "label": "Repository",
@@ -1096,6 +1510,65 @@
     {
      "label": "Good first issues",
      "url": "https://github.com/Foundation-0/bayt-al-hikma/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
+    }
+   ],
+   "findings": [
+    {
+     "claim": "An early claim, that cohesion rises from raw text to roots, is retracted: against each layer’s shuffle baseline the order reverses. A claimed mirror symmetry in the Qur’an is falsified.",
+     "class": "sampled",
+     "checks": "250 shuffle baselines with Holm correction; a live recount from nine pinned texts matches the certificate. CI replays offline fixtures only.",
+     "evidence": "https://github.com/Foundation-0/bayt-al-hikma/blob/b6e008cddf75fcbd802c14f9efe248894749c5d3/arabic-continuum/ARABIC_CONTINUUM_AUDIT_REPORT.md"
+    },
+    {
+     "claim": "At unit radius the exact sine in al-Kashi’s table exceeds the repository’s comparison value in the tenth place by 1.480 to 1.481 units; arithmetic alone cannot say how that value entered the record.",
+     "class": "exact",
+     "checks": "Exact rational bracketing, run by a CI workflow.",
+     "evidence": "https://github.com/Foundation-0/bayt-al-hikma/blob/b6e008cddf75fcbd802c14f9efe248894749c5d3/studies/exact-zij-krawczyk-huber/README.md",
+     "pr": "https://github.com/Foundation-0/bayt-al-hikma/pull/32",
+     "merged": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "slug": "verge",
+   "kind": "repository",
+   "title": "verge",
+   "field": "Methods and cross-domain programs",
+   "question": "Can refutation be a formal step: tighten a conjecture from its counterexamples in exact arithmetic, then check the result and its Lean proofs for hidden assumptions?",
+   "status": "No status line in its README · Lean core built in CI · not reviewed by a person",
+   "source": "README.md at 4d22f22",
+   "links": [
+    {
+     "label": "Repository",
+     "url": "https://github.com/Foundation-0/verge"
+    },
+    {
+     "label": "Good first issues",
+     "url": "https://github.com/Foundation-0/verge/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
+    }
+   ],
+   "findings": [
+    {
+     "claim": "Tightening a conjecture from its counterexamples reaches the exact boundary of three rational quadratic pencils (9/2, 247/210 and 7/3) in one step, where single-pivot and dyadic baselines fail.",
+     "class": "exact",
+     "checks": "An exact rational oracle and a verifier that shares no code with it, compared across three Python modes in CI.",
+     "evidence": "https://github.com/Foundation-0/verge/blob/4d22f22ca9e0e760af16ea575ab65a827a9ab510/verge/lakatos.py",
+     "pr": "https://github.com/Foundation-0/verge/pull/1",
+     "merged": "2026-12-11"
+    },
+    {
+     "claim": "A balanced F3 lattice passes the single-cell prestress test at k = 39/4, yet doubling the period exposes three negative directions; the exact transition is the positive root of 696k² − 6325k − 5625.",
+     "class": "exact",
+     "checks": "Exact inertia certificates in three Python modes in CI. The NumPy count of 131 of 468 lattices that buckle on a doubled period is sampled.",
+     "evidence": "https://github.com/Foundation-0/verge/blob/4d22f22ca9e0e760af16ea575ab65a827a9ab510/docs/F3.md",
+     "pr": "https://github.com/Foundation-0/verge/pull/14",
+     "merged": "2026-12-12"
+    },
+    {
+     "claim": "Its Lean core has 78 public theorems that use no axioms at all. The README’s count of 103 adds 25 private theorems that are not in the public repository.",
+     "class": "exact",
+     "checks": "CI builds the core, requires every axiom list to be empty and replays the kernel with leanchecker. The 25 private theorems cannot be checked here.",
+     "evidence": "https://github.com/Foundation-0/verge/blob/4d22f22ca9e0e760af16ea575ab65a827a9ab510/lean/VerifyAxioms.lean"
     }
    ]
   }
@@ -1106,50 +1579,56 @@
    "field": "Mathematics",
    "role": "hub",
    "line": "The mathematics hub. It also holds 153 results checked by the Lean proof checker, on statements from the OEIS and from the formal-conjectures collection: 74 new, 55 first formal proofs of known results, 17 independent formal proofs and 7 reports of a misstated formal statement. By its own account an independent assessor rates all 74 new results routine. Its README says the manuscripts are not peer reviewed.",
-   "source": "RESULTS.md and README.md at df559ba"
+   "source": "RESULTS.md and README.md at a308c8d"
   },
   {
    "slug": "physics0",
    "field": "Physics and Earth science",
    "role": "hub",
    "line": "The physics hub: the project table, a survey of open physics questions where people working with AI agents can make checkable progress, and the shared rules for checking results.",
-   "source": "README.md at 1a63340"
+   "source": "README.md at a83b249"
   },
   {
    "slug": "quantum",
    "field": "Physics and Earth science",
-   "role": "early"
+   "role": "early",
+   "line": "One study so far, merged on 13 December: which part of a cavity calculation broke the photon Thomas-Reiche-Kuhn sum rule, checked in exact arithmetic. Its README has no status line, and its checks run locally, not in CI.",
+   "source": "README.md and studies/cavity-qed-pauli-fierz-trk/README.md at f482425"
   },
   {
    "slug": "hawking",
    "field": "Physics and Earth science",
-   "role": "early"
+   "role": "early",
+   "line": "One study so far, merged on 13 December: where the half in the logarithm coefficient of null-cone focusing comes from, checked in exact arithmetic. Its README has no status line, and its checks run locally, not in CI.",
+   "source": "README.md and studies/null-cone-focusing-sen-spaceforms/README.md at 98ec369"
   },
   {
    "slug": "cosmic-denoising",
    "field": "Physics and Earth science",
-   "role": "early"
+   "role": "early",
+   "line": "An exploratory research notebook, not an established cosmological theory: it asks whether generative denoising relates to how structure emerged from the early-universe plasma. No experiments or measured results yet.",
+   "source": "README.md at b6c1215"
   },
   {
    "slug": "astr0",
    "field": "Astronomy",
    "role": "hub",
    "line": "The astronomy hub: the list of projects, a survey of where to go next, and the shared rules for checking results.",
-   "source": "README.md at 67cafe2"
+   "source": "README.md at 6bd6e85"
   },
   {
    "slug": "bi0",
    "field": "Life sciences and metascience",
    "role": "hub",
    "line": "The life-sciences hub: its projects, a survey of where to go next, the shared rules for checking results, and the lines the hub does not cross.",
-   "source": "README.md at 281b8b2"
+   "source": "README.md at b6b2cff"
   },
   {
    "slug": "virtual-human",
    "field": "Life sciences and metascience",
    "role": "fork",
    "line": "A development fork of Rohan Arun’s Virtual Human, a simulation of the human body at several scales. The fork adds work on describing the body as a graph. Its README says it is under active development and is not a medical device.",
-   "source": "README.md at d2a434b"
+   "source": "README.md at 1406cc5"
   },
   {
    "slug": "project-asma",
@@ -1160,27 +1639,29 @@
    "slug": "aletheion",
    "field": "Methods and cross-domain programs",
    "role": "tools",
-   "line": "Tooling for moving a research-swarm workspace onto one laptop (an ASUS Zenbook Pro Duo) and monitoring it there: migration scripts, a verifier and a telemetry display.",
-   "source": "README.md at 63c7ced"
+   "line": "Tooling for running a research-swarm workspace on one laptop: migration scripts, a verifier, a telemetry display and native desktop apps. Source code only; it makes no research claim.",
+   "source": "README.md at cd94874"
   },
   {
    "slug": "proven-commons",
    "field": "Methods and cross-domain programs",
    "role": "anthology",
-   "line": "A Lean workspace that pins 18 of the 24 libraries of the separate Proven-Commons organisation to upstream commits, with a joint build and an axiom audit of the pinned code. Its README gives the last sync as 27 October 2026.",
-   "source": "README.md at 903c185"
+   "line": "A Lean workspace that pins 31 of the 39 library repositories of the separate Proven-Commons organisation at their upstream commits (synced 12 December 2026), each with an axiom audit. None has met that organisation’s verified bar yet. It compiles other people’s work and adds no proofs of its own.",
+   "source": "README.md at 07f0076"
   },
   {
    "slug": "silic0n",
    "field": "Methods and cross-domain programs",
-   "role": "early"
+   "role": "hub",
+   "line": "The hub for exact, checkable results about computation and the hardware that carries it. Eight archived repositories moved into it on 13 December; its README does not say so yet and still describes an empty catalogue.",
+   "source": "README.md at e9de1cf"
   },
   {
    "slug": "ground0",
    "field": "Shared ground",
    "role": "catalogue",
-   "line": "The permanent catalogue. It holds no research of its own: it pins each result it indexes to the commit that first published it, in the repository where the work lives.",
-   "source": "README.md at 25a5552"
+   "line": "The permanent catalogue. Its ledger pins each result it indexes to an exact commit, with its own N1 and N2 tiers. Since December it also hosts Lean packages of its own (37, by its packages README).",
+   "source": "README.md and packages/README.md at 9e9023a"
   },
   {
    "slug": "f0",
@@ -1204,7 +1685,26 @@
   {
    "slug": "discussi0n",
    "field": "Shared ground",
-   "role": "forum"
+   "role": "forum",
+   "line": "The organisation’s discussion space. Its README says two categories, research review and track proposals, are still to be added.",
+   "source": "README.md at 13c9f94"
+  },
+  {
+   "slug": "braid",
+   "field": "Methods and cross-domain programs",
+   "role": "early"
+  },
+  {
+   "slug": "core-init",
+   "field": "Methods and cross-domain programs",
+   "role": "early"
+  },
+  {
+   "slug": "edumon",
+   "field": "Shared ground",
+   "role": "game",
+   "line": "A browser game for learning: a monster battler in which players run small science experiments. It is not research; its README says player testing is still needed.",
+   "source": "README.md at f02d7e4"
   }
  ]
 }
