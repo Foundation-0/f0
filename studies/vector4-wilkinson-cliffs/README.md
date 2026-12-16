@@ -16,6 +16,14 @@ Every count below is a fraction of deterministic grid points packed near singula
 
 A certificate that is allowed to abstain. Bound the stored matrix's distance from the model exactly, test positivity of the shifted stored matrix in exact arithmetic, and only answer when the bound is decisive; otherwise escalate to exact inertia. Over 1,248 swing probes it gave 0 incorrect decisive verdicts. Adding a shift is not a repair, as it changes the question being asked, and even a mathematically sufficient shift still left one binary64 Cholesky rejection. For conjunctions, keeping the covariance factors and relative direction before rounding brought the largest relative probability error below $6.854 \times 10^{-16}$, checked against rational enclosures narrower than $1.07 \times 10^{-22}$. These hold on the tested grids and are not claimed beyond them.
 
+## Why it came out this way
+
+[PEEL.md](PEEL.md) takes each result down to a classical fact. The AC and swing contrast comes from grid placement relative to one drift ball, pulled back through the fold's square root in one case and a straight line in the other. Storage loses positive definiteness when both entries of a cancelling pair round to the same float, which gives $\kappa^*\in(2^{53},2^{54}]$, exactly $2^{54}$ at powers of two. Velocity subtraction collapses at $\phi^*=\min_i g_i/(2|n_i|)$, which is $2^{-41}/6000$ here. A shift cannot recover a sign because inertia is a congruence invariant and a shift is not a congruence. The certificate's abstention band $\lambda_{\min}(B)\in(-\rho,\rho]$ is the narrowest any sound rule can have, but a binary64 solver needs the band widened by its own backward error: 25 recorded solver errors fell outside the storage-only band. [`verify_peel.py`](verify_peel.py) checks all of it exactly with the standard library and rebuilds [`PEEL_CERT.json`](PEEL_CERT.json). Open directions are in [FUTURE_BACK_UNLOCKS.md](FUTURE_BACK_UNLOCKS.md).
+
+```
+python3 -I -B verify_peel.py
+```
+
 ## Reproduce
 
 CPU only, needs NumPy, SciPy and mpmath (results recorded with CPython 3.12.16, NumPy 2.5.5, SciPy 1.18.1, mpmath 1.3.0).
