@@ -181,7 +181,7 @@
    "main_project": {
     "name": "Incentre lattice",
     "url": "https://github.com/Foundation-0/incentre-lattices",
-    "site": "https://foundation-0.github.io/incentre-lattices/",
+    "site": "https://incentre-lattices.fdn0.org/",
     "page": "research/incentre-lattice/"
    },
    "summary": "Runs Aska Digital's team of AI agents and points it at open questions. The main project follows a childhood doodle (a square, its diagonals, one dot per triangle) into crystal geometry, ending in an exact proof that a loose ball-and-rod scaffold folds, without stretching, into the densest stacking of equal balls.",
