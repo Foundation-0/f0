@@ -1,0 +1,40 @@
+name: Exact operator audits
+on:
+  pull_request:
+    paths:
+      - 'experiments/neurips26_exact_operator_audits/**'
+      - '.github/workflows/neurips26-exact-operator-audits.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/neurips26_exact_operator_audits/**'
+      - '.github/workflows/neurips26-exact-operator-audits.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CUDA_VISIBLE_DEVICES: ''
+      HF_HUB_OFFLINE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recompute the certificate and exercise the failure cases
+        working-directory: experiments/neurips26_exact_operator_audits
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          for script in verify attack report; do
+            python3 -I -B "$script.py" > "$RUNNER_TEMP/base"
+            python3 -I -O -B "$script.py" > "$RUNNER_TEMP/optimised"
+            python3 -I -B -W error "$script.py" > "$RUNNER_TEMP/strict"
+            cmp "$RUNNER_TEMP/base" "$RUNNER_TEMP/optimised"
+            cmp "$RUNNER_TEMP/base" "$RUNNER_TEMP/strict"
+            if [ "$script" = verify ]; then
+              cmp certificate.json "$RUNNER_TEMP/base"
+            else
+              cat "$RUNNER_TEMP/base"
+            fi
+          done
