@@ -1,12 +1,15 @@
 name: pages
-# Publish the site to GitHub Pages: docs/ as it is on main, plus a forum index (docs/data/discussions.json)
-# and the forum page's no-JavaScript copy, both built fresh from GitHub Discussions at deploy time.
+# Publish the site to GitHub Pages: docs/ as it is on main, plus a forum index (docs/data/discussions.json),
+# and freshly baked no-JavaScript copies of every data-rendered page (scripts/prerender.mjs, including the
+# forum page's copy from that index), all built at deploy time.
 # The Workbench data is refreshed the same way: docs/data/org.json (public repositories, branches and pull
 # requests across the organisation) and docs/data/ground0.json (a copy of the ground0 catalogue). If either
 # cannot be built, or the new file does not pass the site gate, the copy committed on main is published as it
 # is, with its own date: a change in another repository can never stop this site from deploying.
-# The built index is published, never committed: a thread removed from the forum leaves the site at the
-# next deploy, and nothing written in the forum enters the repository's history.
+# This workflow re-bakes them at deploy time and never commits the result. Contributors still commit the
+# re-baked HTML with data changes, so the copies in git can lag on date-dependent parts (the writing bar).
+# The built forum index is published, never committed: a thread removed from the forum leaves the site at
+# the next deploy, and nothing written in the forum enters the repository's history.
 #
 # Runs on every push to main, when a thread or a comment changes, daily as a backstop, or by hand.
 # It publishes only when Settings -> Pages -> Source is "GitHub Actions". While Pages still builds from the
@@ -33,7 +36,8 @@ concurrency:
 jobs:
   build:
     if: github.repository == 'Foundation-0/f0'
-    runs-on: ubuntu-24.04   # Playwright 1.56.1 has no chromium build for ubuntu26.04 (ubuntu-latest)
+    # Keep the browser dependency installation on a supported, explicit Ubuntu release.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: read
@@ -86,15 +90,15 @@ jobs:
       - uses: actions/setup-node@v4
         if: steps.source.outputs.publish == 'true'
         with:
-          node-version: '22'
+          node-version-file: '.node-version'
 
-      - name: Install Playwright 1.56.1 and its Chromium
+      - name: Install locked Playwright and its Chromium
         if: steps.source.outputs.publish == 'true'
-        run: npm i --no-save playwright@1.56.1 && npx playwright install --with-deps chromium
+        run: npm ci --ignore-scripts && node scripts/check_browser_toolchain.mjs && npx --no-install playwright install --with-deps chromium
 
-      - name: Bake the no-JavaScript copy of the pages that show the refreshed data
+      - name: Bake every data-rendered page's no-JavaScript copy
         if: steps.source.outputs.publish == 'true'
-        run: node scripts/prerender.mjs docs/forum/index.html docs/research/workbench/index.html docs/research/index.html docs/index.html
+        run: node scripts/prerender.mjs
         env:
           PRERENDER_CHROMIUM: playwright
 
