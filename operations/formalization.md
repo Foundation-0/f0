@@ -1,7 +1,8 @@
 # Formalization: choices and checks
 
-**Research checked 19 October 2026. Proposal only; obtain jurisdiction-specific legal and tax advice
-before acting.** See [the decision register](README.md#decisions-needed-from-named-people).
+**Research checked 19 October 2026. Funding facts in [funding.md](funding.md) were rechecked
+3 November 2026, and the Simons call page was rechecked live 16 December 2026. Proposal only.
+Obtain jurisdiction-specific legal and tax advice before acting.** See [the decision register](README.md#decisions-needed-from-named-people).
 
 ## 1. Start with the public purpose
 

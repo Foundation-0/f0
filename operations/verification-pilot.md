@@ -1,6 +1,7 @@
 # Candidate project: reproducible verification for AI-assisted mathematics
 
-**Discussion draft, 19 October 2026.** A six-month option for founder and maintainer review, not an
+**Discussion draft, 19 October 2026. Funding facts rechecked 3 November 2026, and the Simons
+call page rechecked live 16 December 2026.** A six-month option for founder and maintainer review, not an
 adopted research agenda, a grant application, a discovery claim or a promise by any named person.
 Compare it against other founders' priorities before selecting a first project.
 

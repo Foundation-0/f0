@@ -1,6 +1,8 @@
 # Formalization and funding roadmap
 
-**Status: research proposal, 19 October 2026. Not adopted policy or legal advice.**
+**Status: research proposal, 19 October 2026, with funding facts rechecked 3 November 2026.
+The Simons call page was rechecked live 16 December 2026: its 1 December 2026 deadline has
+passed, so that route is no longer a live option. Not adopted policy or legal advice.**
 
 This is a working packet for the founding members to review and improve in GitHub. It does not
 establish that Foundation0 is incorporated, a registered charity, tax-exempt, or eligible for a grant.

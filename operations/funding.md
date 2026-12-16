@@ -1,7 +1,8 @@
 # Funding pipeline
 
 **Last researched: 19 October 2026. Simons, Code for Science & Society, AI for Math seed grants
-and NumFOCUS rechecked 3 November 2026; the Simons call was re-verified live 14 November 2026.**
+and NumFOCUS rechecked 3 November 2026. The Simons call was re-verified live 14 November 2026
+and rechecked live 16 December 2026 (deadline passed, status Under Review).**
 Availability and terms can change. This is a ranked research
 pipeline, not a statement of eligibility, a submitted application, or permission to contact a funder.
 No funder, sponsor or external agent has been contacted for this packet.
@@ -12,12 +13,13 @@ No funder, sponsor or external agent has been contacted for this packet.
 |---|---|---|---|
 | 1 | AI for Math Fund seed grants: rolling, up to US$100,000, up to 12 months. | A narrow AI-mathematics verification, benchmark or proof-tool pilot. | Named human lead, approved milestones and budget, applicant/admin arrangement, current terms. |
 | 2 | Sloan Open Source in Science: two-page inquiry route. | Sustainable, reusable scientific software and sound human-AI collaboration. | Confirm legal grantee or sponsor eligibility; document actual users and maintenance need. |
-| 3 | Simons Targeted Grants to Math+AI Institutes: open call, deadline 1 December 2026, 12:00 ET. | Evaluating AI-assisted results, public standards, tools or community work — only through a partner institute that applies. | A partner institute with a physical space, eligible project fit, and an internal deadline ahead of 1 December. Foundation0 cannot apply directly. |
+| 3 | Simons Targeted Grants to Math+AI Institutes: deadline 1 December 2026, 12:00 ET has passed. The call page lists the call as Under Review. | Evaluating AI-assisted results, public standards, tools or community work, only through a partner institute that applies. | No live route from this call unless Simons reopens it. Foundation0 could not apply directly. A partner institute with a physical space would have had to apply. |
 | Secondary | Mitacs Accelerate: academic-partner/matching model. | A defined Canadian university research collaboration. | Eligible partners, academic lead and match funding. |
 | Defer | NSF CSSI / general US federal routes. | Possible later research infrastructure work. | A live eligible solicitation and capacity for federal administration. |
 
 Simons, Code for Science & Society, AI for Math seed grants and NumFOCUS were rechecked on
-3 November 2026 (the Simons call was re-verified live 14 November 2026); all other entries were
+3 November 2026 (the Simons call was re-verified live 14 November 2026 and rechecked live
+16 December 2026); all other entries were
 checked on 19 October 2026. Recheck each before preparing a final submission and
 again before submitting. “Rolling” does not mean funds are guaranteed to remain available.
 
@@ -72,20 +74,21 @@ repositories; the proposed software and maintenance plan; measurable adoption/re
 team and governance; requested project amount and duration; legal grantee/admin route. No amount or
 award expectation is established here. Treat this as restricted project funding unless agreed otherwise.
 
-## 3. Simons: open call, partner institute only
+## 3. Simons: partner institute only, 1 December 2026 deadline passed
 
 Primary sources: [Targeted Grants to Math+AI Institutes, 2027 request for applications](https://www.simonsfoundation.org/funding/targeted-grants-to-mathai-institutes-2027/)
 and the [15 October 2026 announcement](https://www.simonsfoundation.org/news/simons-foundation-launches-15m-effort-to-help-mathematicians-navigate-ai-era/).
-Checked 3 November 2026; re-verified live 14 November 2026.
+Checked 3 November 2026. Re-verified live 14 November 2026. Rechecked live 16 December 2026.
 
-Simons, Anthropic and OpenAI announced US$15 million in combined funding/resources, including an open
-call to support mathematics-community work such as evaluating AI-assisted results, learning tools,
+Simons, Anthropic and OpenAI announced US$15 million in combined funding/resources, including a call
+to support mathematics-community work such as evaluating AI-assisted results, learning tools,
 workshops and shared standards. This fits Foundation0's verification and human-accountability aims.
 
-The call is now open as Targeted Grants to Math+AI Institutes. Applications are due **1 December
-2026, 12:00 ET**, with notification by 31 December 2026. Awards are up to **US$500,000 over two
-years, including 20% indirect costs**, with up to five awards. Applicants must be established
-educational or nonprofit institutes or research centres with a physical space; the call does not
+The call opened as Targeted Grants to Math+AI Institutes. Applications were due **1 December
+2026, 12:00 ET**, with notification by 31 December 2026. That deadline has passed, and the call
+page lists the call as Under Review. Awards were up to **US$500,000 over two
+years, including 20% indirect costs**, with up to five awards. Applicants had to be established
+educational or nonprofit institutes or research centres with a physical space. The call did not
 fund organisations without one or the setting up of an institute.
 
 Foundation0 cannot apply directly. It could take part only through a partner institute that applies,
@@ -107,7 +110,7 @@ Sources: [CS&S project intake](https://www.codeforsociety.org/become-a-fiscally-
 No acceptance, capacity or country-specific service availability has been confirmed with either.
 The CS&S FAQ now loads (it returned HTTP 500 on 19 October) and confirms the figures above:
 15% of all cash received, a 30-day board review, and an inquiry at least 60 days before joining.
-That timing means CS&S sponsorship cannot be in place before the 1 December Simons deadline.
+That timing meant CS&S sponsorship could not have been in place before the 1 December Simons deadline.
 Treat them as a research snapshot and confirm the current agreement,
 including any minimum revenue requirement, rather than a live quotation of offered terms.
 
