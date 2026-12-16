@@ -7,7 +7,7 @@
 <meta name="description" content="Swapnil Jain's claimed, AI-refereed proof that the subset-parity (Möbius) transform over GF(2) needs asymptotically fewer XOR gates than Frank Yates' 1937 recipe, explained from first principles, with the full-network check Aska contributed. Not peer reviewed.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="mobius-x1: beating a 1937 recipe, eventually · Foundation0">
-<meta property="og:description" content="A claimed way to compute Pascal's triangle mod 2 with fewer XOR gates than Yates' 1937 butterfly. The win starts only when k has about 44 billion digits. Not peer reviewed; AI-refereed only.">
+<meta property="og:description" content="A claimed way to compute Pascal's triangle mod 2 with fewer XOR gates than Yates' 1937 butterfly. The win starts only when k has about 44 billion digits. Not peer reviewed; AI-refereed; no independent expert referee yet.">
 <meta property="og:image" content="https://fdn0.org/assets/og.png">
 <meta property="og:url" content="https://fdn0.org/research/mobius-x1/">
 <meta property="og:image:width" content="1200">
@@ -74,7 +74,7 @@
         <h1 class="h1">Beating a 1937 recipe, eventually</h1>
         <p class="dek">An AI-assisted proof claims that a basic operation on bits, the one that turns a logic function&rsquo;s table of answers into its formula, can be done with fewer XOR gates than Frank Yates&rsquo; 89-year-old method. The catch: the win appears only at sizes no computer will ever see.</p>
         <div class="meta-row">
-          <span class="badge c"><span class="ladder" data-r="1" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Not peer reviewed &middot; AI-refereed only</span>
+          <span class="badge c"><span class="ladder" data-r="1" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Not peer reviewed &middot; AI-refereed; no independent expert referee yet</span>
           <span class="badge n">Main theorem not in Lean</span>
           <span class="badge n">Asymptotic only</span>
           <a class="chip" href="https://github.com/Swapnil-jain/mobius-x1/commit/00ffede3d650d434ebba869cafab4d334edc6d4d">repo at 00ffede &middot; checked 14 Oct 2026</a>
@@ -124,7 +124,7 @@ row 15: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1</pre></div><p class="twin-note">1 = odd,
         <li><div class="v">0 / 3,456,000</div><div class="k">failed checks in Aska&rsquo;s full-network run at h = 10 (all 43,200 invocations)</div><span class="src"><a href="https://github.com/Swapnil-jain/mobius-x1/blob/main/certificates/run_e1_rep_h10_bad0.txt">run_e1_rep_h10_bad0.txt</a></span></li>
         <li><div class="v">92</div><div class="k">supporting theorems checked by Lean and axiom-audited; the main theorem is not one of them</div><span class="src"><a href="https://github.com/Swapnil-jain/mobius-x1/blob/main/lean/axioms.out">lean/axioms.out</a></span></li>
         <li><div class="v">~4.4 &times; 10<sup>10</sup></div><div class="k">digits the number k needs before the new circuit beats Yates (Theorem 2, constant ratio 84)</div><span class="src"><a href="https://github.com/Swapnil-jain/mobius-x1/blob/main/README.md">README.md</a> crossover table</span></li>
-        <li><div class="v">0</div><div class="k">human referees so far; AI referees read it (2 for Theorem 1, 1 each for Theorems 1&prime; and 2)</div><span class="src"><a href="https://github.com/Swapnil-jain/mobius-x1/blob/main/docs/RESULT.md">docs/RESULT.md</a></span></li>
+        <li><div class="v">0</div><div class="k">independent expert referees so far; AI referees read it (2 for Theorem 1, 1 each for Theorems 1&prime; and 2)</div><span class="src"><a href="https://github.com/Swapnil-jain/mobius-x1/blob/main/docs/RESULT.md">docs/RESULT.md</a></span></li>
       </ul>
     </div>
   </header>
@@ -333,7 +333,7 @@ row 15: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1</pre></div><p class="twin-note">1 = odd,
   <!-- 03 THE CLAIM -->
   <section class="sec alt" id="claim" data-index="The claim" data-num="03" aria-labelledby="claim-h">
     <div class="wrap">
-      <div class="sec-head"><p class="sec-label"><b>03</b><i>//</i>The claim</p><div class="badges"><span class="badge c"><span class="ladder" data-r="1" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Claimed &middot; AI-refereed only</span></div></div>
+      <div class="sec-head"><p class="sec-label"><b>03</b><i>//</i>The claim</p><div class="badges"><span class="badge c"><span class="ladder" data-r="1" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Claimed &middot; AI-refereed; no independent expert referee yet</span></div></div>
       <h2 class="h2" id="claim-h">A machine built for complex numbers, rebuilt for bits.</h2>
       <p class="lede">The claim is that the transform needs only about N&middot;(log N)<sup>&theta;&prime;</sup> XOR gates with &theta;&prime; a hair below 1, which is eventually smaller than Yates&rsquo; &frac12;&nbsp;N&nbsp;log<sub>2</sub>&nbsp;N. Here is how it is built, in five steps.</p>
       <ol class="mx-steps">
@@ -379,7 +379,7 @@ row 15: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1</pre></div><p class="twin-note">1 = odd,
           <ul>
             <li><b>Swapnil Jain</b> &middot; author of the repository, the claim and its three versions; chose to publish it as &ldquo;checked by AI agents only, not human-refereed; asymptotic only&rdquo;.</li>
             <li><b>Ahraz Arifuddin</b> &middot; oversaw Aska&rsquo;s agentic team that wrote the full-network check (section 05).</li>
-            <li><b>No human referee yet.</b> The repository asks for one, for this work and for the OpenAI preprint it rests on.</li>
+            <li><b>No independent expert referee yet.</b> The repository asks for one, for this work and for the OpenAI preprint it rests on.</li>
           </ul></div>
         <div class="col dig-col"><p class="k"><i aria-hidden="true"></i>Machines</p>
           <ul>
@@ -502,7 +502,7 @@ row 15: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1</pre></div><p class="twin-note">1 = odd,
       <div class="table-wrap mx-status mx-stack"><table class="tbl">
         <thead><tr><th scope="col">Layer</th><th scope="col">Status</th><th scope="col">How</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Main theorem: network lemmas, recursion, transfer to bits</th><td><span class="badge c"><span class="ladder" data-r="1" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Claimed</span></td><td data-label="How">Written proof with every step tagged; refereed only by AI agents; not in Lean; no human referee</td></tr>
+          <tr><th scope="row">Main theorem: network lemmas, recursion, transfer to bits</th><td><span class="badge c"><span class="ladder" data-r="1" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Claimed</span></td><td data-label="How">Written proof with every step tagged; refereed only by AI agents; not in Lean; no independent expert referee yet</td></tr>
           <tr><th scope="row">Numeric core of all three versions</th><td><span class="badge v"><span class="ladder" data-r="5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Lean-checked</span></td><td data-label="How">Exact values, padding, sign ranges, exponent bounds</td></tr>
           <tr><th scope="row">The two parity centres (Lemmas 1.2 and 10.1)</th><td><span class="badge v"><span class="ladder" data-r="5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Lean-checked</span></td><td data-label="How">Proved for every finite set</td></tr>
           <tr><th scope="row">The 12-slot F<sub>16</sub> word</th><td><span class="badge v"><span class="ladder" data-r="5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Lean-checked</span></td><td data-label="How">Plus two independent Python checks</td></tr>

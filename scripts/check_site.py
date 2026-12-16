@@ -24,6 +24,8 @@
   7  breakthroughs: docs/data/breakthroughs.json (the Breakthroughs page, mirrored from the tracker issue
                Foundation-0/f0#82) passes scripts/validate_breakthroughs.py: its schema, unique ids, links under each
                entry's own repository, totals that match the items, public copy only, and the home page's counts
+  8  wording:  public copy never says work had no human review when the missing check is peer review by
+               independent subject-matter experts (see CONTRIBUTING.md, "Review status" in README.md)
 
 Usage: python3 scripts/check_site.py [--external]   (exit 0 = clean)
        python3 scripts/check_site.py --data org|ground0   check only docs/data/org.json or docs/data/ground0.json
@@ -767,6 +769,36 @@ def check_breakthroughs():
         err('breakthroughs', e)
 
 
+# ---------------- 8 wording ----------------------------------------------------------
+# "Not peer reviewed" means no independent subject-matter expert, journal or
+# conference has peer reviewed the work. It does not mean no human checked it:
+# the principal human directs and checks Foundation0 work before publication,
+# and that oversight is not peer review. These forms merge the two facts, and
+# readers have quoted them as "not checked by a human", so they are banned in
+# public copy. The Ledger data file is exempt: its entries record other
+# people's work in their own terms, with sources. The archived legacy site
+# and the generated org/ground0 snapshots are exempt for the same reason.
+AMBIGUOUS_REVIEW = [
+    'not reviewed by a person', 'not yet reviewed by a person',
+    'no person has reviewed', 'no person has checked',
+    'no human review', 'human review pending', 'awaiting human review',
+    'no human referee', 'internal ai review only', 'ai-refereed only',
+]
+WORDING_EXEMPT = ('data/ledger.json', 'data/org.json', 'data/ground0.json')
+
+
+def check_wording():
+    for rel, full in text_files():
+        if rel.startswith(ARCHIVE) or rel in WORDING_EXEMPT:
+            continue
+        with open(full, encoding='utf-8') as f:
+            src = f.read().lower()
+        for phrase in AMBIGUOUS_REVIEW:
+            if phrase in src:
+                err('wording', f'{rel}: "{phrase}" reads as no human checked the work; '
+                               'name the missing check instead (independent expert peer review)')
+
+
 # ---------------- --external ---------------------------------------------------------
 def fetch_code(u, timeout=20):
     req = urllib.request.Request(u, method='GET', headers={'User-Agent': 'foundation0-linkcheck', 'Accept': 'application/json, text/html;q=0.9, */*;q=0.5'})
@@ -857,6 +889,7 @@ def main():
     check_pages(urls)
     check_record()
     check_breakthroughs()
+    check_wording()
     if '--external' in sys.argv:
         led = load('data/ledger.json') or {}
         for m in led.get('milestones', []):

@@ -112,7 +112,7 @@ Title, a one-line "how to read", a source line linking the data file, a text or 
 
 ## 6. Words
 
-First principles and plain words; define any technical term the first time. No hype words. Credit precisely, state evidence exactly as the data files and dossiers do, never show "claimed" as "verified", no pictures of people, they/them unless a person's own page says otherwise, and never link private repositories.
+First principles and plain words; define any technical term the first time. No hype words. Credit precisely, state evidence exactly as the data files and dossiers do, never show "claimed" as "verified", no pictures of people, they/them unless a person's own page says otherwise, and never link private repositories. Review words name the missing check: "not peer reviewed" and "no independent expert review yet" mean no independent subject-matter expert has peer reviewed the work. They never mean no human checked it, because the principal human directs and checks the work before publication; that oversight is not peer review and does not raise a status.
 
 ## 7a. The Workbench (`research/workbench/`)
 

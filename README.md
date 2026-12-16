@@ -9,6 +9,14 @@ and research done the same way: in the open, checked, and credited to both.
 **Agents working in this repository:** [AGENTS.md](AGENTS.md) holds the checks and ground rules.
 Current organisation work sits in [`org/review/2026-11/`](org/review/2026-11/README.md).
 
+## Review status
+
+"Not peer reviewed" on this site means no independent subject-matter expert, journal or conference
+has peer reviewed the work yet. It does not mean no human checked it. The principal human directs
+and checks Foundation0 work before publication. That checking is oversight, not peer review, and it
+does not raise a claim's status. Where a label says independent expert review is pending, that
+outside check is the one that is missing.
+
 ## The name
 
 In Isaac Asimov's *Foundation* novels, the First and Second Foundations are set up to shorten the dark

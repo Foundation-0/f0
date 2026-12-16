@@ -250,7 +250,7 @@
           <p>Take a cube of side 1. A big ball sits at every corner, and six small balls sit inside, one on each line from the cube&rsquo;s centre to a face, as an octahedron. The size ratio <i>&gamma;</i> is the small radius divided by the big one. Two things limit how big the balls can be: neighbouring big balls along a cube edge must not overlap, and the small balls must not overlap each other, inside one octahedron or across to the next cube.</p>
           <p>When the small balls are relatively small, the big ones touch first: the big radius is fixed at &frac12;, and the fraction filled is (&pi;/6)(1 + 6<i>&gamma;</i><sup>3</sup>). When they are relatively large, the small ones touch first, at radius (&radic;2 &minus; 1)/2. The best is where both touch at once, and that happens at <i>&gamma;</i> = &radic;2 &minus; 1: the doodle&rsquo;s number again.</p>
           <p>It beats equal balls only between <i>&gamma;</i> = 0.41023 and 0.41591, and at its best by 0.64 percentage points. That is a geometric fact about this one pattern. Other patterns do better: the salt (NaCl) pattern reaches 79.31% at the same ratio.</p>
-          <aside class="callout caveat"><p class="c-k">How sure, and how new</p><p>The upper bound has a written proof; the proof that the bound is reached, checking every pair of balls in the endless crystal, was prepared with OpenAI&rsquo;s GPT-6 and has had no independent human review. The curve was plotted by Horst and Travesset in 2016, and the peak may be in a 2017 paper the project could not read: the closed form is not confirmed new. It is geometry, not a prediction about real CaB<sub>6</sub>.</p></aside>
+          <aside class="callout caveat"><p class="c-k">How sure, and how new</p><p>The upper bound has a written proof; the proof that the bound is reached, checking every pair of balls in the endless crystal, was prepared with OpenAI&rsquo;s GPT-6 and has had no independent expert review. The curve was plotted by Horst and Travesset in 2016, and the peak may be in a 2017 paper the project could not read: the closed form is not confirmed new. It is geometry, not a prediction about real CaB<sub>6</sub>.</p></aside>
         </div>
         <figure class="fig frame sticky ts" aria-labelledby="ts-title">
           <div class="fig-head">
@@ -276,7 +276,7 @@
             <label class="ctrl ts-slider" for="ts-gamma">Size ratio <span class="lc">&gamma;</span> <input class="range" type="range" id="ts-gamma" min="0.30" max="0.60" step="0.0005" value="0.4142"> <output id="ts-g-out" for="ts-gamma" aria-live="off">0.4142</output></label>
             <span class="il-btns"><button class="tbtn" type="button" id="ts-snap">&radic;2 &minus; 1</button><button class="tbtn" type="button" id="ts-lo">0.41023</button><button class="tbtn" type="button" id="ts-hi">0.41591</button></span>
           </div>
-          <figcaption class="fig-foot"><span class="fig-src">Source: <a href="https://github.com/Foundation-0/incentre-lattices/blob/main/results/cab6-packing/PROOF.md">results/cab6-packing/PROOF.md</a> and <a href="https://github.com/Foundation-0/incentre-lattices/blob/main/results/cab6-packing/ATTAINMENT.md">ATTAINMENT.md</a>; curve computed here from the proved formula. Badges: <span class="badge n">Attainment prepared with GPT-6 &middot; no independent human review</span> <span class="badge n">Not confirmed new</span> <span class="badge n">Geometry, not a prediction about the real crystal</span></span></figcaption>
+          <figcaption class="fig-foot"><span class="fig-src">Source: <a href="https://github.com/Foundation-0/incentre-lattices/blob/main/results/cab6-packing/PROOF.md">results/cab6-packing/PROOF.md</a> and <a href="https://github.com/Foundation-0/incentre-lattices/blob/main/results/cab6-packing/ATTAINMENT.md">ATTAINMENT.md</a>; curve computed here from the proved formula. Badges: <span class="badge n">Attainment prepared with GPT-6 &middot; no independent expert review</span> <span class="badge n">Not confirmed new</span> <span class="badge n">Geometry, not a prediction about the real crystal</span></span></figcaption>
           <details class="twin"><summary>Show the numbers</summary>
             <div class="table-wrap" tabindex="0" role="region" aria-label="The most space the pattern can fill, by size ratio"><table class="tbl"><caption>The most space the pattern can fill, by size ratio (cube side 1)</caption>
               <thead><tr><th class="n">&gamma;</th><th class="n">Big radius</th><th class="n">Small radius</th><th class="n">Space filled</th><th class="n">Against 74.048%</th></tr></thead>
@@ -290,7 +290,7 @@
   <!-- 04 THE FOLD -->
   <section class="sec" id="fold" data-index="The fold" data-num="04" aria-labelledby="fold-h">
     <div class="wrap">
-      <div class="sec-head"><p class="sec-label"><b>04</b><i>//</i>The fold</p><div class="badges"><span class="badge p"><span class="ladder" data-r="2" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Written proof + exact certificate</span><span class="badge n">Internal AI review only</span></div></div>
+      <div class="sec-head"><p class="sec-label"><b>04</b><i>//</i>The fold</p><div class="badges"><span class="badge p"><span class="ladder" data-r="2" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Written proof + exact certificate</span><span class="badge n">Internal AI review; no independent expert review yet</span></div></div>
       <h2 class="h2" id="fold-h">Fold the loose scaffold into the densest packing, without stretching a single rod.</h2>
       <p class="lede">In three dimensions the balls fill only 22.33% of space. The densest any stacking of equal balls can be is &pi;/&radic;18 &asymp; 74.05%: Johannes Kepler guessed it in 1611, and Thomas Hales proved it in 2005.</p>
       <div class="il-cols">
@@ -463,7 +463,7 @@
         </table>
       </div>
       <div class="il-cols il-limits">
-        <aside class="callout caveat"><p class="c-k">What has not happened yet</p><p>No independent person has checked the proofs. Nothing about the geometry is machine-checked in a proof assistant: the project&rsquo;s one Lean file checks only counting arithmetic (for n = 3 to 64), and it is not run in the automated checks. Whether these formulas and this motion are new is unresolved.</p></aside>
+        <aside class="callout caveat"><p class="c-k">What has not happened yet</p><p>No independent subject-matter expert has peer reviewed the proofs. Nothing about the geometry is machine-checked in a proof assistant: the project&rsquo;s one Lean file checks only counting arithmetic (for n = 3 to 64), and it is not run in the automated checks. Whether these formulas and this motion are new is unresolved.</p></aside>
         <aside class="callout note"><p class="c-k">Geometry, not materials</p><p>This is a statement about ideal balls and rods. It predicts nothing about real calcium hexaboride, whose boron cages are measured to be very stiff (Li, Refson and Dove, 2023). The project&rsquo;s own assessment calls it meaningful exploration with credible candidates for original results, not a breakthrough.</p></aside>
       </div>
     </div>

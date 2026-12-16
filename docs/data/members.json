@@ -31,7 +31,7 @@
     {
      "name": "van-der-waerden-refinement",
      "url": "https://github.com/rohanarun/van-der-waerden-refinement",
-     "status": "Conditional · no human review",
+     "status": "Conditional · no independent expert review yet",
      "note": "The constant in OpenAI's van der Waerden bound rose from 1/100000 to 1/9, jointly with other contributors.",
      "builds_on": "OpenAI #160"
     },
@@ -74,7 +74,7 @@
     "url": "https://github.com/CrocSwap/integer-mult-bounds",
     "page": "research/integer-multiplication/"
    },
-   "summary": "Started and maintains the open race to multiply huge numbers in fewer than n log n steps, the best speed proven so far. People and their AI agents took a machine-written paper's saving of 2^−182 and grew it to about 2^−9.2 in a week, every step checked in exact arithmetic, all still resting on the unreviewed original paper.",
+   "summary": "Started and maintains the open race to multiply huge numbers in fewer than n log n steps, the best speed proven so far. People and their AI agents took a machine-written paper's saving of 2^−182 and grew it to about 2^−9.2 in a week, every step checked in exact arithmetic, all still resting on the original paper, which has not been peer reviewed.",
    "work": [
     {
      "name": "integer-mult-bounds",
@@ -87,7 +87,7 @@
     {
      "name": "erdos-875-carry-lemmas",
      "url": "https://github.com/Mister-Meeseeks/erdos-875-carry-lemmas",
-     "status": "Partly Lean-verified · no human review",
+     "status": "Partly Lean-verified · no independent expert review yet",
      "note": "One model proves, a rival model attacks: a sharp carry lemma behind the best construction for Erdős Problem 875. Not a resolution of the problem."
     },
     {
@@ -119,7 +119,7 @@
     {
      "name": "fourier-transform-below-nlogn",
      "url": "https://github.com/shea256/fourier-transform-below-nlogn",
-     "status": "Lean-verified · human review pending",
+     "status": "Lean-verified · independent expert review pending",
      "note": "Exact Fourier transforms of any length in O(n (log n)^(1−δ)) steps with δ = 0.0012331685; rank 1 on the Big O Speedrun board as of 14 Oct 2026, shared with Jeremy Kothe.",
      "builds_on": "OpenAI #130"
     },

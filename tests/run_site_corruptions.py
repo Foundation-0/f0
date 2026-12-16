@@ -13,6 +13,7 @@ Corruptions (applied to a temp copy of the whole tree):
   6 breakthrough totals        (meta.total_lean_theorems no longer matches the items)
   7 breakthrough host path     (an entry's summary names a path on someone's machine)
   8 stale home count           (the home page's Breakthroughs count disagrees with the data)
+  9 ambiguous review wording   (the home page says work had no human review)
 
 Usage: python3 tests/run_site_corruptions.py   (exit 0 = gate behaves)
 """
@@ -98,6 +99,15 @@ def corrupt_home_breakthrough_count(root):
     return 'breakthroughs: home counts match the data'
 
 
+def corrupt_review_wording(root):
+    path = os.path.join(root, 'docs', 'index.html')
+    text = open(path).read()
+    text = text.replace('</body>', '<p>No human review.</p></body>', 1)
+    with open(path, 'w') as f:
+        f.write(text)
+    return 'wording: name the missing check, not the missing human'
+
+
 CASES = [
     ('bad_evidence_tier', corrupt_bad_tier, []),
     ('dead_internal_link', corrupt_dead_link, []),
@@ -107,6 +117,7 @@ CASES = [
     ('breakthrough_totals', corrupt_breakthrough_totals, []),
     ('breakthrough_host_path', corrupt_breakthrough_host_path, []),
     ('home_breakthrough_count', corrupt_home_breakthrough_count, []),
+    ('ambiguous_review_wording', corrupt_review_wording, []),
 ]
 
 

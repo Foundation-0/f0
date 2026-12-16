@@ -979,7 +979,7 @@
     var low = function (g) { return g.c[1] + g.c[2]; };
     stackChart($('#ch-ev-host'), {
       rows: groups, keys: EVK, fill: EV_FILL, labW: evBy === 'field' ? [118, 92] : [86, 66],
-      cols: [{ l: 'VERIFIED', s: 'VERIF', v: function (g) { return g.c[5]; } }, { l: 'UNREVIEWED', s: 'UNREV', v: low }],
+      cols: [{ l: 'VERIFIED', s: 'VERIF', v: function (g) { return g.c[5]; } }, { l: 'NOT PEER REV.', s: 'NOT PEER', v: low }],
       aria: 'Share of milestones at each rung of the evidence ladder, ' + (evBy === 'field' ? 'per field' : 'per period') + '. Focus a row and use the up and down arrows to read each one.',
       rowAria: function (g) { return g.n ? g.full + ': ' + EVK.map(function (k) { return EV_RN[k].toLowerCase() + ' ' + pct(g.c[k], g.n) + '%'; }).join(', ') + ', of ' + g.n + ' milestones' : g.full + ': no milestones in this view'; },
       tip: function (g, k) { return '<div class="tip-k">' + esc(g.full) + ' · ' + g.n + (g.n === 1 ? ' milestone' : ' milestones') + (g.x ? ' · ' + g.x + ' contested' : '') + '</div><div class="tip-rows">' + (g.n ? tipRows(g, EVK, EV_FILL, EV_RN, k) : '<div class="tip-row">No milestones in this view</div>') + '</div>'; }
@@ -999,13 +999,13 @@
       var tot5 = 0; groups.forEach(function (g) { tot5 += g.c[5]; });
       var top5 = groups.slice().sort(function (a, b) { return b.c[5] - a.c[5]; })[0];
       var lowF = ok.slice().sort(function (a, b) { return low(b) / b.n - low(a) / a.n; })[0];
-      if (tot5 >= 3 && top5.c[5] * 2 > tot5) setInsight('ev', top5.full + ' holds most of the machine-checked proofs.', top5.full + ' has ' + top5.c[5] + ' of the ' + tot5 + ' formally verified milestones' + viewNote() + '. ' + (lowF === top5 ? 'It also has' : lowF.full + ' has') + ' the largest share still unreviewed: ' + pct(low(lowF), lowF.n) + '% are preprints or claims.');
+      if (tot5 >= 3 && top5.c[5] * 2 > tot5) setInsight('ev', top5.full + ' holds most of the machine-checked proofs.', top5.full + ' has ' + top5.c[5] + ' of the ' + tot5 + ' formally verified milestones' + viewNote() + '. ' + (lowF === top5 ? 'It also has' : lowF.full + ' has') + ' the largest share still not peer reviewed: ' + pct(low(lowF), lowF.n) + '% are preprints or claims.');
       else setInsight('ev', 'How sure the record is, field by field.', 'Fields sorted by the share of milestones that are peer reviewed, deployed, replicated or formally verified' + viewNote() + '.');
     } else setInsight('ev', 'How sure the record is.', 'Too few milestones' + viewNote() + ' to compare; the numbers are in the table below the chart.');
     var cont = S.shown.filter(function (m) { return m.contested; }).length;
     var faintEv = groups.some(function (g) { return g.n > 0 && g.n < 10; });
     $('#ch-ev-foot').innerHTML = 'Source: <a href="../data/ledger.json">data/ledger.json</a>, ' + S.shown.length + ' of ' + S.all.length + ' milestones' + (filtersActive() ? ' (filtered)' : '') +
-      '. Unreviewed = preprint or claimed. ' + cont + ' contested ' + (cont === 1 ? 'milestone is' : 'milestones are') + ' counted at their rung.' + (faintEv ? ' * fewer than 10: drawn faint.' : '');
+      '. Not peer reviewed = preprint or claimed. It does not mean no human checked the work. ' + cont + ' contested ' + (cont === 1 ? 'milestone is' : 'milestones are') + ' counted at their rung.' + (faintEv ? ' * fewer than 10: drawn faint.' : '');
     $('#ch-ev-table').innerHTML = tableHTML('Milestones by evidence rung, ' + (evBy === 'field' ? 'per field' : 'per period') + viewNote(), [evBy === 'field' ? 'Field' : 'Period', 'Milestones'].concat(EVK.map(function (k) { return k + ' ' + EV_RN[k]; })).concat(['Contested']),
       groups.map(function (g) { return [g.full, String(g.n)].concat(EVK.map(function (k) { return g.c[k] + ' (' + pct(g.c[k], g.n) + '%)'; })).concat([String(g.x)]); }));
   }
