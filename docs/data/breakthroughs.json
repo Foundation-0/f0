@@ -1,0 +1,1198 @@
+{
+  "meta": {
+    "updated_utc": "2026-12-13T05:30:00Z",
+    "tracker_issue_url": "https://github.com/Foundation-0/f0/issues/82",
+    "ground0_archive_url": "https://github.com/Foundation-0/ground0/issues/13",
+    "total_breakthroughs": 45,
+    "total_lean_theorems": 3515,
+    "total_repos": 23,
+    "orgs": [
+      "Foundation-0",
+      "Moissanite-Labs",
+      "aska-physical"
+    ]
+  },
+  "items": [
+    {
+      "id": "maxwell-n4-global-count",
+      "date": "2026-12-13",
+      "title": "Exact Global Count of Eleven Equilibria for Four Positive Maxwell Charges",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/point-charges",
+      "pr_or_url": "https://github.com/Foundation-0/point-charges/pull/40",
+      "status": "Open PR",
+      "domain": "Mathematics",
+      "summary": "Proves an exact global count of 11 non-degenerate equilibria (7 index-1, 4 index-2, signed Morse sum -3 for -V) for four positive point charges by excluding the convex-hull exterior and four radius-1/8 charge shields across a 26,241-node exact octree (depth 21, 0 unresolved leaves), alongside a 132,945-node parameter cover bracketing four folds (9 -> 11 -> 9 -> 7 -> 5) to width 4e-18.",
+      "key_invariant": "26,241-node exact octree -> 11 isolated uniqueness balls (r = 10^-6), signed Morse sum = -3, 0 unresolved boxes",
+      "why_it_matters": "Floating-point root finders lose opposite field signs near saddle 10 and collapse a 10^-155 offset onto a charge, whereas exact interval exclusion closes the full four-charge parameter space; Lean checks the arithmetic and conditional coverage while the C11/Python replay checks the analytic octree.",
+      "verification": {
+        "lean_theorems": 16,
+        "lean_pure_init": true,
+        "c11_throughput": "86.58M checks/s",
+        "mutants_killed": "265/265",
+        "oracle_type": "Pure-Init Lean 4 + exact-Q + C11/ASan"
+      },
+      "tags": [
+        "maxwell-conjecture",
+        "interval-octree",
+        "morse-theory",
+        "lean4",
+        "exact-rational"
+      ]
+    },
+    {
+      "id": "effective-abc-tower-hierarchy",
+      "date": "2026-12-13",
+      "title": "Effective abc Tower Hierarchy (3 < 4 < 6), Cubic Thresholds and 41-Slot Audit",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/math0",
+      "pr_or_url": "https://github.com/Foundation-0/math0/pull/98",
+      "status": "Open PR",
+      "domain": "Mathematics",
+      "summary": "Certifies the strict ordering of three-storey, four-storey and six-storey effective abc inequalities (indices n-1, n+2, n+1 at increment 1/n), checks Reyssat's triple 2 + 3^10 * 109 = 23^5 against 2,523 Frey curves in PARI/GP, establishes sharp all-denominator thresholds for cube roots of 2 and 17 alongside exact Baker/Easton/Voutier crossovers, and audits 41 open statement slots.",
+      "key_invariant": "Strict 3 < 4 < 6 multiplier tower for all n >= 1; Frey curve parity across 2,523 curves; 48,293 accepted checks",
+      "why_it_matters": "Separates genuinely equivalent analytic reformulations from weaker tower heights and misnomers in effective Diophantine bounds; the audit explicitly records that entireness alone does not exclude off-line zeros.",
+      "verification": {
+        "lean_theorems": 72,
+        "lean_pure_init": true,
+        "c11_throughput": "44.26M checks/s",
+        "mutants_killed": "391/391",
+        "oracle_type": "Pure-Init Lean 4 + exact-Q + C11/ASan + PARI/GP"
+      },
+      "tags": [
+        "abc-conjecture",
+        "diophantine-approximation",
+        "frey-curves",
+        "lean4",
+        "exact-rational"
+      ]
+    },
+    {
+      "id": "six-cube-double-bridge-covering",
+      "date": "2026-12-12",
+      "title": "Six-Cube Double Bridge Breaking 1 - 1/sqrt(5) in Antipodal Sphere Covering",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/incentre-lattices",
+      "pr_or_url": "https://github.com/Foundation-0/incentre-lattices/pull/121",
+      "status": "Open PR",
+      "domain": "Mathematics",
+      "summary": "Displacing the face ray of a parity-weighted four-cube traces 4u^2 + v^2 = 1 with optimal parameter sqrt(5) - 2, pushing the asymptotic antipodal sphere-covering constant past Kalai's 67/130 to 34961521/63245986 (~0.552786); lifting to a six-cube double bridge breaks strictly past 1 - 1/sqrt(5) at L >= 1797945/3219178 (~0.558511 > 41/74) across 414,720 facet pairs.",
+      "key_invariant": "L >= 1797945/3219178 (~0.558511) > 41/74 > 1 - 1/sqrt(5) across 414,720 facet pairs",
+      "why_it_matters": "Improves explicit constructive sphere-covering bounds within 0.000005 of the shared-edge Gram ceiling while charting where the construction stops: unsplit single-tier cubes fail at m = 6, 8 and finite block repetition loses to the simplex in dimensions 5 to 16.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": null,
+        "mutants_killed": null,
+        "oracle_type": "exact-Q + C11/ASan"
+      },
+      "tags": [
+        "sphere-covering",
+        "discrete-geometry",
+        "polytopes",
+        "exact-rational"
+      ]
+    },
+    {
+      "id": "sum-or-gap-148-q149",
+      "date": "2026-12-06",
+      "title": "Constructive Sum-vs-OR Wire Separation |P| + |Q| = 148 at Prime q = 149",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/math0",
+      "pr_or_url": "https://github.com/Foundation-0/math0/pull/80",
+      "status": "Merged",
+      "domain": "Mathematics",
+      "summary": "Tightens the 24-rectangle disjoint partition of B tensor B to |P| = 63, |Q| = 85, |P| + |Q| = 148 (< 154 < 157), lowering the Find et al. projective-plane crossover condition 24(q + 1) + (|P| + |Q|) < 25(q + 1) down to prime q = 149 (N = 22,351) with every arithmetic step kernel-checked in Pure-Init Lean 4.",
+      "key_invariant": "|P| + |Q| = 63 + 85 = 148 triggers PG(2, q) separation at q = 149 (83,771,548 < 83,816,250)",
+      "why_it_matters": "Provides a self-contained, zero-axiom constructive separation between linear Sum circuits and monotone OR circuits at a strictly smaller projective plane than earlier 154- and 157-rectangle partitions.",
+      "verification": {
+        "lean_theorems": 306,
+        "lean_pure_init": true,
+        "c11_throughput": null,
+        "mutants_killed": null,
+        "oracle_type": "Pure-Init Lean 4 + exact-Q"
+      },
+      "tags": [
+        "circuit-complexity",
+        "projective-planes",
+        "combinatorics",
+        "lean4"
+      ]
+    },
+    {
+      "id": "dittert-conway99-butson-golay",
+      "date": "2026-12-13",
+      "title": "Exact Rational Certificates for Dittert Boxes, Conway-99 and Butson-Golay Obstructions",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/math0",
+      "pr_or_url": "https://github.com/Foundation-0/math0/pull/96",
+      "status": "Open PR",
+      "domain": "Mathematics",
+      "summary": "Certifies six local Dittert permanent boxes across orders 3, 4 and 5 (contraction <= 34875/65536), isolates surviving two- and three-cell quotient patterns for the Conway-99 spectrum (14^1, 3^54, (-4)^44), excludes Golay pairs at lengths 6, 14, 18, 22, 24, 28 and 30 via two-squares and mod-3 leading tests, and certifies the odd 5-adic obstruction on BH(15, 3).",
+      "key_invariant": "At step 2^-30, exact uniform order-3 Dittert loss 2^-59/3 flips sign to +2^-52 gain in binary64",
+      "why_it_matters": "Shows how sub-epsilon floating-point sign flips fabricate false counterexamples to permanent and strongly regular graph conjectures; scope stays explicitly local with no global conjecture or realisability claim.",
+      "verification": {
+        "lean_theorems": 22,
+        "lean_pure_init": true,
+        "c11_throughput": "394.0M triples/s",
+        "mutants_killed": null,
+        "oracle_type": "Pure-Init Lean 4 + exact-Q + C11/ASan"
+      },
+      "tags": [
+        "dittert-conjecture",
+        "conway-99",
+        "golay-pairs",
+        "hadamard",
+        "lean4"
+      ]
+    },
+    {
+      "id": "finite-field-cokernel-cycle-codes",
+      "date": "2026-12-13",
+      "title": "Finite-Field Cokernel Moments and Higher-Rank Cycle-Code Collisions",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/gfq-codes",
+      "pr_or_url": "https://github.com/Foundation-0/gfq-codes/pull/23",
+      "status": "Open PR",
+      "domain": "Mathematics",
+      "summary": "Certifies exact rational finite-field matrix cokernel moments where binary64 erases a ~2.3e-41 defect at q = 134,217,689, n = 7, k = 3, and proves closed-form sector-4 weight-5 cycle-space collision differences (2q - 5)(q - 1)(q - 2)^2 (ranks 2, 3) and (11 - 2q)(q - 1)(q - 2)^2 (rank 4), vanishing at q = 2 and strictly nonzero for every integer q > 2.",
+      "key_invariant": "Weight-5 collision difference (2q - 5)(q - 1)(q - 2)^2 != 0 for every integer q > 2",
+      "why_it_matters": "Separates binary cycle-code degeneracies from every odd- or larger-field regime with a single exact polynomial factorisation, rejecting 109/109 single-edge mutations without class-group extrapolation.",
+      "verification": {
+        "lean_theorems": 65,
+        "lean_pure_init": true,
+        "c11_throughput": "268.2M assignments/s",
+        "mutants_killed": "109/109",
+        "oracle_type": "Pure-Init Lean 4 + exact-Q + C11/ASan"
+      },
+      "tags": [
+        "coding-theory",
+        "finite-fields",
+        "cycle-codes",
+        "lean4"
+      ]
+    },
+    {
+      "id": "atiyah-sutcliffe-oqp40-maxwell",
+      "date": "2026-12-13",
+      "title": "Exact Witnesses for Atiyah-Sutcliffe, Open Quantum Problem 40 and Maxwell n = 4, 6",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/point-charges",
+      "pr_or_url": "https://github.com/Foundation-0/point-charges/pull/39",
+      "status": "Open PR",
+      "domain": "Mathematics",
+      "summary": "Exhibits the integer triangle (a = 158563, b = 158564) whose Atiyah-Sutcliffe determinant rounds to 1 - 2^-52 < 1 in binary64 yet equals (632139449720469720653/632139449720469562090)^2 > 1 exactly, certifies 240 local parameter boxes on Open Quantum Problem 40 (where s = 2^-64 vanishes in 1 + s), and proves exact critical-point counts of 9 (n = 4) and 29 > 25 (n = 6) for fixed configurations.",
+      "key_invariant": "Binary64 yields F = 1 - 2^-52 < 1 on (158563, 158564) against exact F > 1; fixed-config Maxwell counts 9 and 29",
+      "why_it_matters": "Demonstrates concretely why numerical searches on near-sharp geometric determinants require exact rational arithmetic; explicitly credits Eonwoo Yoo for Maxwell n = 5 priority and bounds exhaustion strictly to the two fixed geometries.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "1.01M trials/s",
+        "mutants_killed": null,
+        "oracle_type": "exact-Q + C11/ASan"
+      },
+      "tags": [
+        "atiyah-sutcliffe",
+        "maxwell-conjecture",
+        "quantum-problems",
+        "exact-rational"
+      ]
+    },
+    {
+      "id": "rigid-realizations-g2560-g640",
+      "date": "2026-12-12",
+      "title": "Certified Spatial Placement Lower Bounds for G2560 (>= 824) and G640 (>= 312)",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/rigid-realizations",
+      "pr_or_url": "https://github.com/Foundation-0/rigid-realizations/pull/24",
+      "status": "Open PR",
+      "domain": "Mathematics",
+      "summary": "Splitting a vertex into a small triangle and running exact rational Krawczyk contraction raises certified real spatial placements modulo SE(3) on G2560 from 364 numerical solutions to >= 824 (+460) and on G640 from 292 to >= 312 (+20), while certifying G160 = 144 locally across 1,280 disjoint real boxes and documenting an honest quadratic stiffness-gap collapse in unpinned 3D frameworks.",
+      "key_invariant": "Certified real placements modulo SE(3): G2560 >= 824 (+460), G640 >= 312 (+20), G160 = 144 locally exact",
+      "why_it_matters": "Replaces unverified homotopy counts with disjoint Krawczyk contraction boxes while proving that uniformly rigid spatial triangles can still carry global unpinned stiffness gaps shrinking quadratically.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "141k starts/s",
+        "mutants_killed": null,
+        "oracle_type": "exact-Q + C11/ASan"
+      },
+      "tags": [
+        "rigidity-theory",
+        "krawczyk-contraction",
+        "real-algebraic-geometry"
+      ]
+    },
+    {
+      "id": "constructive-exact-q-math-engines",
+      "date": "2026-12-12",
+      "title": "Constructive C11/GMP Engines for Exponential Boxes, Hoffman MZVs and Jet Decoding",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/math0",
+      "pr_or_url": "https://github.com/Foundation-0/math0/pull/91",
+      "status": "Merged",
+      "domain": "Mathematics",
+      "summary": "Ships four self-contained C11/GMP and exact-rational verification engines: real exponential-system Krawczyk isolation (all 21 benchmarks closed in 209 boxes), Hoffman multiple-zeta-value reduction through weight 12 (2,048 words, 55-digit Borwein check), shared-index cut-rank attainment (r = 32, open gap at b = 6), and order-two bivariate jet decoding (21/21 two-fault recovery against 0/21 for Reed-Solomon).",
+      "key_invariant": "21/21 exponential systems closed in 209 boxes; 2,048 weight-12 MZV words; 21/21 bivariate jet two-fault recovery",
+      "why_it_matters": "Turns four distinct analytic and coding constructions into deterministic, reproducible command-line verifiers on main, explicitly reporting unresolved budget cases and the open cut-rank gap at b = 6.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": null,
+        "mutants_killed": null,
+        "oracle_type": "exact-Q + C11/GMP"
+      },
+      "tags": [
+        "multiple-zeta-values",
+        "exponential-systems",
+        "cut-rank",
+        "jet-decoding"
+      ]
+    },
+    {
+      "id": "gf7-delsarte-and-elastic-all-n",
+      "date": "2026-12-12",
+      "title": "GF(7) [55, 10] Delsarte LP Sharpness Wall and All-Dimension Multi-Stiffness Elasticity",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/ground0",
+      "pr_or_url": "https://github.com/Foundation-0/ground0/pull/30",
+      "status": "Merged",
+      "domain": "Mathematics",
+      "summary": "Certifies in Pure-Init Lean 4 that the degree-55 Delsarte linear programme over GF(7) hits the exact rational wall M_LP(55, 7, 39) = 889630678664/277 > 7^11 (exposing 31.4% float64 conditioning collapse in HiGHS), alongside all-dimension multi-stiffness elasticity bounds for incentre lattices and simplex-completion Dirichlet elimination.",
+      "key_invariant": "Exact primal-dual wall M_LP(55, 7, 39) = 889630678664/277 > 7^11 (31.4% float64 LP conditioning loss)",
+      "why_it_matters": "Proves that any improvement on GF(7) [55, 10] minimum-distance bounds must go beyond degree-55 Delsarte linear programming rather than trusting floating-point solver residuals.",
+      "verification": {
+        "lean_theorems": 115,
+        "lean_pure_init": true,
+        "c11_throughput": null,
+        "mutants_killed": null,
+        "oracle_type": "Pure-Init Lean 4 + exact-Q"
+      },
+      "tags": [
+        "delsarte-lp",
+        "coding-theory",
+        "elasticity",
+        "lean4"
+      ]
+    },
+    {
+      "id": "pauli-fierz-trk-sum-rules",
+      "date": "2026-12-13",
+      "title": "Pauli-Fierz Dipole-Self-Energy Stability and Finite-Basis Gauge Truncation Defects",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/quantum",
+      "pr_or_url": "https://github.com/Foundation-0/quantum/pull/3",
+      "status": "Open PR",
+      "domain": "Physics & Geometry",
+      "summary": "Certifies all 192 full single-mode dipole-gauge oscillator cases as strictly positive (determinant m^2 c^2), whereas omitting the dipole self-energy leaves 120 stable, 8 flat and 64 unstable cases ((m^2 - m lambda^2) c^2); proves the truncated Fock-space commutator defect equals -Nc on the top shell and zero inside, with exact qubit energy shift lambda^2/2 = 9/2 and compressed momentum variance 24/43.",
+      "key_invariant": "Full dipole determinant m^2 c^2 > 0 (192/192) vs (m^2 - m lambda^2) c^2; binary64 returns det = 0 at lambda = 2^27",
+      "why_it_matters": "Pinpoints both the physical instability caused by dropping the A^2 / dipole self-energy term in cavity QED and the exact boundary-shell truncation defect where canonical commutation fails in finite Fock bases.",
+      "verification": {
+        "lean_theorems": 25,
+        "lean_pure_init": true,
+        "c11_throughput": "33.55M certs/s",
+        "mutants_killed": "108/108",
+        "oracle_type": "Pure-Init Lean 4 + exact-Q + C11/ASan"
+      },
+      "tags": [
+        "cavity-qed",
+        "pauli-fierz",
+        "sum-rules",
+        "gauge-invariance",
+        "lean4"
+      ]
+    },
+    {
+      "id": "null-cone-sen-ade-space-forms",
+      "date": "2026-12-13",
+      "title": "Null-Cone Focusing, Sen 106/45 Area Coefficient and All-ADE Molien Universality",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/hawking",
+      "pr_or_url": "https://github.com/Foundation-0/hawking/pull/3",
+      "status": "Open PR",
+      "domain": "Physics & Geometry",
+      "summary": "Certifies the exact uncharged pure-gravity trace chain (212/45 -> 167/90 -> 257/90 -> 257/302 -> 106/45, matching spin-2 area coefficient 848/360) and confirms from primary TeX source that Figure 36 agrees with Equation (5.97); proves Molien scaling 2/(d_1 d_2) = 1/|Gamma| across all ADE subgroups of SU(2) (with 600-cell zonal moments matching S^3 through degree 10 and diverging at degree 12: 133/4096 vs 132/4096), while falsifying a claimed zeta-zero dependence across 3,072/3,072 transport paths.",
+      "key_invariant": "Exact Sen chain 212/45 -> 106/45; ADE universality 2/(d_1 d_2) = 1/|Gamma|; degree-12 600-cell split 133/4096 vs 132/4096",
+      "why_it_matters": "Combines primary-source verification (retracting an earlier PDF-parse erratum and isolating a binary64 shear sign flip at S = 2^52) with an exact boundary separating genuine Fock fidelity bounds (F = 2/5) from spurious mass-search coincidences.",
+      "verification": {
+        "lean_theorems": 39,
+        "lean_pure_init": true,
+        "c11_throughput": "164.99M checks/s",
+        "mutants_killed": "87/87",
+        "oracle_type": "Pure-Init Lean 4 + exact-Q + C11/ASan"
+      },
+      "tags": [
+        "quantum-gravity",
+        "sen-logarithm",
+        "ade-subgroups",
+        "600-cell",
+        "lean4"
+      ]
+    },
+    {
+      "id": "periodic-projector-spin-gaps",
+      "date": "2026-12-12",
+      "title": "Closed-Form Periodic Projector-Ring Spectral Gap Threshold Beating Gosset-Mozgunov",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/point-charges",
+      "pr_or_url": "https://github.com/Foundation-0/point-charges/pull/36",
+      "status": "Open PR",
+      "domain": "Physics & Geometry",
+      "summary": "Retaining both endpoints of the nonzero projector sum on an open window of k = n - 1 nearest-neighbour projections yields the closed-form periodic spectral gap threshold (k - 1/k)/(A - 1), strictly improving on Gosset-Mozgunov's 6/(n(n+1)) for every n > 3 (8/27 vs 3/10 at n = 4, 15/76 vs 1/5 at n = 5, 12/85 vs 1/7 at n = 6, 7/66 vs 3/28 at n = 7) with cyclic moment matrices certifying sharpness in both quadratic classes, alongside exact S^3/S^5 Riesz saddle duality.",
+      "key_invariant": "gamma_crit = (k - 1/k)/(A - 1) > 6/(n(n+1)) for all n > 3; exact AKLT (43/125) and Majumdar-Ghosh (13/200, 13/125) gaps",
+      "why_it_matters": "Improves finite-size spectral-gap criteria for frustration-free quantum spin chains in closed rational form while showing that spherical covering optima on S^3 turn into unrestricted two-angle Riesz energy saddles.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "12.01M profiles/s",
+        "mutants_killed": null,
+        "oracle_type": "exact-Q + C11/GMP"
+      },
+      "tags": [
+        "spectral-gap",
+        "quantum-spin-chains",
+        "riesz-energy",
+        "exact-rational"
+      ]
+    },
+    {
+      "id": "planar-lattice-spectral-gaps",
+      "date": "2026-12-12",
+      "title": "Two-Endpoint Plane-Dual Spectral Gaps Across 2D Quantum Lattices and Graph Covers",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/point-charges",
+      "pr_or_url": "https://github.com/Foundation-0/point-charges/pull/37",
+      "status": "Open PR",
+      "domain": "Physics & Geometry",
+      "summary": "Keeping the negative D^2 term inside (D - gG)(MG - D) >= 0 cancels disjoint incidence blocks and produces the plane-dual threshold C = (mM - T)/(MS - m) across 1D chains, 2D Square, Honeycomb and Triangular lattices, and classical graph Laplacians; on even rough square patches (n > 2), C strictly beats both weighted support squares and Gosset-Mozgunov Eq. (62) (127/572 < 2/9 < 3/13 at n = 4; 431/3450 < 1/8 < 15/116 at n = 6).",
+      "key_invariant": "Plane-dual threshold C = (mM - T)/(MS - m) strictly lowers 2D patch gap thresholds for all even n > 2",
+      "why_it_matters": "Unifies finite-size quantum lattice gap criteria and classical graph-cover eigenvalue floors (closing K_{2,2,2,2}, K_5 - e, S_6 transpositions and Hamming graphs) under one rational operator inequality.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "672 passes/s (GMP)",
+        "mutants_killed": null,
+        "oracle_type": "exact-Q + C11/GMP"
+      },
+      "tags": [
+        "2d-lattices",
+        "spectral-gap",
+        "graph-laplacians",
+        "exact-rational"
+      ]
+    },
+    {
+      "id": "pt-symmetric-boxes-steklov-gaps",
+      "date": "2026-12-12",
+      "title": "Continuous-Box PT-Symmetric Stability, Augmented Exceptional Points and Steklov Floors",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/continuum",
+      "pr_or_url": "https://github.com/Foundation-0/continuum/pull/49",
+      "status": "Open PR",
+      "domain": "Physics & Geometry",
+      "summary": "Constructs unit-square PT-symmetric dimers that pass all six binary64 and rational grids at 16^2, 32^2 and 64^2 yet fail inside the interior at (43,73)/128 and (91,21)/128 with Hermite determinant -1/262144; shows augmented Krawczyk systems contract EP2 and EP3 exceptional points where scalar norms diverge, and proves two-endpoint Steklov floors (50/21, 200/93, 8/3) beating Weyl, cut and single-endpoint bounds.",
+      "key_invariant": "Interior Hermite determinant -1/262144 missed by 16^2/32^2/64^2 grids; augmented EP2/EP3 norms 8/65 and 35/128",
+      "why_it_matters": "Exposes why discrete parameter grids give false stability verdicts near non-Hermitian exceptional points and replaces them with continuous rational Hermite-box exclusion.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "66.9M boxes/s",
+        "mutants_killed": null,
+        "oracle_type": "exact-Q + C11/ASan"
+      },
+      "tags": [
+        "pt-symmetry",
+        "exceptional-points",
+        "steklov",
+        "hermite-boxes"
+      ]
+    },
+    {
+      "id": "aest-cosmological-stability-boxes",
+      "date": "2026-12-12",
+      "title": "Exact Continuous-Box AeST/Jeans Stability and Breakdown-Bounded Acceleration Fits",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/gravity",
+      "pr_or_url": "https://github.com/Foundation-0/gravity/pull/35",
+      "status": "Open PR",
+      "domain": "Physics & Geometry",
+      "summary": "Certifies 22/22 continuous-box AeST/Jeans cosmological perturbation domains in exact rational arithmetic (5 universal passes, 2 marginal witnesses, 15 violations, 0 unknown), catching a negative Schur complement at (2.827, 0) missed by 16^2, 32^2 and 64^2 cell-center grids, while bounding the 14-bin Theil-Sen radial-acceleration slope inside [13/22, 16/21] under three arbitrary replacements (31.9x lower worst-case drift than WLS at 25% corruption).",
+      "key_invariant": "22/22 continuous-box verdicts with 0 unknown; Schur violation at (2.827, 0); 31.9x lower robust drift (0.209 vs 6.667)",
+      "why_it_matters": "Separates mathematically guaranteed perturbation stability from grid artefacts and uses Holm-corrected permutations (m = 90) to show honestly that survey dependence still leaves power versus Hill acceleration laws unresolved.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "44.5k cells/s (GMP)",
+        "mutants_killed": null,
+        "oracle_type": "exact-Q + C11/GMP + Holm permutations"
+      },
+      "tags": [
+        "cosmology",
+        "aest",
+        "radial-acceleration",
+        "robust-statistics"
+      ]
+    },
+    {
+      "id": "reduced-1d-plasma-transport-boxes",
+      "date": "2026-12-13",
+      "title": "Exact Schur-Cohn and Sturm Certification for Reduced 1D Plasma Transport",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/continuum",
+      "pr_or_url": "https://github.com/Foundation-0/continuum/pull/51",
+      "status": "Open PR",
+      "domain": "Physics & Geometry",
+      "summary": "In a reduced 1D finite-volume plasma transport model at step h = 3/4, both families pass the box centre, all 128 corners and 16^2/32^2/64^2 grids while interior witnesses break Mode 3 with p(-1) = -6583/524288; certifies the sharp step 64/231 (spectral radius < 31/32), brackets the L-to-H fold at 7*sqrt(7/3)/2, and separates three roots from one across C^1 join loads 16/3 +/- 2^-54 that collapse to a single binary64 float.",
+      "key_invariant": "1,048,576 exact boxes certified; C^1 join loads 16/3 +/- 2^-54 collapse in binary64 yet flip root count 3 vs 1",
+      "why_it_matters": "Pinpoints how sub-ULP rounding at transport-barrier joins masks bifurcation multiplicity; explicitly scoped to the reduced 1D model with no reactor-forecast claim.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "17.37M boxes/s",
+        "mutants_killed": null,
+        "oracle_type": "exact-Q + C11/ASan"
+      },
+      "tags": [
+        "plasma-transport",
+        "schur-cohn",
+        "sturm-sequences",
+        "bifurcations"
+      ]
+    },
+    {
+      "id": "two-transit-ephemeris-bands",
+      "date": "2026-12-13",
+      "title": "Continuous Two-Transit Ephemeris Bands and Permutation-Calibrated Period Recovery",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/astr0",
+      "pr_or_url": "https://github.com/Foundation-0/astr0/pull/12",
+      "status": "Open PR",
+      "domain": "Physics & Geometry",
+      "summary": "Across a controlled four-year two-transit gap, exact continuous interval sweeping isolates both surviving period bands in [110, 400] d (8-cycle and 4-cycle windows) where uniform 10k, 50k and 100k grids hit 0 nodes, catches a cycle-10,000 fold inside 1/10 d by 10^-11 d that binary64 places outside, and achieves 26/32 Transit and 32/32 RV period recovery with 0 false alarms under 25% corruption via Holm-calibrated Huber scoring (versus 1/32 BLS and 0/32 Lomb-Scargle).",
+      "key_invariant": "0/100,001 uniform grid hits vs 2/2 exact interval bands; 26/32 Transit & 32/32 RV recovery with 0 false alarms",
+      "why_it_matters": "Demonstrates why long-baseline sparse transit searches need continuous interval contact sweeping rather than fixed period grids; strictly scoped to controlled synthetic injections with no archive-candidate claim.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "1.97M scans/s",
+        "mutants_killed": null,
+        "oracle_type": "exact-Q + C11/ASan + Holm permutations"
+      },
+      "tags": [
+        "exoplanets",
+        "ephemeris",
+        "interval-sweeping",
+        "robust-statistics"
+      ]
+    },
+    {
+      "id": "zero-log-multiplicative-farkas-dsi",
+      "date": "2026-11-21",
+      "title": "Zero-Log Multiplicative Quotient-LP Sheaf Obstructions and 4-Ray Dyadic Farkas Cone",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/fractals",
+      "pr_or_url": "https://github.com/Foundation-0/fractals/pull/60",
+      "status": "Merged",
+      "domain": "Physics & Geometry",
+      "summary": "Replaces floating-point log-log slope fits with pure big-integer cross-multiplied Farkas dual certificates that refute global power-law scaling across multi-scale windows without logarithms, and proves the complete monotone-slope obstruction cone on m = 4 dyadic grids is generated by {(1,0), (0,1), (2,1), (1,2)} with 500/500 exact agreement against independent Fourier-Motzkin elimination.",
+      "key_invariant": "Complete m = 4 dyadic Farkas generator set {(1,0), (0,1), (2,1), (1,2)} (500/500 exact Fourier-Motzkin match)",
+      "why_it_matters": "Turns visual power-law and discrete-scale-invariance claims into falsifiable, logarithm-free integer certificates on main, including 18 non-local obstructions invisible to pairwise slope checks.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": null,
+        "mutants_killed": null,
+        "oracle_type": "exact-Z + Fourier-Motzkin"
+      },
+      "tags": [
+        "scaling-laws",
+        "farkas-duality",
+        "quotient-lp",
+        "fractals"
+      ]
+    },
+    {
+      "id": "600-cell-2i-spherical-codebook",
+      "date": "2026-12-13",
+      "title": "Exact 600-Cell (2I) Spherical 11-Design 4D Codebook and Covering-Radius Correction",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/siliquant",
+      "pr_or_url": "https://github.com/Moissanite-Labs/siliquant/pull/157",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Certifies all 120 vertices of the binary icosahedral group 2I in exact Z[sqrt(5)] pairs (a + b*sqrt(5))/4: all mixed spherical moments match S^3 through degree 11 and first diverge at degree 12 (133/4096 vs 132/4096), all 600 regular tetrahedral Voronoi holes prove worst-case squared covering cosine (7 + 3*sqrt(5))/16 (~22.24 deg, correcting the edge-midpoint (5 + sqrt(5))/8 figure), and exact integer tie tests fix a binary64 1-ULP split on (9, -9, 9, 1).",
+      "key_invariant": "Exact 11-design in Z[sqrt(5)]; tetrahedral covering cos^2 = (7 + 3*sqrt(5))/16; dual-shell 2I MSE 0.00041 vs int2 0.08193 on heavy-tail blocks",
+      "why_it_matters": "Provides a kernel-checked 2.000 bpw 4D spherical codebook that beats uniform int2 on correlated and heavy-tailed blocks while honestly recording that unrotated int2 retains lower MSE on isotropic Gaussian nulls (0.02778 vs 0.03445).",
+      "verification": {
+        "lean_theorems": 41,
+        "lean_pure_init": true,
+        "c11_throughput": "435.4M checks/s",
+        "mutants_killed": "72/72",
+        "oracle_type": "Pure-Init Lean 4 + exact-Q(sqrt(5)) + C11/ASan"
+      },
+      "tags": [
+        "quantisation",
+        "600-cell",
+        "spherical-design",
+        "codebooks",
+        "lean4"
+      ]
+    },
+    {
+      "id": "dual-loop-birkhoff-gdn-certs",
+      "date": "2026-12-13",
+      "title": "Dual-Loop Tied Calibration, 4-Stream Birkhoff Mixing and Gated-Delta Error Feedback",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/siliquant",
+      "pr_or_url": "https://github.com/Moissanite-Labs/siliquant/pull/156",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Proves that calibrating a weight-tied recurrent layer under the joint two-pass Hessian H_0 + gamma H_1 + aI cuts rollout MSE by 46.08% at 2 bits (337/1024 vs 625/1024) and 71.11% at 3 bits (65/1024 vs 225/1024, 0% on matched isotropic control), shows doubly-stochastic Birkhoff projection eliminates an eight-pass 1.066737 quantised mixing gain, and cuts gated-delta store-time drift 47x (47/64 -> 1/64).",
+      "key_invariant": "Dual-loop rollout MSE -46.08% (2b) & -71.11% (3b); Birkhoff unit gain restored; GDN limiting drift 47/64 -> 1/64",
+      "why_it_matters": "Quantifies the exact error-amplification penalty when a quantised layer feeds its own next pass and proves three algebraic stabilisers in Pure-Init Lean 4 over exact synthetic fixtures.",
+      "verification": {
+        "lean_theorems": 38,
+        "lean_pure_init": true,
+        "c11_throughput": "39.35M cases/s",
+        "mutants_killed": null,
+        "oracle_type": "Pure-Init Lean 4 + exact-Q + C11/ASan"
+      },
+      "tags": [
+        "looped-transformers",
+        "birkhoff-polytope",
+        "quantisation",
+        "lean4"
+      ]
+    },
+    {
+      "id": "loopsplit-birkhoff-doorbell-braid",
+      "date": "2026-12-13",
+      "title": "Unified LoopSplit, Dual-Loop, Birkhoff and Epoch-Doorbell Rollout Braid",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/hone",
+      "pr_or_url": "https://github.com/Moissanite-Labs/hone/pull/16",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Binds untied per-loop cache indexing, dual-pass Hessian calibration (positive-definite integer minors [168, 24944, 3129984, 302266624]), a 4x4 doubly-stochastic integer mixer (denominator 131,072, zero row/column margin) and epoch-keyed slot doorbells into a single 24-byte header, cutting rollout SSE by +76.56% (87575/16384 -> 1283/1024, beating doorbell-only +63.72% and single-pass +68.63%) with 0 modulo head mispairs against 30 contiguous.",
+      "key_invariant": "Rollout SSE reduced 67047/87575 (+76.56%) inside one 24-byte per-layer certificate; 0 modulo head mispairs",
+      "why_it_matters": "Demonstrates constructive synergy rather than destructive interference when four loop-layer guards are composed into one cache-resident layout, audited strictly on synthetic exact-rational fixtures.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "604.4M checks/s",
+        "mutants_killed": "60/60",
+        "oracle_type": "exact-Q + C11/ASan"
+      },
+      "tags": [
+        "looped-layers",
+        "kv-cache",
+        "birkhoff-mixing",
+        "braiding"
+      ]
+    },
+    {
+      "id": "holoemit-ir-to-ptx-lift",
+      "date": "2026-12-04",
+      "title": "Pure-Init Lean 4 Tier-1/Tier-2 IR-to-PTX Lift with Zero-Spill Verification",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/holoemit",
+      "pr_or_url": "https://github.com/Moissanite-Labs/holoemit/pull/3",
+      "status": "Merged",
+      "domain": "Efficient Computing",
+      "summary": "Extends the HoloEmit intermediate representation to 19 scalar operations lowered to 21 PTX instruction constructors, formalising exact two's-complement .s32 arithmetic, clamp-to-32 shift semantics, quantised scale-shift lowering and zero-register-spill schedules across 107 Pure-Init Lean 4 theorems merged on main.",
+      "key_invariant": "19 scalar IR ops -> 21 PTX instruction constructors verified semantics-preserving and zero-spill (107/107 theorems)",
+      "why_it_matters": "Proves low-level integer quantisation lowering directly inside a zero-dependency Lean 4 kernel rather than trusting hand-written assembly templates.",
+      "verification": {
+        "lean_theorems": 107,
+        "lean_pure_init": true,
+        "c11_throughput": null,
+        "mutants_killed": null,
+        "oracle_type": "Pure-Init Lean 4"
+      },
+      "tags": [
+        "verified-compilers",
+        "ptx",
+        "low-bit-kernels",
+        "lean4"
+      ]
+    },
+    {
+      "id": "holoemit-zero-lut-e8-kernels",
+      "date": "2026-12-12",
+      "title": "Zero-LUT E8 Integer Dot-Product and 600-Cell+8 Emitter in Pure-Init Lean 4",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/holoemit",
+      "pr_or_url": "https://github.com/Moissanite-Labs/holoemit/pull/4",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Uses even-scale block centering (N = 2^bits) so E8 coordinate-sum parity mod 4 collapses to a single per-block bit, emitting zero-LUT 144-byte SQ4_E8Y and 84-byte SQ2_E8Y integer kernels for AVX-512 and PTX dp4a alongside a 1-byte 600-cell+8 spherical decoder (1 KiB Q14 table), hitting 0 ULP mismatch across 10,240 blocks per width at 7.143 Gweights/s (SQ4) and 5.374 Gweights/s (SQ2) single-threaded.",
+      "key_invariant": "0 ULP across 10,240 blocks and 256 directions; 7.143 Gweights/s (SQ4) & 5.374 Gweights/s (SQ2) with 0 stack spills",
+      "why_it_matters": "Eliminates lookup-table memory bottlenecks for lattice-quantised matrix-vector products while proving bounded unique recovery and fold-order equivalence up to the allocated IR schedule.",
+      "verification": {
+        "lean_theorems": 154,
+        "lean_pure_init": true,
+        "c11_throughput": "7.14 Gweights/s",
+        "mutants_killed": "137/137",
+        "oracle_type": "Pure-Init Lean 4 + C11/AVX-512/ASan"
+      },
+      "tags": [
+        "e8-lattice",
+        "avx-512",
+        "ptx",
+        "verified-compilers",
+        "lean4"
+      ]
+    },
+    {
+      "id": "s3-minimax-covering-600cell-saturation",
+      "date": "2026-12-12",
+      "title": "Universal S^3 Minimax Covering Constants and 600-Cell Coxeter-Few-Rogers Saturation",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/hone",
+      "pr_or_url": "https://github.com/Moissanite-Labs/hone/pull/7",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Proves universally over the natural numbers via Weyl-chamber reduction in Pure-Init Lean 4 that the 48-vector F4 codebook drops globally to worst-case squared alignment (3 + 2*sqrt(2))/8 (~0.728553), whereas the 120-vertex 600-cell achieves (7 + 3*sqrt(5))/16 (~0.856763) and saturates the 3-sphere Coxeter-Few-Rogers simplex bound analytically at 120/120 with zero slack, alongside an exact 67,571-byte row-tail padding audit.",
+      "key_invariant": "F4 global minimax (3 + 2*sqrt(2))/8; 600-cell minimax (7 + 3*sqrt(5))/16 saturating Coxeter-Few-Rogers at 120/120",
+      "why_it_matters": "Replaces sample-based codebook benchmarks with worst-case universal spherical guarantees and separates E8 granular shaping gain (929/1080) from rate-padding overhead.",
+      "verification": {
+        "lean_theorems": 116,
+        "lean_pure_init": true,
+        "c11_throughput": null,
+        "mutants_killed": null,
+        "oracle_type": "Pure-Init Lean 4 + exact-Q"
+      },
+      "tags": [
+        "sphere-covering",
+        "600-cell",
+        "f4-root-system",
+        "lean4"
+      ]
+    },
+    {
+      "id": "cayley-expander-streaming-state",
+      "date": "2026-12-12",
+      "title": "26-Byte Non-Abelian Cayley Expander Streaming State and Parallel Hybrid Scan",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/hone",
+      "pr_or_url": "https://github.com/Moissanite-Labs/hone/pull/12",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Uses compact non-abelian alternating-group streaming states (26 B A_8 and 28 B A_12, bias <= 1/4) to achieve 0/32,640 swap and substitution collisions at 3.77 ns/byte in C11 and 99.31% out-of-distribution accuracy (+57.64 pp over CRC16), while scoping the 3-seed OOD comparison honestly (142/144 for A_8 vs 129/144 for matched-width byte-wise FNV16 and 70/144 for word-injected FNV16).",
+      "key_invariant": "26 B A_8 state: 0/32,640 swap/substitution collisions at 3.77 ns/byte; 142/144 vs 129/144 byte-wise FNV16",
+      "why_it_matters": "Shows how non-commutativity in tiny finite permutation groups breaks order-blind hash collisions in constant memory while keeping the fair byte-wise baseline front and centre.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "3.77 ns/byte",
+        "mutants_killed": null,
+        "oracle_type": "exact-Q + C11/ASan + empirical OOD"
+      },
+      "tags": [
+        "cayley-expanders",
+        "streaming-state",
+        "associative-scan",
+        "c11"
+      ]
+    },
+    {
+      "id": "mla-rope-softmax-gauge-algebra",
+      "date": "2026-12-12",
+      "title": "Pure-Init Lean 4 MLA-RoPE Non-Commutativity and Online-Softmax Gauge Algebra",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/hone",
+      "pr_or_url": "https://github.com/Moissanite-Labs/hone/pull/10",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Formalises across 115 public zero-axiom Pure-Init Lean 4 theorems why naive post-projection rotary embeddings break static query-absorption in Multi-Head Latent Attention, and proves exact gauge-carrying multi-tile fold invariance for streaming split-K online softmax accumulators.",
+      "key_invariant": "115/115 zero-axiom public Lean 4 theorems certifying MLA-RoPE obstruction and multi-tile online-softmax gauge invariance",
+      "why_it_matters": "Turns subtle attention-fusion algebraic bugs (broken query absorption and asymmetric tile-merge rescaling) into machine-checked invariants before kernel implementation.",
+      "verification": {
+        "lean_theorems": 115,
+        "lean_pure_init": true,
+        "c11_throughput": null,
+        "mutants_killed": null,
+        "oracle_type": "Pure-Init Lean 4"
+      },
+      "tags": [
+        "attention",
+        "mla",
+        "rope",
+        "online-softmax",
+        "lean4"
+      ]
+    },
+    {
+      "id": "loop-eviction-doorbells-two-plane-smem",
+      "date": "2026-12-13",
+      "title": "Epoch-Keyed Loop-Pass Eviction Doorbells, Two-Plane Shared Memory and Depth Mixing",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/silikernels",
+      "pr_or_url": "https://github.com/Moissanite-Labs/silikernels/pull/30",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Demonstrates that shared spill addressing passes 654 single-pass traces and 28,928 two-request prefixes before failing on request five across two passes; epoch-keyed doorbells cut 124,705 shared-address errors across 251,328 reads to 0 (rejecting 65,536-epoch replays), two-plane shared memory eliminates 4/8-way bank conflicts across 1,728 warps (32/32 distinct banks), and depth mixing adds 11/256 (4.30%) arithmetic overhead (+58.45% MSE on decaying synthetic recall, honestly pruned at -54.44% on stale features).",
+      "key_invariant": "124,705 -> 0 cross-pass spill aliasing errors; 32/32 distinct shared-memory banks; 75/75 fault injections caught",
+      "why_it_matters": "Isolates multi-pass cache aliasing bugs that pass short unit traces and enforces adversarial non-vacuity across cache, warp-dispatch and depth-mixing guards on CPU reference models.",
+      "verification": {
+        "lean_theorems": 35,
+        "lean_pure_init": true,
+        "c11_throughput": "63.61M checks/s",
+        "mutants_killed": "75/75",
+        "oracle_type": "Pure-Init Lean 4 + exact-Q + C11/ASan"
+      },
+      "tags": [
+        "kv-eviction",
+        "shared-memory",
+        "looped-inference",
+        "lean4"
+      ]
+    },
+    {
+      "id": "sub3bit-weight-kv-pruning-audit",
+      "date": "2026-12-12",
+      "title": "Matched-Budget Sub-3-Bit Weight and 2-Bit KV Pruning Audit (Honest Negative Boundary)",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/siliquant",
+      "pr_or_url": "https://github.com/Moissanite-Labs/siliquant/pull/155",
+      "status": "Open PR",
+      "domain": "Efficient Computing",
+      "summary": "Audits stacked pre-rotation outlier peeling and Hadamard transforms at an exact matched bit budget (12292417/4203594 bpw weights, 12365/4608 sealed bpe KV) on a 135M-parameter transformer replay: although pre-peeling lowers D4 perplexity by 26.1% and Hadamard + pre-peel wins on 2,400-token warm-up prompts (80.798 vs 96.934 PPL), no peeled or rotated arm beats the simpler Wishart-weighted + recalibrated Centered KIVI baseline (95.355 PPL, 1.570 KL, 42.56% Top-1, 273.6 ns C11 decode vs 641-819 ns).",
+      "key_invariant": "Wishart + recalibrated Centered KIVI holds 95.355 PPL at 273.6 ns decode against 641-819 ns rotated/peeled stacks",
+      "why_it_matters": "Records a clean negative result so engineering does not pay a 2.3x-3.0x decode latency tax for operator stacks that fail to dominate universally at matched bit rates.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "273.6 ns/decode",
+        "mutants_killed": null,
+        "oracle_type": "exact-Q + C11/ASan + matched-budget replay"
+      },
+      "tags": [
+        "quantisation",
+        "negative-result",
+        "kv-cache",
+        "ablation"
+      ]
+    },
+    {
+      "id": "crnt-three-equilibrium-certificates",
+      "date": "2026-12-13",
+      "title": "Exact CRNT Three-Equilibrium Descartes/Sturm Certificates and 10^-8 Cusp Trap",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/continuum",
+      "pr_or_url": "https://github.com/Foundation-0/continuum/pull/54",
+      "status": "Open PR",
+      "domain": "Systems & Control",
+      "summary": "Certifies bistable three-equilibrium mass-action reaction networks via exact integer Descartes, Sturm and Routh-Hurwitz bridges alongside Feinberg's deficiency-zero uniqueness obstruction; exhibits a closed Schlogl-type switch at epsilon = 10^-8 whose monic discriminant sits below 2^-52 (exact 10000000200000001/10^32 > 0) so binary64 Sturm counts one positive root where exact arithmetic certifies three.",
+      "key_invariant": "Cusp cubic [-400000002, 800000003, -500000001, 100000000]: exact 3 positive roots vs binary64 count 1; 0 false bistable certs on deficiency-0 nulls",
+      "why_it_matters": "Closes a silent binary64 root-counting failure right beside chemical reaction bistability cusps and backs the integer core with 20 Pure-Init Lean 4 theorems and a ~309M checks/s C11 `__int128` verifier.",
+      "verification": {
+        "lean_theorems": 20,
+        "lean_pure_init": true,
+        "c11_throughput": "309M checks/s",
+        "mutants_killed": "64/64",
+        "oracle_type": "Pure-Init Lean 4 + exact-Q + C11/ASan"
+      },
+      "tags": [
+        "reaction-networks",
+        "bistability",
+        "sturm-sequences",
+        "descartes",
+        "lean4"
+      ]
+    },
+    {
+      "id": "switching-cycle-lyapunov-dyadic-inertia",
+      "date": "2026-12-13",
+      "title": "Switching-Cycle Poincare Enclosure, Common-Lyapunov Farkas Dual and Dyadic Inertia",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/spectral-inertia",
+      "pr_or_url": "https://github.com/Foundation-0/spectral-inertia/pull/5",
+      "status": "Open PR",
+      "domain": "Systems & Control",
+      "summary": "For a three-neuron linear-threshold system whose 8 modes are all Hurwitz (cubic Routh margin 52881/4000), exhibits a Farkas dual witness excluding any common strict quadratic Lyapunov function and encloses the periodic orbit via an independent rational Poincare contraction (r = 10^-9, ||DP||_inf <= 0.619993747, T in [1.880632320826, 1.880632560826]), while certifying 41- and 64-tile dyadic inertia covers that catch an interior det H = -1/262144 missed by 5,376 grid checks.",
+      "key_invariant": "All 8 modes Hurwitz yet exact Poincare cycle certified (||DP||_inf <= 0.62) and common quadratic Lyapunov excluded by Farkas dual",
+      "why_it_matters": "Proves constructively why per-mode Hurwitz stability cannot guarantee switched-system stability and certifies complex-Hermitian inertia regions at 557.7M tiles/s without grid blind spots.",
+      "verification": {
+        "lean_theorems": 65,
+        "lean_pure_init": true,
+        "c11_throughput": "557.7M tiles/s",
+        "mutants_killed": null,
+        "oracle_type": "Pure-Init Lean 4 + exact-Q + C11/ASan"
+      },
+      "tags": [
+        "switched-systems",
+        "lyapunov",
+        "poincare-map",
+        "spectral-inertia",
+        "lean4"
+      ]
+    },
+    {
+      "id": "stack-reduction-modular-shift-certs",
+      "date": "2026-12-13",
+      "title": "Exact Stack-Reduction Invariants and Modular-Shift Divergence Beyond Sweep 4,096",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/verge",
+      "pr_or_url": "https://github.com/Foundation-0/verge/pull/16",
+      "status": "Open PR",
+      "domain": "Systems & Control",
+      "summary": "Constructs three modular-shift rules that agree identically across 4,096 sweeps before diverging at sweep 4,097 into halting, return or an unbounded odd loop (verified through h = 65,536), showing how binary64 rounds 2 * 2^52 + 1 to even 2^53 and uint64 wrap maps 4 * 2^62 + 1 to 1, both turning unbounded loops into false halts; the exact certificate compiler accepts 138/138 valid proofs and rejects 203/203 invalid or corrupted ones.",
+      "key_invariant": "Agreement through sweep 4,096 -> divergence at 4,097; 138/138 valid accepted & 203/203 invalid rejected",
+      "why_it_matters": "Exposes both finite-prefix simulation blindness and fixed-width arithmetic wraparound in automated termination checking, strictly scoped to self-contained benchmark families.",
+      "verification": {
+        "lean_theorems": 33,
+        "lean_pure_init": true,
+        "c11_throughput": "99.2M transitions/s",
+        "mutants_killed": "203/203",
+        "oracle_type": "Pure-Init Lean 4 + exact-Q + C11/ASan"
+      },
+      "tags": [
+        "termination",
+        "stack-reduction",
+        "modular-arithmetic",
+        "lean4"
+      ]
+    },
+    {
+      "id": "quantised-ssm-elastic-systolic-co-cert",
+      "date": "2026-12-13",
+      "title": "Co-Certified Quantised SSM Stability, Karp Elastic Systolic Rate and Q15 Writeback",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/hone",
+      "pr_or_url": "https://github.com/Moissanite-Labs/hone/pull/15",
+      "status": "Open PR",
+      "domain": "Systems & Control",
+      "summary": "Nine constructed 4/6/8-bit state-space blocks pass 48,384 grid checks yet hit interior Schur-Cohn instabilities with peak spectral radii 1 + (4, 2, 1)/2^35, repaired minimally to 1 - 2^-24 on frozen blocks; on the coupled elastic systolic schedules, all 4,096 initial ticks fire before the first missed issue at tick 4,096, obeying the exact Karp deficit law D(d, b) = 4096 + 2 + (3/2)db while exact C11 replay hits 0 ULP across 414,084 Q15 and affine outputs.",
+      "key_invariant": "48,384 grid passes vs interior rho = 1 + (4,2,1)/2^35; exact systolic credit law D(d,b) = 4096 + 2 + (3/2)db",
+      "why_it_matters": "Joins numerical recurrent-block stability, hardware backpressure rate deficits and exact fixed-point writeback inside one co-verified model, while honestly noting that alternating a repaired block and its transpose can still expand.",
+      "verification": {
+        "lean_theorems": 103,
+        "lean_pure_init": true,
+        "c11_throughput": "60.30M checks/s",
+        "mutants_killed": null,
+        "oracle_type": "Pure-Init Lean 4 + exact-Q + C11/ASan"
+      },
+      "tags": [
+        "state-space-models",
+        "systolic-arrays",
+        "karp-cycle-ratio",
+        "schur-cohn",
+        "lean4"
+      ]
+    },
+    {
+      "id": "ultrametric-quantisation-regret-certs",
+      "date": "2026-12-13",
+      "title": "Exact Ultrametric Prefix-Tree Quantisation and Finite-Resolution Minimax Regret",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/continuum",
+      "pr_or_url": "https://github.com/Foundation-0/continuum/pull/52",
+      "status": "Open PR",
+      "domain": "Systems & Control",
+      "summary": "Certifies idempotent clopen quantisers (Q_r^2 = Q_r), pairwise unit-separated measures with W_1 decaying to 2^-64, and exact minimax regret 1/2 on finite p-adic prefix trees (p = 2, 3, 5) where binary64 collapses 1/2 +/- 2^-55 to 1/2 and misreports distortion by 16x; across 16 paired trials (Holm p = 3/8192), prefix quantisation beats Euclidean Lloyd and spherical baselines on tree/mixed panels (0.0625, 0.1494) while honestly triggering a kill on clustered controls (0.1945 vs 0.0170).",
+      "key_invariant": "Idempotent Q_r^2 = Q_r; exact regret 1/2 where binary64 misreports d_hat by 16x; Holm p = 3/8192 on tree/mixed panels",
+      "why_it_matters": "Maps the exact regime boundary between ultrametric hierarchical quantisation and Euclidean clustering rather than claiming universal tree advantage.",
+      "verification": {
+        "lean_theorems": 29,
+        "lean_pure_init": true,
+        "c11_throughput": "87.0M certs/s",
+        "mutants_killed": null,
+        "oracle_type": "Pure-Init Lean 4 + exact-Q + C11/ASan"
+      },
+      "tags": [
+        "ultrametric",
+        "p-adic",
+        "quantisation",
+        "minimax-regret",
+        "lean4"
+      ]
+    },
+    {
+      "id": "karp-systolic-metric-routing-sampling",
+      "date": "2026-12-13",
+      "title": "Matched-Null Metric Routing, Elastic Systolic Karp Deficits and Exact Sampling Guards",
+      "org": "Moissanite-Labs",
+      "repo": "Moissanite-Labs/silikernels",
+      "pr_or_url": "https://github.com/Moissanite-Labs/silikernels/pull/29",
+      "status": "Open PR",
+      "domain": "Systems & Control",
+      "summary": "Separates tree, circular and adaptive-mixture 5-bit routing under matched synthetic nulls (Holm p = 36/10001), catches elastic 4-cell systolic ring rate deficits (M/D = 4100/4101 and 8196/8199) whose first missed issue waits until tick 4,096 or 8,192, and eliminates 912 binary32/bfloat16 speculative-sampling boundary errors per 8,192-draw grid down to 0/20,480 under an exact rational guard.",
+      "key_invariant": "Karp catches M/D = 4100/4101 before tick 4,096 stall; exact sampling guard cuts 912 boundary errors to 0/20,480",
+      "why_it_matters": "Shows how a 1/4101 cyclic backpressure shortfall survives 4,096-tick hardware simulations and how floating-point acceptance caps leak systematic false accepts and rejects in speculative decoding.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "486.21M decisions/s",
+        "mutants_killed": null,
+        "oracle_type": "exact-Q + C11/ASan + Holm permutations"
+      },
+      "tags": [
+        "systolic-arrays",
+        "speculative-sampling",
+        "metric-routing",
+        "karp-cycle-ratio"
+      ]
+    },
+    {
+      "id": "modulo-adc-phase-so3-alignment",
+      "date": "2026-12-12",
+      "title": "Fault-Tolerant Modulo-ADC Phase Unwrapping and Crease-Free Two-Chart SO(3) Alignment",
+      "org": "aska-physical",
+      "repo": "aska-physical/optifab",
+      "pr_or_url": "https://github.com/aska-physical/optifab/pull/34",
+      "status": "Open PR",
+      "domain": "Materials & Physical",
+      "summary": "Reconstructs quartic interferometric wavefronts across 240 noisy phase-shift frames at 0.000297 rad RMSE with 0 tears, holding 0.000325 rad RMSE, 0% tears and 100% exact integer fringe orders under 25% dead/spiked/clustered pixel corruption at 104.7 fps (vs 3.15-5.154 rad baselines); pairs this with a smooth two-chart hinged SO(3) alignment cutting off-axis seam jumps from 0.474433 to 7.22e-14 (condition bound kappa_2 < sqrt(8), 19.4-33.1x faster than vectorised Kabsch).",
+      "key_invariant": "0.000325 rad RMSE & 0% tears under 25% pixel corruption (104.7 fps); SO(3) seam jump 0.474433 -> 7.22e-14",
+      "why_it_matters": "Removes branch-cut tears in modulo optical metrology and eliminates half-turn singularities in mirror-frame alignment while recording the explicit ambiguity where opposite quarter-turn slopes fit different 25% fault masks.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "104.7 fps",
+        "mutants_killed": null,
+        "oracle_type": "exact-Q + C11/ASan + empirical frames"
+      },
+      "tags": [
+        "optical-metrology",
+        "phase-unwrapping",
+        "so3-alignment",
+        "modulo-adc"
+      ]
+    },
+    {
+      "id": "cayley-schur-zero-pi-qubit-circuits",
+      "date": "2026-12-06",
+      "title": "Exact Q[i] Cayley-Schur Scattering and 0-pi Superconducting Qubit Decoupling",
+      "org": "aska-physical",
+      "repo": "aska-physical/optifab",
+      "pr_or_url": "https://github.com/aska-physical/optifab/pull/31",
+      "status": "Open PR",
+      "domain": "Materials & Physical",
+      "summary": "Lifts exact rational Thomson-Schur resistor-network certification to the Gaussian rationals Q[i], kernel-checking lossless reactance, multiport power-wave Cayley scattering, Foster pole residues and 0-pi superconducting qubit fabrication-mismatch leakage across 225 zero-axiom Pure-Init Lean 4 theorems with a zero-shared-code exact-Q[i] oracle.",
+      "key_invariant": "225/225 zero-axiom Pure-Init Lean 4 theorems certifying exact Q[i] multiport scattering and 0-pi decoupling",
+      "why_it_matters": "Replaces floating-point cryogenic microwave scattering approximations with exact Gaussian-rational certificates that bound mismatch-induced leakage directly from circuit parameters.",
+      "verification": {
+        "lean_theorems": 225,
+        "lean_pure_init": true,
+        "c11_throughput": null,
+        "mutants_killed": null,
+        "oracle_type": "Pure-Init Lean 4 + exact-Q[i]"
+      },
+      "tags": [
+        "superconducting-qubits",
+        "cayley-schur",
+        "gaussian-rationals",
+        "lean4"
+      ]
+    },
+    {
+      "id": "brillouin-3torus-prestress-gram-sos",
+      "date": "2026-12-12",
+      "title": "Continuous 3D Brillouin 3-Torus Prestress Stability, Masked Gram-SOS and Exact-Q LP",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/verge",
+      "pr_or_url": "https://github.com/Foundation-0/verge/pull/15",
+      "status": "Open PR",
+      "domain": "Materials & Physical",
+      "summary": "Certifies continuous 3D Brillouin 3-torus prestress stability with 0/120 false-stable verdicts while catching 25/25 irrational-wavevector Bloch instabilities missed by discrete 4^3 grids, cuts 2D masked Gram-SOS certificate size by 5.91x (656 B) at 10.8x speed with a sharp degree-1 obstruction, and solves 100/100 exact-Q prestress LP / cable LCP instances in 0.66-0.77 ms where float64 HiGHS fails on 45/60 high-contrast instances above 2^53.",
+      "key_invariant": "0/120 false-stable verdicts (25/25 irrational Bloch instabilities caught); 5.91x smaller masked Gram-SOS; 100/100 exact-Q LP vs 15/60 HiGHS",
+      "why_it_matters": "Proves that periodic truss and metamaterial stability cannot rely on coarse Brillouin-zone sampling or floating-point simplex solvers under high stiffness contrast.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "0.66 ms/LP",
+        "mutants_killed": null,
+        "oracle_type": "exact-Q + C11/ASan"
+      },
+      "tags": [
+        "metamaterials",
+        "bloch-stability",
+        "gram-sos",
+        "exact-lp"
+      ]
+    },
+    {
+      "id": "double-bridge-cfrp-bloch-stability",
+      "date": "2026-12-12",
+      "title": "Double-Bridge CFRP Truss Stiffness Gains and Whole-Zone Bloch Buckling Certification",
+      "org": "aska-physical",
+      "repo": "aska-physical/fibral-rigidity",
+      "pr_or_url": "https://github.com/aska-physical/fibral-rigidity/pull/12",
+      "status": "Open PR",
+      "domain": "Materials & Physical",
+      "summary": "At matched volume fraction (rho_bar = 1/20, V_f = 3/5), 57-bar isotropic and 51-bar two-tier double-bridge trusses beat six-tie controls by > (8.4%, 14.9%, 15.0%) and > (10.4%, 1.3%, 31.7%) in bulk, shear and prestress metrics while inverse-secant bounds lift the fourth eigenvalue floor from 1/100 to 149/12400; over the Bloch zone at e = 1/1024, 8^3, 16^3 and 32^3 discrete grids all stay strictly positive (>= 7/589824) yet exact phase (51/149, 140/149) reveals D_zz = -8987825/7621514496.",
+      "key_invariant": "57-bar & 51-bar double-bridge gains > 8.4-31.7%; negative Bloch mode D_zz = -8987825/7621514496 missed by 32^3 grid",
+      "why_it_matters": "Transfers the double-bridge geometry directly into lightweight structural lattices while catching hidden off-grid buckling modes; pin clearance and collective failure stay explicitly outside the idealised pin-joint scope.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "192.4k designs/s",
+        "mutants_killed": null,
+        "oracle_type": "exact-Q + C11/ASan"
+      },
+      "tags": [
+        "cfrp-trusses",
+        "bloch-buckling",
+        "structural-mechanics",
+        "exact-rational"
+      ]
+    },
+    {
+      "id": "masonry-vault-kern-snap-through",
+      "date": "2026-12-13",
+      "title": "Continuous Seven-Parameter Masonry Vault Kern and Snap-Through Screening",
+      "org": "aska-physical",
+      "repo": "aska-physical/funi-floors",
+      "pr_or_url": "https://github.com/aska-physical/funi-floors/pull/14",
+      "status": "Open PR",
+      "domain": "Materials & Physical",
+      "summary": "Over a seven-parameter fabrication box (L, f, t, eta, delta, mu, fc), the nominal vault design, all 128/128 corners and three discrete grids pass, yet an interior point at x/L = 5/24 exceeds the middle-third kern by exact 1/300 mm while crossing the first snap-through fold; exact continuous-box screening over 23,478 candidates trims 12,906 nominal passes down to 5,022 true box passes (-61.09%, exact 146/239) and 36 nondominated material/thrust designs.",
+      "key_invariant": "12,906 nominal passes -> 5,022 true continuous-box passes (-61.09%); interior kern violation e - t/6 = 1/300 mm missed by all 128 corners",
+      "why_it_matters": "Shows why corner-only tolerance checks over-certify thin compression vaults by more than 2.5x; strictly scoped to reduced rational 2D arch and rib models rather than 3D shell code approval.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "43.56M boxes/s",
+        "mutants_killed": null,
+        "oracle_type": "exact-Q + C11/ASan"
+      },
+      "tags": [
+        "masonry-vaults",
+        "structural-mechanics",
+        "tolerance-boxes",
+        "snap-through"
+      ]
+    },
+    {
+      "id": "exact-base60-zij-tables-copy-errors",
+      "date": "2026-12-13",
+      "title": "Exact Base-60 Zij Sine Tables and Controlled Copy-Error Isolation",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/bayt-al-hikma",
+      "pr_or_url": "https://github.com/Foundation-0/bayt-al-hikma/pull/32",
+      "status": "Open PR",
+      "domain": "Historical Science & Method",
+      "summary": "Isolates sin(3 deg) (minimal polynomial degree 16) and sin(1 deg) (degree 48) via exact rational Sturm and Krawczyk contraction (L = 49/40000 < 1/800), certifying 14 sexagesimal places where repeated binary64 extraction drops place ten from 18 to 17; across six derived 40-row tables under 25% substitutions (10,000 permutations, Holm 1/20), Huber recovers 54/60 corrupted rows with 0 false alarms against 174/180 false alarms for ordinary least squares.",
+      "key_invariant": "Exact base-60 sin(1 deg) = 0;01,02,49,43,11,14,44,16,26,18... (place 10 = 18 vs binary64 17); Huber 54/60 recovery, 0 FA",
+      "why_it_matters": "Establishes an exact base-60 reference oracle for classical astronomical tables and demonstrates why robust regression is required to isolate scribal substitutions without making claims about uninspected manuscripts.",
+      "verification": {
+        "lean_theorems": 0,
+        "lean_pure_init": false,
+        "c11_throughput": "26.13M rows/s",
+        "mutants_killed": null,
+        "oracle_type": "exact-Q + C11/ASan + Holm permutations"
+      },
+      "tags": [
+        "zij-tables",
+        "sexagesimal",
+        "history-of-science",
+        "robust-regression"
+      ]
+    },
+    {
+      "id": "al-kashi-cubic-contraction-lean",
+      "date": "2026-12-06",
+      "title": "Pure-Init Lean 4 Formalisation of Jamshid al-Kashi's 1427 CE Cubic Contraction",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/bayt-al-hikma",
+      "pr_or_url": "https://github.com/Foundation-0/bayt-al-hikma/pull/28",
+      "status": "Open PR",
+      "domain": "Historical Science & Method",
+      "summary": "Formalises Jamshid al-Kashi's 1427 CE fixed-point iteration T_{c,D}(x) = (x^3 + c)/D for sin(1 deg) from Risalat al-Watar wa-l-Jayb across 295 zero-axiom Pure-Init Lean 4 theorems, kernel-checking the exact rational difference factorisation u^3 - v^3 = (u - v)(u^2 + uv + v^2), Lipschitz contraction rho = 3B^2/D, literal D = 45 form and sexagesimal R = 60 digits (with a review note recording exact degree-16 algebraicity of sin(3 deg)).",
+      "key_invariant": "295/295 zero-axiom Pure-Init Lean 4 theorems certifying T(x) = (x^3 + c)/D contraction with rho = 3B^2/D",
+      "why_it_matters": "Reconstructs a 15th-century iterative numerical algorithm on its own algebraic terms with zero floating-point rounding or real-analysis axioms.",
+      "verification": {
+        "lean_theorems": 295,
+        "lean_pure_init": true,
+        "c11_throughput": null,
+        "mutants_killed": null,
+        "oracle_type": "Pure-Init Lean 4 + exact-Q"
+      },
+      "tags": [
+        "al-kashi",
+        "fixed-point-iteration",
+        "history-of-mathematics",
+        "lean4"
+      ]
+    },
+    {
+      "id": "sharaf-al-tusi-cubic-root-criteria",
+      "date": "2026-12-12",
+      "title": "Pure-Init Lean 4 Formalisation of Sharaf al-Din al-Tusi's Positive Cubic Root Criteria",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/bayt-al-hikma",
+      "pr_or_url": "https://github.com/Foundation-0/bayt-al-hikma/pull/30",
+      "status": "Open PR",
+      "domain": "Historical Science & Method",
+      "summary": "Classifies and isolates every positive rational root of x^3 + c = ax and x^3 + c = bx^2 directly over the natural numbers without real numbers or irrational maximisers via the homogeneous discriminant comparison 27 A C^2 vs 4 B^3 and dyadic bisection seeded at s = 3C/(2B), proved across 91 public zero-axiom Lean 4 theorems (99/99 Prop binders used) and cross-checked against an exact Sturm oracle over 1,080 cases.",
+      "key_invariant": "91/91 zero-axiom Lean 4 theorems: 27 A C^2 vs 4 B^3 classifies positive roots without R; exact cubic-Bregman scalar match verified across 15,876 pairs",
+      "why_it_matters": "Shows how a 12th-century algebraic maximisation criterion translates directly into constructive axiom-free Lean 4 and sharply bounds where its scalar polynomial identity stops transferring to higher-order Bregman divergences.",
+      "verification": {
+        "lean_theorems": 91,
+        "lean_pure_init": true,
+        "c11_throughput": null,
+        "mutants_killed": "11/11",
+        "oracle_type": "Pure-Init Lean 4 + exact-Q Sturm"
+      },
+      "tags": [
+        "al-tusi",
+        "cubic-equations",
+        "history-of-mathematics",
+        "lean4"
+      ]
+    },
+    {
+      "id": "exact-certificate-foundations-10",
+      "date": "2026-12-13",
+      "title": "Exact Certificate Foundations X: 1,364 Zero-Axiom Lean 4 Theorems Across Five Domains",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/ground0",
+      "pr_or_url": "https://github.com/Foundation-0/ground0/pull/41",
+      "status": "Merged",
+      "domain": "Historical Science & Method",
+      "summary": "Caps the ten-package Exact Certificate Foundations series merged on Ground Zero with 1,364 new zero-axiom Pure-Init Lean 4 theorems (bringing the ten-package series to 9,152 theorems) spanning Cayley/MXFP6/HQQ quantisation, ZeRO/FSDP/PPO/GAE/InfoNCE bounds, negative Pell/Legendre/Kummer/Morse/chip-firing arithmetic, electrochemistry/thermoelectrics/LMTD heat transfer, and Griffith-Irwin/Rosenthal/Cole-Cole mechanics.",
+      "key_invariant": "1,364/1,364 zero-axiom public Lean 4 theorems (6/6 leanchecker --fresh RC=0) completing the 9,152-theorem 10-package series",
+      "why_it_matters": "Establishes a reusable, zero-Mathlib library of discrete algebraic certificates across computing, mathematics and physical engineering with cryptographic SHA-256 manifest verification on main.",
+      "verification": {
+        "lean_theorems": 1364,
+        "lean_pure_init": true,
+        "c11_throughput": null,
+        "mutants_killed": null,
+        "oracle_type": "Pure-Init Lean 4 (leanchecker --fresh)"
+      },
+      "tags": [
+        "ground-zero",
+        "formal-library",
+        "pure-init",
+        "lean4"
+      ]
+    },
+    {
+      "id": "tangential-aperture-concentration-gate",
+      "date": "2026-12-12",
+      "title": "Formalised Tangential Aperture Concentration Monitor and 3-Step Transfer Gate",
+      "org": "Foundation-0",
+      "repo": "Foundation-0/aletheia",
+      "pr_or_url": "https://github.com/Foundation-0/aletheia/pull/155",
+      "status": "Open PR",
+      "domain": "Historical Science & Method",
+      "summary": "Formalises an exact-rational research-portfolio concentration monitor (alerting when top-two domain share exceeds 3/4 or Herfindahl index exceeds 1/2) paired with a 3-step anti-smuggling transfer gate and bounded same-cluster streak scheduler across 24 zero-axiom Pure-Init Lean 4 theorems and a 100%-mutation-killed Python verifier.",
+      "key_invariant": "24/24 zero-axiom Lean 4 theorems proving concentration alerts (top-2 > 3/4 or H > 1/2) and bounded-streak scheduling",
+      "why_it_matters": "Applies the same formal verification standard used for physical and mathematical claims to the research process itself, countering domain tunnel vision without allowing vocabulary-only analogies.",
+      "verification": {
+        "lean_theorems": 24,
+        "lean_pure_init": true,
+        "c11_throughput": null,
+        "mutants_killed": "27/27",
+        "oracle_type": "Pure-Init Lean 4 + exact-Q"
+      },
+      "tags": [
+        "epistemology",
+        "research-methodology",
+        "concentration-bounds",
+        "lean4"
+      ]
+    }
+  ]
+}
