@@ -1,0 +1,26 @@
+name: Prefill and decode capacity bounds
+on:
+  pull_request:
+    paths:
+      - 'experiments/pd_disagg_tropical_kv/**'
+      - '.github/workflows/pd-disagg-tropical-kv.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/pd_disagg_tropical_kv/**'
+      - '.github/workflows/pd-disagg-tropical-kv.yml'
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Regenerate the certificate and replay independent clocks in four modes
+        run: |
+          bash experiments/pd_disagg_tropical_kv/replay.sh
+          git diff --exit-code -- experiments/pd_disagg_tropical_kv
