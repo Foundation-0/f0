@@ -46,7 +46,7 @@
       loop: [
         ['5 runs', 'an AI search loop went from density 0.4686 to the Kepler bound 0.7405 in about 11 minutes', 'autoresearch-fold/results.tsv'],
         ['16,240', 'exact numbers, every one ≥ 0, that rule out a collision anywhere along the fold (3,248 pair tests)', 'results/fold-continuous-fcc/certificate.json'],
-        ['v2', 'preprint published and signed by Ahraz Arifuddin on Zenodo, 13 Oct 2026; no person other than the author has checked the proofs yet', 'doi.org/10.5281/zenodo.23340326']
+        ['v2', 'preprint published and signed by Ahraz Arifuddin on Zenodo, 13 Oct 2026; no independent subject-matter expert has peer reviewed the proofs yet', 'doi.org/10.5281/zenodo.23340326']
       ],
       /* the index's own wording for each card's numbers (plain words, as on the project page); each keeps its source */
       stats: [
@@ -74,14 +74,14 @@
       ] },
     'integer-multiplication': {
       acc: '--acc-intmult', field: 'Algorithms', who: 'Doug Colkitt + crowd',
-      credit: '<b>Founding member Doug Colkitt’s race (CrocSwap).</b> Founding member Rohan Arun held the reviewed record on 14 Oct (PR #1094), and eumemic sent 80 pull requests. Aska built the live race tracker that grew into this site, and submitted two small claims that were never reviewed and were soon overtaken.',
+      credit: '<b>Founding member Doug Colkitt’s race (CrocSwap).</b> Founding member Rohan Arun held the reviewed record on 14 Oct (PR #1094), and eumemic sent 80 pull requests. Aska built the live race tracker that grew into this site, and submitted two small claims that the maintainer never reviewed and were soon overtaken.',
       glyph: 'kappa', gk: 'LOG₂ κ · DATED 23 SEP → 13 OCT', gr: 'log₂κ −9.22',
       aria: 'Staircase of the exponent saving kappa on a halvings scale: from 2 to the minus 182 in the machine-written paper dated 23 September to about 2 to the minus 9.22 on 13 October 2026.',
-      cap: 'Every reviewed record on a halvings scale, from the machine-written paper’s 2^-182 to 2^-9.22. All of them rest on that unreviewed paper.',
+      cap: 'Every reviewed record on a halvings scale, from the machine-written paper’s 2^-182 to 2^-9.22. All of them rest on that paper, which has not been peer reviewed.',
       loop: [
         ['1,334', 'pull requests opened by people and their agents in the first week', 'git ls-remote refs/pull/*/head, 13 Oct 2026'],
         ['47', 'assembly inequalities the current record passes in exact arithmetic, with independent owner and pricing audits', 'CrocSwap/integer-mult-bounds README, PR #1094 review'],
-        ['17', 'reviewed records selected by maintainer Doug Colkitt, 9 to 13 Oct; all conditional on the unreviewed manuscript', 'certificates/selected-result.json history (20 commits, 17 distinct values)']
+        ['17', 'reviewed records selected by maintainer Doug Colkitt, 9 to 13 Oct; all conditional on the manuscript, which has not been peer reviewed', 'certificates/selected-result.json history (20 commits, 17 distinct values)']
       ],
       stats: [
         { live: true, value: '0.001672660197076918', label: 'reviewed κ, conditional, PR #1094 by founding member Rohan Arun', source: 'certificates/selected-result.json @ 0a31ad884' },
@@ -97,12 +97,12 @@
       cap: 'How many times better six numbers got in a week, on a log scale. Long bars mean loose first proofs, not important results.',
       loop: [
         ['722', 'manuscripts written by one OpenAI model, with about three hours of computing per result on average', 'openai/math README @ adc7f12 and fd4aeeb'],
-        ['300 / 719', 'top-line results formalized in Lean by OpenAI’s own count on 7 Oct; its catalogue marks them unreviewed', 'openai/math history.md @ fd4aeeb'],
-        ['3', 'manuscripts withdrawn by OpenAI on 7 Oct after a sign error; none refereed by people so far', 'openai/math history.md @ fd4aeeb']
+        ['300 / 719', 'top-line results formalized in Lean by OpenAI’s own count on 7 Oct; its catalogue marks them not peer reviewed', 'openai/math history.md @ fd4aeeb'],
+        ['3', 'manuscripts withdrawn by OpenAI on 7 Oct after a sign error; none peer reviewed by independent experts so far', 'openai/math history.md @ fd4aeeb']
       ] },
     'maxwell-charges': {
       acc: '--acc-maxwell', field: 'Physics', who: 'point-charges · Claude, asked by Ahraz Arifuddin',
-      credit: '<b>Foundation0’s own point-charges repository</b>, a project of its physics0 hub. Asked by founding member Ahraz Arifuddin to find new areas for Foundation0, Claude (Anthropic) chose this question and wrote the code, certificates and note in one session. No person has reviewed it yet.',
+      credit: '<b>Foundation0’s own point-charges repository</b>, a project of its physics0 hub. Asked by founding member Ahraz Arifuddin to find new areas for Foundation0, Claude (Anthropic) chose this question and wrote the code, certificates and note in one session. The principal human directed and checked it; no independent subject-matter expert has peer reviewed it yet.',
       glyph: 'charges', gk: 'SIX CHARGES · DISTANCE ON A LOG SCALE', gr: '29 equilibria',
       aria: 'The 29 certified equilibria of six charges, seen along the triangle’s axis, with distance from the centre on a log scale from 0.0001 to 1: three clusters near the centre and the triangle’s corners at the rim.',
       cap: 'Every certified equilibrium of the six-charge configuration, seen down the axis, with distance from the centre on a log scale from 0.0001 to 1 (the rim): the inner clusters are 50 to 5,000 times smaller than the triangle. Filled: 1-saddles; rings: 2-saddles.',
@@ -110,10 +110,10 @@
         ['24 → 29', 'a tiny charge placed on the symmetric centre of the five-charge counterexample turns one point of balance into six', 'point-charges NOTE.md, Proposition 2'],
         ['2', 'verifiers that share no code (float intervals; Arb balls and exact fractions) confirm 4, 9, 24 and 29; four corrupted certificates are rejected', 'point-charges verify_arb.py, tests/test_verifier_rejects.py'],
         ['9 → 11', 'four charges: a later pass solved for a flat point of the field and unfolded it, giving 11 balance points; it is in a draft pull request to point-charges (#22), not yet merged', 'f0 org/review/2026-11/science/threads/four-charges-eleven.md'],
-        ['0', 'people have reviewed it so far; its novelty was checked by web search only', 'point-charges NOTE.md, section 5']
+        ['0', 'independent expert peer reviewers so far; the principal human checked it, and its novelty was checked by web search only', 'point-charges NOTE.md, section 5']
       ],
       stats: [
-        { value: '11 > 9', label: 'points of balance for four charges, above Maxwell’s bound: proved by four separately written programs, all by AI agents of one family; no person outside has checked it', source: 'f0 review record, four-charges-eleven.md', href: 'https://github.com/Foundation-0/f0/blob/5ef075781f5b8b97168044731ca5c31cd0b901ea/org/review/2026-11/science/threads/four-charges-eleven.md' },
+        { value: '11 > 9', label: 'points of balance for four charges, above Maxwell’s bound: proved by four separately written programs, all by AI agents of one family; no independent expert outside the project has peer reviewed it', source: 'f0 review record, four-charges-eleven.md', href: 'https://github.com/Foundation-0/f0/blob/5ef075781f5b8b97168044731ca5c31cd0b901ea/org/review/2026-11/science/threads/four-charges-eleven.md' },
         { value: '24', label: 'exactly, for an explicit five-charge counterexample to Maxwell (bound 16): every point enclosed, none degenerate', source: 'certificates/n5-abk-bipyramid.json', href: 'https://github.com/Foundation-0/point-charges/blob/5b73d78f8609cd9e0162275c1b4f3f4125906ca9/certificates/n5-abk-bipyramid.json' },
         { value: '29 > 25', label: 'points of balance for six charges, above Maxwell’s bound for six', source: 'certificates/n6-abk-plus-centre.json', href: 'https://github.com/Foundation-0/point-charges/blob/5b73d78f8609cd9e0162275c1b4f3f4125906ca9/certificates/n6-abk-plus-centre.json' },
         { value: '44 > 36', label: 'points of balance for seven charges, counted exactly in the second step of the July 2026 construction', source: 'certificates/n7-abk-second-pair.json', href: 'https://github.com/Foundation-0/point-charges/blob/78593688680e58315d763928da7d4614c4f4b911/certificates/n7-abk-second-pair.json' }
@@ -127,13 +127,13 @@
       loop: [
         ['3', 'versions of the claimed theorem, researched and drafted with Claude', 'mobius-x1 README.md, NOTICE'],
         ['0 / 3,456,000', 'failures in Aska’s full-network check of Theorem 2; Lean checks the arithmetic core', 'certificates/run_e1_rep_h10_bad0.txt'],
-        ['0', 'human referees so far; it was refereed only by AI agents, and says so', 'mobius-x1 README.md']
+        ['0', 'independent expert referees so far; it was refereed only by AI agents, and says so', 'mobius-x1 README.md']
       ],
       stats: [
         { value: '4.37 × 10^-11', label: 'how far below 1 the claimed exponent drops: N·(log N)^θ′ with θ′ = 1 − 4.3713·10^-11 (Theorem 2)', source: 'README.md; Lean bound in lean/MobiusLean/Prepass.lean', href: 'https://github.com/Swapnil-jain/mobius-x1/blob/main/README.md' },
         { value: '0 / 3,456,000', label: 'failed checks in Aska’s full run of the network at label size h = 10 (all 43,200 runs of the step)', source: 'certificates/run_e1_rep_h10_bad0.txt', href: 'https://github.com/Swapnil-jain/mobius-x1/blob/main/certificates/run_e1_rep_h10_bad0.txt' },
         { value: '92', label: 'supporting theorems checked by Lean; the main theorem is not one of them', source: 'lean/axioms.out', href: 'https://github.com/Swapnil-jain/mobius-x1/blob/main/lean/axioms.out' },
-        { value: '0', label: 'human referees so far; AI referees read it (2 for Theorem 1, 1 each for Theorems 1′ and 2)', source: 'docs/RESULT.md', href: 'https://github.com/Swapnil-jain/mobius-x1/blob/main/docs/RESULT.md' }
+        { value: '0', label: 'independent expert referees so far; AI referees read it (2 for Theorem 1, 1 each for Theorems 1′ and 2)', source: 'docs/RESULT.md', href: 'https://github.com/Swapnil-jain/mobius-x1/blob/main/docs/RESULT.md' }
       ] },
     'gf2m-circuits': {
       acc: '--acc-gf2m', field: 'Cryptography', who: 'Swapnil Jain + Aska',

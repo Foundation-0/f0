@@ -25,7 +25,7 @@ public label and review verdict is part of the proposal.
 
 | Word | Meaning | Evidence the word needs |
 |---|---|---|
-| CLAIMED | stated, not yet checked here | the statement and its source |
+| CLAIMED | stated; no higher check recorded here | the statement and its source |
 | REPRODUCED | repo code gives the stated numbers | fresh-clone run, command, output hash |
 | VERIFIED | rigorous computation settles it | exact or interval method, fresh rerun, fails closed under `-O` and on bad input |
 | PROVEN | a complete proof checks | Lean on standard axioms only, statement matches the claim, or a written proof checked line by line |
@@ -64,6 +64,9 @@ It is an illustration of the words, not a verdict on content.
 
 ## Rules for using the words
 
+- Peer review means review by independent subject-matter experts, a journal or a conference.
+  Checking by the principal human is oversight, not peer review. Never write "no human review" or
+  "not reviewed by a person" to say peer review is missing; write "no independent expert review yet".
 - A label rises only on evidence recorded beside the claim.
 - Who produced the work never changes the standard.
 - A downgrade keeps its history in the open (charter 0.6).

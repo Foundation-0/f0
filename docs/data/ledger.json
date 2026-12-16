@@ -12555,7 +12555,7 @@
    "ai_role": "collaborator",
    "evidence": "claimed",
    "contested": false,
-   "contested_note": "Not disputed, but only AI referees have read it; no human referee yet. The main theorem is not in Lean (92 supporting theorems are).",
+   "contested_note": "Not disputed, but only AI referees have read it; no independent expert referee yet. The main theorem is not in Lean (92 supporting theorems are).",
    "significance": 2,
    "sources": [
     {
@@ -12607,7 +12607,7 @@
    "ai_role": "collaborator",
    "evidence": "formally-verified",
    "contested": false,
-   "contested_note": "Not disputed. It is one step in a fast race: ten leaderboard entries in six days, including eumemic's claimed 4.856×10⁻⁴ and the member's own claimed 7.3×10⁻⁵ and 6.7×10⁻⁴. Human review of the statement and proof is still pending, and newer records may already exist.",
+   "contested_note": "Not disputed. It is one step in a fast race: ten leaderboard entries in six days, including eumemic's claimed 4.856×10⁻⁴ and the member's own claimed 7.3×10⁻⁵ and 6.7×10⁻⁴. Independent expert review of the statement and proof is still pending, and newer records may already exist.",
    "significance": 2,
    "sources": [
     {
@@ -12700,7 +12700,7 @@
    "ai_role": "collaborator",
    "evidence": "preprint",
    "contested": false,
-   "contested_note": "Not disputed. Reviewed only internally by AI models, with no human referee. The framework family is prior art (Borcea and Streinu 2021, section 7), and historical priority of the motion is unresolved. It is a geometry result, not a predicted phase change in real CaB6.",
+   "contested_note": "Not disputed. Reviewed only internally by AI models; no independent expert referee yet. The principal human directed and decided the claims. The framework family is prior art (Borcea and Streinu 2021, section 7), and historical priority of the motion is unresolved. It is a geometry result, not a predicted phase change in real CaB6.",
    "significance": 2,
    "sources": [
     {
@@ -12756,7 +12756,7 @@
    "ai_role": "collaborator",
    "evidence": "claimed",
    "contested": false,
-   "contested_note": "Conditional on OpenAI's unreviewed preprint (family #160). No independent human review. The exact scripts check only parameter inequalities. Partial Lean (84 statements) is in open PR #10.",
+   "contested_note": "Conditional on OpenAI's unreviewed preprint (family #160). No independent expert review yet. The exact scripts check only parameter inequalities. Partial Lean (84 statements) is in open PR #10.",
    "significance": 2,
    "sources": [
     {
@@ -12915,7 +12915,7 @@
     }
    ],
    "foundation0": true,
-   "foundation0_note": "Foundation0's own gfq-codes repository, part of its math0 hub. OpenAI Codex (GPT-6), working for founding member Ahraz Arifuddin, did the search, the certificates and the write-up. Human review is pending.",
+   "foundation0_note": "Foundation0's own gfq-codes repository, part of its math0 hub. OpenAI Codex (GPT-6), working for founding member Ahraz Arifuddin, did the search, the certificates and the write-up. The principal human directed and checked the work; independent expert review is pending.",
    "foundation0_members": [
     "ahrazzle"
    ]
@@ -12943,7 +12943,7 @@
    "ai_role": "originator",
    "evidence": "claimed",
    "contested": false,
-   "contested_note": "Awaiting human review. Two separately written verifiers and corruption tests pass; it is not a Lean formalisation. The 238 further proofs and the squaring rule are in an unmerged draft pull request that names no AI model.",
+   "contested_note": "Awaiting independent expert review. Two separately written verifiers and corruption tests pass; it is not a Lean formalisation. The 238 further proofs and the squaring rule are in an unmerged draft pull request that names no AI model.",
    "significance": 1,
    "sources": [
     {

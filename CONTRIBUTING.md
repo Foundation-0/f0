@@ -25,14 +25,21 @@ Fill every field. The three that need judgment:
 
 **`evidence`**: the strongest check the result has passed.
 - `formally-verified`: a machine-checked proof (Lean, Coq, Isabelle).
-- `peer-reviewed`: a journal or conference paper.
+- `peer-reviewed`: peer reviewed by independent subject-matter experts, for a journal or conference.
 - `independently-replicated`: someone else reproduced it.
 - `deployed`: in real operational use (a cleared medical device, an operational forecast).
-- `preprint`: public but not yet reviewed.
+- `preprint`: public, but not yet peer reviewed by independent subject-matter experts.
 - `claimed`: an announcement or repository only.
 
 **`contested`**: `true` when a credible source disputes the result or its framing. Say who and why in
 `contested_note`, with the source among `sources`.
+
+Checking by the principal human is not peer review. The principal directs and checks the work before
+publication, and that oversight never raises a claim's status. Peer review is the outside check: an
+independent subject-matter expert, journal or conference reviewing the work. Say which one is
+missing. Write "not peer reviewed" or "no independent expert review yet". Do not write "no human
+review", "not reviewed by a person" or "human review pending" for Foundation0 work. Those forms read
+as "no human checked this", which is not the fact being stated.
 
 Sources: one to four, primary first (the paper, the preprint, the official post, the repository),
 `https://` only. Write the summary in plain words, with the key number. No hype.

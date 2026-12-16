@@ -118,7 +118,7 @@
     { id: 'dft', fam: '130', name: 'Exact Fourier transform', sym: 'δ', up: true,
       what: 'δ is the saving in n·(log n)^(1−δ) steps for an exact discrete Fourier transform. Bigger is better.',
       before: { lv: -13, s: '10^-13', note: 'OpenAI manuscript dated 25 Sep 2026' },
-      status: 'Lean-verified · human review pending',
+      status: 'Lean-verified · independent expert review pending',
       src: 'https://bigospeedrun.com/exact-dft', srcL: 'Big O Speedrun exact-DFT leaderboard',
       steps: [
         st('2026-10-08T05:20Z', 2e-11, '2×10^-11', 'OpenAI’s own follow-up', 'lean', 'Listed by OpenAI on the leaderboard', 'https://bigospeedrun.com/exact-dft'),
@@ -134,7 +134,7 @@
     { id: 'vdw', fam: '160', name: 'Van der Waerden numbers', sym: 'c', up: true,
       what: 'c sets how long a coloured row must be before an evenly spaced one-colour run is forced: k^(c·k·⌊log₂ r⌋). Bigger proves longer rows.',
       before: { lv: -5, s: '1/100000', note: 'OpenAI manuscript dated 23 Sep 2026' },
-      status: 'Conditional · no human review',
+      status: 'Conditional · no independent expert review yet',
       src: 'https://github.com/rohanarun/van-der-waerden-refinement/pulls?q=is%3Apr', srcL: 'van-der-waerden-refinement pull requests',
       steps: [
         st('2026-10-09T11:02:17Z', 1 / 200, '1/200', 'Rohan Arun, with Codex', 'own', 'At most 2 points of one “key” fit in a thin band, not 4', 'https://github.com/rohanarun/van-der-waerden-refinement/commit/14a9529'),
@@ -657,7 +657,7 @@
       var r = sel, b = best(r, now);
       if (!dsvgHost) {
         detail.innerHTML = '<div class="mm-sk-dh"><p class="mm-sk-dt" id="sk-dt"></p><div class="badges" id="sk-db"></div></div><p class="mm-sk-dn" id="sk-dn"></p><div id="sk-dsvg" class="mm-sk-dhost" tabindex="0" role="application" aria-roledescription="interactive chart" aria-labelledby="sk-dt" aria-describedby="sk-dout sk-dhelp"></div><p class="sr-only" id="sk-dhelp">Left and right arrow keys step through this result’s steps; Home and End jump to the first and last. Every step is also in the table below.</p><p class="mm-readout" id="sk-dout" aria-live="polite"></p>' +
-          '<ul class="vlegend mm-sk-dleg" aria-label="How each step was checked"><li>' + markSVG('lean') + '<span><b>Lean</b> · rebuilt and checked by an outside leaderboard</span></li><li>' + markSVG('rev') + '<span><b>Reviewed</b> · certificates replayed by the maintainer</span></li><li>' + markSVG('own') + '<span><b>Own checks</b> · the author’s exact checks</span></li><li>' + markSVG('claim') + '<span><b>Claim</b> · not yet checked by anyone else</span></li></ul>';
+          '<ul class="vlegend mm-sk-dleg" aria-label="How each step was checked"><li>' + markSVG('lean') + '<span><b>Lean</b> · rebuilt and checked by an outside leaderboard</span></li><li>' + markSVG('rev') + '<span><b>Reviewed</b> · certificates replayed by the maintainer</span></li><li>' + markSVG('own') + '<span><b>Own checks</b> · the author’s exact checks</span></li><li>' + markSVG('claim') + '<span><b>Claim</b> · not yet peer reviewed by an independent expert</span></li></ul>';
         dsvgHost = $('#sk-dsvg', detail); dout = $('#sk-dout', detail);
         dsvgHost.addEventListener('keydown', function (e) {
           var n = sel.steps.length, k = null;

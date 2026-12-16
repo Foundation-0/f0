@@ -150,7 +150,7 @@
      "url": "research/integer-multiplication/story/"
     }
    ],
-   "one_line": "A public race of people and AI agents to prove that huge whole numbers can be multiplied slightly faster than n log n steps on a Turing machine. The prize is the exponent saving κ. Aska built a live tracker and submitted two small, unreviewed improvement claims.",
+   "one_line": "A public race of people and AI agents to prove that huge whole numbers can be multiplied slightly faster than n log n steps on a Turing machine. The prize is the exponent saving κ. Aska built a live tracker and submitted two small improvement claims that the maintainer never reviewed.",
    "stats": [
     {
      "value": "0.001672660197076918",
@@ -200,12 +200,12 @@
    "kind": "research",
    "member": "ahrazzle",
    "owner": "Foundation0 (point-charges)",
-   "contribution": "Claude (Anthropic) chose the question and wrote the code, certificates and note at the founding member's request; no person has reviewed it yet.",
+   "contribution": "Claude (Anthropic) chose the question and wrote the code, certificates and note at the founding member's request. The founding member directed and checked the work as principal; no independent subject-matter expert has peer reviewed it yet.",
    "page": "research/maxwell-charges/",
    "accent": "#ff8fc0",
    "title": "Maxwell's point charges",
    "dek": "How many points of balance can a few electric charges have? Exact, computer-checked counts for four to seven charges, and four charges above Maxwell's bound.",
-   "status": "Claimed · computer-checked counts · not reviewed by a person",
+   "status": "Claimed · computer-checked counts · no independent expert review yet",
    "links": [
     {
      "label": "Study",
@@ -224,11 +224,11 @@
      "url": "https://github.com/Foundation-0/f0/blob/5ef075781f5b8b97168044731ca5c31cd0b901ea/org/review/2026-11/science/threads/four-charges-eleven.md"
     }
    ],
-   "one_line": "Foundation0's first physics study, a project of its physics0 hub: Maxwell said n positive point charges have at most (n−1)² points of balance. Exact, computer-checked counts: 11 for four charges (bound 9), 24 for an explicit five-charge counterexample, 29 for six and 44 for seven. Done by AI agents (Claude for the first counts); no person has reviewed it yet.",
+   "one_line": "Foundation0's first physics study, a project of its physics0 hub: Maxwell said n positive point charges have at most (n−1)² points of balance. Exact, computer-checked counts: 11 for four charges (bound 9), 24 for an explicit five-charge counterexample, 29 for six and 44 for seven. Done by AI agents (Claude for the first counts), directed and checked by the principal human; not yet peer reviewed by independent subject-matter experts.",
    "stats": [
     {
      "value": "11 > 9",
-     "label": "balance points for four charges, above Maxwell's bound: four separately written programs prove the count; no person outside has checked it",
+     "label": "balance points for four charges, above Maxwell's bound: four separately written programs prove the count; no independent expert outside the project has peer reviewed it",
      "source": "f0 org/review/2026-11/science/threads/four-charges-eleven.md"
     },
     {
@@ -258,7 +258,7 @@
    "accent": "#ff8fb1",
    "title": "mobius-x1",
    "dek": "A claimed way to compute a basic transform on bits (the GF(2) Möbius transform) with fewer one-bit XOR steps than Yates’ 1937 recipe, for astronomically large inputs.",
-   "status": "Not peer reviewed · AI-refereed only",
+   "status": "Not peer reviewed · AI-refereed; no independent expert referee yet",
    "builds_on": "OpenAI #130",
    "links": [
     {
@@ -544,7 +544,7 @@
    "title": "gfq-codes",
    "field": "Mathematics",
    "question": "Which open entries in the tables of best known linear codes over GF(3) to GF(9) can be improved, with a minimum distance anyone can recompute?",
-   "status": "Research underway · claimed · two independent exact checks · human review pending",
+   "status": "Research underway · claimed · two independent exact checks · independent expert review pending",
    "started": "2026-10-19",
    "source": "README.md at 6b4faac",
    "links": [
@@ -584,7 +584,7 @@
    "title": "finite-state-proofs",
    "field": "Mathematics",
    "question": "Can counting formulas that the OEIS lists as found by computer, but never proved, be proved exactly, with certificates anyone can re-check?",
-   "status": "Claimed · computer-checked · awaiting human review",
+   "status": "Claimed · computer-checked · awaiting independent expert review",
    "started": "2026-10-25",
    "source": "README.md at 9eeb3da",
    "links": [
@@ -604,7 +604,7 @@
    "title": "vitruvian3d",
    "field": "Mathematics",
    "question": "In packings of balls held by fixed bars, can two arrangements of the same density differ in the directions they leave open to move, and what does switching between them cost?",
-   "status": "Claimed · written proofs · internal AI review only · no human review",
+   "status": "Claimed · written proofs · internal AI review · no independent expert review yet",
    "started": "2026-11-12",
    "source": "README.md at 7099f5c",
    "links": [
@@ -624,7 +624,7 @@
    "title": "quotient-lp-bounds",
    "field": "Mathematics",
    "question": "Can a search program’s lower-bound estimates be repaired and certified exactly, so that they never overstate the true distance to the goal?",
-   "status": "No status line in its README · computer-checked · no person has reviewed it",
+   "status": "No status line in its README · computer-checked · no independent expert review yet",
    "started": "2026-11-19",
    "source": "README.md at f01502d",
    "links": [
@@ -704,7 +704,7 @@
    "title": "point-charges",
    "field": "Physics and Earth science",
    "question": "How many places of perfect balance can a handful of electric charges have?",
-   "status": "Claimed · computer-checked counts · not reviewed by a person",
+   "status": "Claimed · computer-checked counts · no independent expert review yet",
    "started": "2026-10-18",
    "page": "research/maxwell-charges/",
    "source": "README.md at 7859368",
@@ -805,7 +805,7 @@
    "title": "gravity",
    "field": "Physics and Earth science",
    "question": "Do MOND and superfluid dark-matter scaling laws reproduce galaxy, group and cluster data?",
-   "status": "Exploration · written by an AI agent · not reviewed by a person · not a new theory",
+   "status": "Exploration · written by an AI agent · no independent expert review yet · not a new theory",
    "started": "2026-10-31",
    "source": "README.md at b31ddf6",
    "links": [
@@ -865,7 +865,7 @@
    "title": "plate-eclipses",
    "field": "Astronomy",
    "question": "Can a century of Harvard photographic plates (DASCH) recover the past eclipses of stars that dim only once every few years?",
-   "status": "Claimed · not peer reviewed · no person outside the project has checked it yet",
+   "status": "Claimed · not peer reviewed · no independent expert outside the project has peer reviewed it yet",
    "started": "2026-10-18",
    "source": "README.md at c0b7b0b",
    "links": [
@@ -885,7 +885,7 @@
    "title": "plate-novae",
    "field": "Astronomy",
    "question": "Did any known nova erupt earlier, unseen, on the Harvard plates (about 1890 to 1990)?",
-   "status": "Pilot · claimed · not peer reviewed · no person outside the project has checked it",
+   "status": "Pilot · claimed · not peer reviewed · no independent expert outside the project has peer reviewed it",
    "started": "2026-10-19",
    "source": "README.md at 30ad779",
    "links": [
@@ -945,7 +945,7 @@
    "title": "exoplanets-frontier",
    "field": "Astronomy",
    "question": "Which of eumemic’s TESS planet candidates recur on schedule in new TESS sectors, sit on their target star in Gaia, and survive vetting?",
-   "status": "No status line in its README · self-labelled claims · not reviewed by a person",
+   "status": "No status line in its README · self-labelled claims · no independent expert review yet",
    "started": "2026-11-11",
    "source": "README.md at 3bc0163",
    "links": [
@@ -1045,7 +1045,7 @@
    "title": "cave-expedition",
    "field": "Methods and cross-domain programs",
    "question": "What did one autonomous multi-agent run across Foundation-0 and siliconcordat find, and what survives an outside check?",
-   "status": "Audit record · outside AI check, no human review · not met: the eight-way unification (outside ruling)",
+   "status": "Audit record · outside AI check, no independent expert review yet · not met: the eight-way unification (outside ruling)",
    "started": "2026-11-20",
    "source": "README.md at 3156ffc",
    "links": [
