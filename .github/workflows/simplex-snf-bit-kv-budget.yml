@@ -1,0 +1,42 @@
+name: Simplex and Smith budget checks
+on:
+  pull_request:
+    paths:
+      - 'studies/simplex-snf-bit-kv-budget/**'
+      - '.github/workflows/simplex-snf-bit-kv-budget.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'studies/simplex-snf-bit-kv-budget/**'
+      - '.github/workflows/simplex-snf-bit-kv-budget.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+        working-directory: studies/simplex-snf-bit-kv-budget
+    env:
+      CUDA_VISIBLE_DEVICES: ''
+      HF_HUB_OFFLINE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+      - name: Compare all three isolated runs with the certificate
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          python3 -I -B verify_budget.py | cmp - CERT.json
+          python3 -I -O -B verify_budget.py | cmp - CERT.json
+          python3 -I -B -W error verify_budget.py | cmp - CERT.json
+      - name: Check failures on deliberately broken copies
+        run: python3 -I -B test_mutations.py
