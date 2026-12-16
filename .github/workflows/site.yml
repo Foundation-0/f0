@@ -32,8 +32,14 @@ jobs:
       - name: Gate corruption probes
         run: python3 tests/run_gate_corruptions.py
 
+      - name: Site gate corruption probes (fail-closed, includes a python -O case)
+        run: python3 tests/run_site_corruptions.py
+
       - name: Forum index (fetch script against canned answers, gate against corrupted copies)
         run: python3 tests/run_discussions.py
+
+      - name: Workbench data (fetch scripts against canned answers, gate against corrupted copies)
+        run: python3 tests/run_org.py
 
   browser-smoke:
     # Exercise the same pinned toolchain as Pages without deploying or committing output.
@@ -52,3 +58,9 @@ jobs:
         run: node scripts/prerender.mjs --check docs/forum/index.html
         env:
           PRERENDER_CHROMIUM: playwright
+      - name: Prerender every data-rendered page in write mode
+        run: node scripts/prerender.mjs
+        env:
+          PRERENDER_CHROMIUM: playwright
+      - name: Site gate on the prerendered pages
+        run: python3 scripts/check_site.py

@@ -56,8 +56,8 @@ markers. Commit the changed `docs/**/*.html` with the data. It needs Playwright
 (use Node from `.node-version`, then `npm ci --ignore-scripts && npx --no-install playwright install chromium`; set `PRERENDER_CHROMIUM=playwright`
 to use that browser). `node scripts/prerender.mjs --check` only reports whether any page is out of date.
 The lockfile pins Playwright and its browser revision. Run `node scripts/check_browser_toolchain.mjs`
-to verify Node, Playwright and the bundled ws version. PR CI checks the forum page with this toolchain;
-it does not deploy or commit generated content.
+to verify Node, Playwright and the bundled ws version. PR CI checks the forum page and every other
+prerendered page with this toolchain; it does not deploy or commit generated content.
 The Pages workflow re-bakes every page at deploy time; the committed copy can lag on date-dependent
 parts such as the writing bar.
 
@@ -73,6 +73,7 @@ and run the script. The full rules are at the top of [`scripts/prerender.mjs`](s
 
 ```
 python3 scripts/check_site.py     # ledger schema, data files, links, page metadata
+python3 tests/run_site_corruptions.py  # the site gate fails on corrupted copies
 python3 scripts/gate.py           # the kappa-race feed
 python3 tests/run_golden.py && python3 tests/run_regressions.py && python3 tests/run_gate_corruptions.py
 python3 tests/run_discussions.py   # the forum index

@@ -4,6 +4,7 @@
  *
  *     node scripts/og/shoot-page.mjs commons
  *     node scripts/og/shoot-page.mjs instruments
+ *     node scripts/og/shoot-page.mjs breakthroughs
  *     node scripts/og/shoot-page.mjs commons /tmp/out.png   optional output path
  *
  * Serves docs/ for site CSS and scripts/og/ for the card HTML/CSS, then screenshots at 1200x630
@@ -22,6 +23,7 @@ const CARDS = path.join(HERE, 'cards');
 const PAGES = {
   commons: { html: 'commons.html', out: path.join(DOCS, 'assets', 'og-commons.png') },
   instruments: { html: 'instruments.html', out: path.join(DOCS, 'assets', 'og-instruments.png') },
+  breakthroughs: { html: 'breakthroughs.html', out: path.join(DOCS, 'assets', 'og-breakthroughs.png') },
 };
 const ARGS = process.argv.slice(2);
 const FULL = ARGS.includes('--full');
@@ -29,7 +31,7 @@ const positional = ARGS.filter((a) => !a.startsWith('--'));
 const PAGE = positional[0];
 const SPEC = PAGES[PAGE];
 if (!SPEC) {
-  console.error('Usage: node scripts/og/shoot-page.mjs <commons|instruments> [out.png] [--full]');
+  console.error('Usage: node scripts/og/shoot-page.mjs <commons|instruments|breakthroughs> [out.png] [--full]');
   process.exit(1);
 }
 const OUT = path.resolve(positional[1] || SPEC.out);

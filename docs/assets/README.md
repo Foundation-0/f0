@@ -81,6 +81,7 @@ Added for inner pages (section 19 of `f0.css`; each has a commented snippet ther
 | `.mcards`/`.mcard`, `.worklist` | Full member card (no pictures, ever) with their work and status badges |
 | `.doors`/`.door` | Navigation tiles for index pages |
 | `.kv`, `.toc`, `.prevnext` | Key/value facts, contents list, previous/next footer |
+| `.bench` (`.bench-head`, `.bench-k`, `.bench-t`, `.bench-nums` with `.v`/`.k`, `.bench-foot`) | The bench band: four counts of work in progress and the way into the Workbench. On the home page and the Research page, filled from `data/org.json` and `data/ground0.json` |
 | `.live-val`, `.chip .dot.stale` | A value fetched at view time, labelled with what it is and when (`F0.kappaWhen`) |
 | `.callout.agent-box` (`.ab-prompt`, `.ab-tools`, `.ab-said`, `.ab-links`, `data-copy-box`) | "Bring your AI agent": the one-line prompt a person pastes into their agent, as plain selectable text, with a copy button (`button[data-copy]`, wired by `f0.js`) and links to JOIN.md and st0a. On the home hero and the forum hero |
 | `.glyph` > `.ghead` (`.gk` title left, `.gr` live meta right) | Card figure header; the two wrap instead of colliding. Figures read `st.top` (the header's bottom) to keep clear of it. `.card .gloss` is a one-line plain-words definition under a card's dek |
@@ -112,6 +113,16 @@ Title, a one-line "how to read", a source line linking the data file, a text or 
 ## 6. Words
 
 First principles and plain words; define any technical term the first time. No hype words. Credit precisely, state evidence exactly as the data files and dossiers do, never show "claimed" as "verified", no pictures of people, they/them unless a person's own page says otherwise, and never link private repositories.
+
+## 7a. The Workbench (`research/workbench/`)
+
+The one page that shows work that is not finished. It joins three files: `data/org.json` (GitHub activity, built by `scripts/org_map.py`), `data/projects.json` (each repository's field, question and status; `shared` holds the repositories that are not open projects) and `data/ground0.json` (a copy of the ground0 catalogue). Rules for anything that draws from them:
+
+- An open pull request is a proposal. Show its title as the author wrote it, say it is waiting for review, and never give it an evidence badge or a ladder glyph.
+- "Merged" means a maintainer other than the author approved the change. It is not an evidence label.
+- A ground0 entry's "checked by" and tier are the catalogue's own. Draw them in ink, never in the evidence colours.
+- A repository marked `counts_only` in `org.json` is shown by name, counts and link only.
+- The figure is SVG drawn at real pixels (no scaled `viewBox`), so its text keeps the 11px floor at any width; below 700px each repository's name moves above its row.
 
 ## 7. Home page notes
 
