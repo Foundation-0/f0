@@ -1,5 +1,7 @@
 # F1: theory map
 
+December 2026 update: since the 15 November pass below, `org/review/2026-11/science/threads/point-charges.md` records the five point-charge counts (4, 9, 24, 29 and 44) as VERIFIED by separate code (`indep_count.py`), and `org/review/2026-11/science/threads/four-charges-eleven.md` records four charges with exactly 11 non-degenerate balance points, above Maxwell's bound of 9 for four charges; `org/review/2026-11/science/threads/rigid-realizations.md` records the 880 complex count, and the 2288 count for 11 vertices, agreed by three implementations of one published recursion and labelled REPRODUCED in that thread. The text below is the 15 November text and is not rewritten.
+
 Science pass, 15 November 2026. This lists the distinct theories, frameworks and results in the 35 public repositories, each with its statement, formulas, constants and the repositories that use it. Every repository was read from a fresh clone at the head listed in `org/review/2026-11/tools/heads.tsv`, which is on the H1 branch (draft PR 45).
 
 Marks: **[F]** a fact read from a repository or a run, **[I]** an inference. Pins are `repo@sha:path:line`. The column "State" gives the label from `glossary.md` where one applies, with a short note. The glossary also defines the statuses "not a claim" and "not yet judged". Verdicts for each claim are in `verdicts.csv`. `verdicts.csv`, `notes/` and `checks/` are in `org/review/2026-11/science/` on draft PR 51, and `glossary.md` is on draft PR 55.
