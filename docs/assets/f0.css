@@ -487,6 +487,20 @@ html:not(.js) .rad-time, html:not(.js) .rad-actions, html:not(.js) .chart-tools 
 .vault .facts .k { font: 400 13px/1.45 var(--f-sans); color: var(--ink-2); margin-top: 4px; }
 .also { margin-top: var(--s-5); font: 400 var(--fs-sm)/1.6 var(--f-sans); color: var(--ink-2); }
 .also b { font: 500 11.5px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin-right: 8px; }
+/* the bench band: four counts of work in progress and the way into the Workbench (home, Research)
+   <div class="bench"><div class="bench-head"><p class="bench-k">…</p><p class="bench-t">…</p></div>
+     <ul class="bench-nums"><li><span class="v">48</span><span class="k">…</span></li></ul><p class="bench-foot"><span>…</span><a class="more">…</a></p></div> */
+.bench { margin-top: var(--s-6); border: 1px solid var(--line); border-top: 2px solid var(--ink); background: var(--bg-2); }
+.bench-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; padding: 16px 18px 0; }
+.bench-k { font: 500 11.5px/1.3 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--bio); }
+.bench-t { font: 400 var(--fs-sm)/1.5 var(--f-sans); color: var(--ink-2); }
+.bench-nums { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); border-top: 1px solid var(--line); }
+.bench-nums li { display: grid; gap: 4px; padding: 14px 18px 14px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-right: -1px; }
+.bench-nums .v { font: 500 var(--fs-stat)/1.05 var(--f-mono); letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.bench-nums .k { font: 400 var(--fs-xs)/1.45 var(--f-sans); color: var(--ink-2); }
+.bench { overflow: hidden; }
+.bench-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 12px 18px 14px; font: 400 var(--fs-xs)/1.5 var(--f-sans); color: var(--ink-3); }
+.bench-foot .more { margin-top: 0; }
 .ccard { --acc: var(--ink-3); position: relative; padding: 0 0 20px; background: var(--bg-2); border: 1px solid var(--line); display: flex; flex-direction: column; }
 .ccard::before { content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 2px; background: var(--acc); }
 .ccard .kick { padding: 16px 20px 0; font: 500 11px/1.3 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
