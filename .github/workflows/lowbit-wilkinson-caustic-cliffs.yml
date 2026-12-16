@@ -1,0 +1,46 @@
+name: Low-bit storage and tied residuals
+on:
+  pull_request:
+    paths:
+      - 'studies/lowbit-wilkinson-caustic-cliffs/**'
+      - '.github/workflows/lowbit-wilkinson-caustic-cliffs.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'studies/lowbit-wilkinson-caustic-cliffs/**'
+      - '.github/workflows/lowbit-wilkinson-caustic-cliffs.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  rational:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      CUDA_VISIBLE_DEVICES: ''
+      HF_HUB_OFFLINE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the stored result and all three isolated replays
+        working-directory: studies/lowbit-wilkinson-caustic-cliffs
+        shell: bash
+        run: |
+          set -euo pipefail
+          ulimit -v 450000
+          sha256sum -c SHA256SUMS
+          cp WILKINSON_CAUSTIC_CERT.json "$RUNNER_TEMP/expected"
+          replay() {
+            python3 "$@" verify_wilkinson_caustic.py > "$RUNNER_TEMP/output"
+            cmp "$RUNNER_TEMP/expected" WILKINSON_CAUSTIC_CERT.json
+            sha256sum -c SHA256SUMS
+          }
+          replay -I -B
+          cp "$RUNNER_TEMP/output" "$RUNNER_TEMP/first"
+          replay -I -O -B
+          cmp "$RUNNER_TEMP/first" "$RUNNER_TEMP/output"
+          replay -I -B -W error
+          cmp "$RUNNER_TEMP/first" "$RUNNER_TEMP/output"
+          cat "$RUNNER_TEMP/first"
