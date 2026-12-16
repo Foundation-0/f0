@@ -17,6 +17,11 @@ MUT = os.environ.get("MUT", "")          # negative controls only: "charge" or "
 if MUT == "charge": Q[0] = Q[0] * Fr(10001, 10000)
 pts = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "roots11.json")))
 
+def require(cond, msg):
+    """Explicit certificate guard: stays active under python3 -O, unlike assert."""
+    if not cond:
+        raise ValueError(f"certificate guard failed: {msg}")
+
 def rnd(x, k):           # nearest multiple of 10^-k, x an mp number
     return Fr(int(mp.nint(x * mp.mpf(10)**k)), 10**k)
 def up(x, k):            # Fraction x rounded up to a multiple of 10^-k
@@ -57,14 +62,14 @@ for p in pts[:NPTS]:
     g0 = [sum((-Q[j]*t[j])*D[j][k] for j in range(4)) for k in range(3)]
     g2 = sum(x*x for x in g0)
     gamma = Fr(isqrt(int(g2*10**28))+1, 10**14)
-    assert all(Rlo[j]**2 <= S[j] <= Rhi[j]**2 and RHO < Rlo[j] for j in range(4))
-    assert fro <= alpha**2 and g2 <= gamma**2
-    assert MUT or alpha*Eb <= Fr(1,2), (float(alpha), float(Eb))
+    require(all(Rlo[j]**2 <= S[j] <= Rhi[j]**2 and RHO < Rlo[j] for j in range(4)), "distance bounds")
+    require(fro <= alpha**2 and g2 <= gamma**2, "alpha/gamma bounds")
+    require(MUT or alpha*Eb <= Fr(1,2), (float(alpha), float(Eb)))
     resid = alpha*(gamma+sum(abs(Q[j])*ec[j]*Rhi[j] for j in range(4)))
-    assert MUT or resid <= RHO/2, float(resid)
+    require(MUT or resid <= RHO/2, float(resid))
     for r in range(3):
         for k in range(3):
-            assert sum(M[r][m]*Am[m][k] for m in range(3)) == (1 if r==k else 0)
+            require(sum(M[r][m]*Am[m][k] for m in range(3)) == (1 if r==k else 0), "Am inverse")
     data.append(dict(c=c,Rlo=Rlo,Rhi=Rhi,t=t,s=s,ec=ec,e3=e3,e5=e5,Eb=Eb,Am=Am,alpha=alpha,gamma=gamma))
     print(f"point {len(data)-1}: alpha={float(alpha):.3f} Eb={float(Eb):.2e} alpha*Eb={float(alpha*Eb):.3f} resid/rho={float(resid/RHO):.2e}", file=sys.stderr)
 
@@ -72,7 +77,7 @@ for p in pts[:NPTS]:
 for i in range(len(data)):
     for j in range(i):
         d2 = sum((data[i]['c'][k]-data[j]['c'][k])**2 for k in range(3))
-        assert d2 > 4*RHO**2
+        require(d2 > 4*RHO**2, "pairwise ball separation")
 
 def vec(v): return "![" + ", ".join(L(x) for x in v) + "]"
 def pt(v): return "!₂[" + ", ".join(L(x) for x in v) + "]"

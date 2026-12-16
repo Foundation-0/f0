@@ -1,0 +1,70 @@
+name: maxwell-four-lean
+# Build the Lean proof record under org/research/2026-12/maxwell-four-lean and
+# fail unless the two main theorems use only the three standard axioms.
+# Separate from `site` because installing Lean needs the network, and `site`
+# reads only files in the repository.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'org/research/2026-12/maxwell-four-lean/**'
+      - '.github/workflows/maxwell-four-lean.yml'
+  pull_request:
+    paths:
+      - 'org/research/2026-12/maxwell-four-lean/**'
+      - '.github/workflows/maxwell-four-lean.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  maxwell-four-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      # Pinned elan release, not the rolling installer: elan.lean-lang.org
+      # serves the latest elan-init.sh, which itself downloads the latest
+      # elan binary, so neither is pinned. The tarball below is elan v4.2.4
+      # (2026-08-25); its SHA-256 was recorded when the workflow was written.
+      - name: Install Lean v4.36.0 (pinned elan v4.2.4)
+        run: |
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v4.2.4/elan-x86_64-unknown-linux-gnu.tar.gz -o /tmp/elan.tar.gz
+          echo "42b94d4244e8353142c456ec0e4ca6528fd898a6c604d4059f494e706e431f63  /tmp/elan.tar.gz" | sha256sum -c -
+          tar xzf /tmp/elan.tar.gz -C /tmp
+          /tmp/elan-init -y --no-modify-path --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Check the Lean version
+        run: lean --version | grep -F "version 4.36.0"
+
+      - name: Fetch the Mathlib cache
+        working-directory: org/research/2026-12/maxwell-four-lean/lean
+        run: lake exe cache get
+
+      - name: Build and check the axioms of both main theorems
+        working-directory: org/research/2026-12/maxwell-four-lean/lean
+        run: |
+          lake build
+          lake env lean Mw4/Main.lean 2>&1 | tee /tmp/axioms.log
+          python3 - <<'PY'
+          import re
+          import sys
+
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          wanted = {"Maxwell4.four_charges_eleven", "Maxwell4.four_charges_exceed_maxwell_bound"}
+          seen = {}
+          for line in open("/tmp/axioms.log", encoding="utf-8"):
+              m = re.search(r"'([^']+)' depends on axioms: \[([^\]]*)\]", line)
+              if m and m.group(1) in wanted:
+                  seen[m.group(1)] = {a.strip() for a in m.group(2).split(",") if a.strip()}
+          missing = wanted - set(seen)
+          if missing:
+              sys.exit(f"axiom report missing for: {sorted(missing)}")
+          for name, axioms in sorted(seen.items()):
+              if not axioms <= allowed:
+                  sys.exit(f"{name} uses unexpected axioms: {sorted(axioms - allowed)}")
+          print("axiom check passed:", sorted(seen))
+          PY
