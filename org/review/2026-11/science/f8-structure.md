@@ -1,6 +1,8 @@
 # F8: where the science says the work belongs
 
-Science pass, 15 November 2026. These follow from `theories.md` and `ties.md`, which are on draft PRs 52 and 53. Each is a proposal for the owners.
+Update, 16 December 2026: the independent checker asked for in order item 1 below was done after the 15 November pass. `org/review/2026-11/science/threads/point-charges.md` on `main` checks the five point-charge counts with separate code, so that item is no longer to do.
+
+Science pass, 15 November 2026. These follow from `theories.md` and `ties.md`. `ties.md` is now on `main` (#53 merged 26 November). `theories.md` still waits on #52. Each is a proposal for the owners.
 
 ## Together
 
@@ -27,5 +29,5 @@ Science pass, 15 November 2026. These follow from `theories.md` and `ties.md`, w
 
 1. Write an independent checker for point-charges. It is the next result that could reach VERIFIED.
 2. Have a mathematician read the incentre-lattices elastic proof line by line. It is the candidate for a new theorem.
-3. Rebuild the gravity table from sources and refit both parameters, as set out in `notes/gravity.md`.
+3. Rebuild the gravity table from sources and refit both parameters, as set out in `notes/gravity.md` on draft PR 51.
 4. Regenerate the exoplanets-frontier ledger from its current results files and re-run the Gaia step.
